@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Overthinking - Register</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#71717a",
+                        "on-tertiary-fixed": "#003318",
+                        "tertiary-fixed": "#bbf7d0",
+                        "on-secondary-fixed": "#18181b",
+                        "tertiary-container": "#065f46",
+                        "surface-dim": "#0c0c0f",
+                        "secondary": "#71717a",
+                        "surface-container-low": "#0f0f12",
+                        "surface-container": "#121215",
+                        "outline-variant": "#27272a",
+                        "tertiary": "#34d399",
+                        "outline": "#52525b",
+                        "surface-variant": "#18181b",
+                        "on-surface": "#fafafa",
+                        "on-tertiary": "#001a12",
+                        "error-container": "#3b1111",
+                        "on-error": "#1a0000",
+                        "on-tertiary-container": "#bbf7d0",
+                        "error": "#ef4444",
+                        "on-primary-container": "#ede9fe",
+                        "surface-container-lowest": "#09090b",
+                        "primary-fixed": "#ede9fe",
+                        "on-primary": "#0a0012",
+                        "tertiary-fixed-dim": "#6ee7b7",
+                        "secondary-fixed": "#a1a1aa",
+                        "primary-container": "#7c3aed",
+                        "surface-tint": "#a78bfa",
+                        "primary": "#a78bfa",
+                        "background": "#09090b",
+                        "inverse-primary": "#5b21b6",
+                        "surface-bright": "#18181b",
+                        "on-secondary-fixed-variant": "#3f3f46",
+                        "on-secondary-container": "#a1a1aa",
+                        "secondary-container": "#27272a",
+                        "inverse-surface": "#fafafa",
+                        "on-surface-variant": "#a1a1aa",
+                        "surface-container-high": "#18181b",
+                        "surface-container-highest": "#1e1e22",
+                        "on-background": "#fafafa",
+                        "on-primary-fixed-variant": "#5b21b6",
+                        "primary-fixed-dim": "#c4b5fd",
+                        "surface": "#0c0c0f",
+                        "on-primary-fixed": "#2e1065",
+                        "on-error-container": "#fca5a5",
+                        "on-tertiary-fixed-variant": "#047857",
+                        "on-secondary": "#09090b",
+                        "inverse-on-surface": "#09090b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Geist", "sans-serif"],
+                        "display": ["Geist", "sans-serif"],
+                        "body": ["Geist", "sans-serif"],
+                        "label": ["Geist", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Geist', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col antialiased selection:bg-primary/30 selection:text-primary">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky border-b border-outline-variant bg-surface text-on-surface z-50">
+<div class="flex items-center justify-between px-4 py-3 w-full max-w-md mx-auto">
+<div class="flex items-center gap-3">
+<button aria-label="Go back" class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+</button>
+</div>
+<div class="flex-1 flex justify-center">
+<span class="font-headline tracking-tighter text-xl font-bold text-primary">Overthinking</span>
+</div>
+<div class="flex items-center gap-3 w-10">
+<!-- Spacer for centering -->
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col justify-center px-6 py-8 w-full max-w-md mx-auto">
+<div class="mb-10 text-center">
+<h1 class="text-3xl font-bold font-headline tracking-tighter text-on-surface mb-2">Create your account</h1>
+<p class="text-on-surface-variant font-body">Join us and start organizing your thoughts.</p>
+</div>
+<form class="space-y-5" onsubmit="event.preventDefault();">
+<!-- Name Field -->
+<div class="space-y-1.5">
+<label class="block text-sm font-medium font-label text-on-surface" for="name">Full Name</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">person</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-2.5 bg-surface-container border border-outline-variant rounded-lg text-on-surface placeholder-on-surface-variant focus:ring-2 focus:ring-primary focus:border-primary focus:outline-none transition-colors duration-200" id="name" name="name" placeholder="John Doe" type="text"/>
+</div>
+</div>
+<!-- Email Field -->
+<div class="space-y-1.5">
+<label class="block text-sm font-medium font-label text-on-surface" for="email">Email Address</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-2.5 bg-surface-container border border-outline-variant rounded-lg text-on-surface placeholder-on-surface-variant focus:ring-2 focus:ring-primary focus:border-primary focus:outline-none transition-colors duration-200" id="email" name="email" placeholder="name@example.com" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-1.5">
+<label class="block text-sm font-medium font-label text-on-surface" for="password">Password</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+</div>
+<input class="block w-full pl-10 pr-10 py-2.5 bg-surface-container border border-outline-variant rounded-lg text-on-surface placeholder-on-surface-variant focus:ring-2 focus:ring-primary focus:border-primary focus:outline-none transition-colors duration-200" id="password" name="password" placeholder="••••••••" type="password"/>
+<button aria-label="Toggle password visibility" class="absolute inset-y-0 right-0 pr-3 flex items-center text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">visibility_off</span>
+</button>
+</div>
+</div>
+<!-- Confirm Password Field -->
+<div class="space-y-1.5">
+<label class="block text-sm font-medium font-label text-on-surface" for="confirm_password">Confirm Password</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">lock_reset</span>
+</div>
+<input class="block w-full pl-10 pr-10 py-2.5 bg-surface-container border border-outline-variant rounded-lg text-on-surface placeholder-on-surface-variant focus:ring-2 focus:ring-primary focus:border-primary focus:outline-none transition-colors duration-200" id="confirm_password" name="confirm_password" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<div class="pt-4">
+<button class="w-full flex justify-center items-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-on-primary bg-primary hover:bg-primary-fixed-dim focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary focus:ring-offset-background transition-colors duration-200" type="submit">
+                    Create account
+                </button>
+</div>
+</form>
+<div class="mt-8 text-center">
+<p class="text-sm text-on-surface-variant font-body">
+                Already have an account? 
+                <a class="font-medium text-primary hover:text-primary-fixed-dim transition-colors" href="#">Login</a>
+</p>
+</div>
+</main>
+</body></html>

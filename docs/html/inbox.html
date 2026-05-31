@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Inbox - Overthinking</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#065f46",
+                        "inverse-on-surface": "#09090b",
+                        "primary": "#a78bfa",
+                        "tertiary-fixed-dim": "#6ee7b7",
+                        "primary-container": "#7c3aed",
+                        "primary-fixed-dim": "#c4b5fd",
+                        "on-error-container": "#fca5a5",
+                        "tertiary": "#34d399",
+                        "surface-bright": "#18181b",
+                        "on-primary": "#0a0012",
+                        "on-error": "#1a0000",
+                        "surface-container": "#121215",
+                        "surface": "#0c0c0f",
+                        "secondary-fixed-dim": "#71717a",
+                        "inverse-surface": "#fafafa",
+                        "surface-container-highest": "#1e1e22",
+                        "surface-variant": "#18181b",
+                        "surface-container-lowest": "#09090b",
+                        "on-tertiary-fixed": "#003318",
+                        "surface-container-high": "#18181b",
+                        "secondary-fixed": "#a1a1aa",
+                        "on-surface": "#fafafa",
+                        "on-secondary-fixed": "#18181b",
+                        "on-primary-fixed": "#2e1065",
+                        "outline": "#52525b",
+                        "on-primary-container": "#ede9fe",
+                        "surface-container-low": "#0f0f12",
+                        "outline-variant": "#27272a",
+                        "on-tertiary-container": "#bbf7d0",
+                        "tertiary-fixed": "#bbf7d0",
+                        "surface-dim": "#0c0c0f",
+                        "secondary-container": "#27272a",
+                        "on-tertiary-fixed-variant": "#047857",
+                        "error": "#ef4444",
+                        "on-primary-fixed-variant": "#5b21b6",
+                        "inverse-primary": "#5b21b6",
+                        "on-secondary-fixed-variant": "#3f3f46",
+                        "on-secondary-container": "#a1a1aa",
+                        "secondary": "#71717a",
+                        "on-background": "#fafafa",
+                        "primary-fixed": "#ede9fe",
+                        "background": "#09090b",
+                        "on-secondary": "#09090b",
+                        "error-container": "#3b1111",
+                        "surface-tint": "#a78bfa",
+                        "on-surface-variant": "#a1a1aa",
+                        "on-tertiary": "#001a12"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Geist", "sans-serif"],
+                        "display": ["Geist", "sans-serif"],
+                        "body": ["Geist", "sans-serif"],
+                        "label": ["Geist", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Geist', sans-serif;
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="antialiased min-h-screen flex flex-col pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface w-full top-0 sticky border-b border-outline-variant dark:border-outline-variant z-40">
+<div class="flex items-center justify-between px-4 py-2 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<button class="p-2 rounded-full hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors duration-200 flex items-center justify-center text-primary dark:text-primary">
+<span class="material-symbols-outlined" data-icon="cloud_sync">cloud_sync</span>
+</button>
+<h1 class="font-headline tracking-tighter text-on-surface dark:text-on-surface text-xl font-bold">Overthinking</h1>
+</div>
+<div class="flex items-center">
+<button class="w-8 h-8 rounded-full overflow-hidden hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors duration-200 border border-outline-variant relative">
+<span class="material-symbols-outlined text-on-surface-variant absolute inset-0 flex items-center justify-center text-xl">person</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow w-full max-w-5xl mx-auto px-4 py-6 md:py-8 flex flex-col gap-6">
+<!-- Header & Filters -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h2 class="font-headline text-2xl font-bold tracking-tight text-on-surface">Inbox</h2>
+<!-- Sort Dropdown (Mockup) -->
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-outline-variant bg-surface hover:bg-surface-container-high transition-colors text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">sort</span>
+                    Newest first
+                    <span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+</div>
+<!-- Filter Chips -->
+<div class="flex flex-wrap gap-2">
+<button class="px-4 py-1.5 rounded-full bg-primary-container text-on-primary-container text-sm font-medium border border-transparent transition-colors">
+                    All
+                </button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant text-sm font-medium border border-outline-variant transition-colors">
+                    Notes
+                </button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant text-sm font-medium border border-outline-variant transition-colors">
+                    Tasks
+                </button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant text-sm font-medium border border-outline-variant transition-colors">
+                    Audio
+                </button>
+</div>
+</div>
+<!-- Bento Grid / Asymmetric List -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Card 1: Note -->
+<div class="group relative flex flex-col gap-3 p-5 rounded-xl bg-surface-container border border-outline-variant hover:border-outline transition-colors overflow-hidden">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">description</span>
+<span class="text-xs font-medium text-primary uppercase tracking-wider">Note</span>
+</div>
+<div class="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-surface-container-lowest border border-outline-variant text-[10px] text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                        Saved locally
+                    </div>
+</div>
+<h3 class="font-headline text-lg font-semibold text-on-surface leading-tight mt-1">Research JSON vector canvas</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed line-clamp-3">
+                    Need to look into how to efficiently render large JSON structures on a WebGL or 2D canvas context. Performance issues with current DOM-based approach when nodes exceed 500. Consider using PixiJS or raw WebGL. 
+                </p>
+<div class="mt-auto pt-4 flex items-center justify-between text-xs text-secondary-fixed">
+<span>Just now</span>
+<button class="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:text-on-surface">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+</button>
+</div>
+</div>
+<!-- Card 2: Audio Pending -->
+<div class="group relative flex flex-col gap-3 p-5 rounded-xl bg-surface-container border border-outline-variant hover:border-outline transition-colors overflow-hidden col-span-1">
+<div class="absolute top-0 left-0 w-1 bg-tertiary h-full opacity-50"></div>
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">mic</span>
+<span class="text-xs font-medium text-primary uppercase tracking-wider">Audio</span>
+</div>
+<div class="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-surface-container-lowest border border-outline-variant text-[10px] text-on-surface-variant">
+<span class="material-symbols-outlined text-[12px] animate-spin">sync</span>
+                        Waiting transcription
+                    </div>
+</div>
+<div class="flex items-center gap-4 mt-2 mb-2 p-3 rounded-lg bg-surface-container-lowest border border-outline-variant">
+<button class="w-8 h-8 flex items-center justify-center rounded-full bg-primary/20 text-primary hover:bg-primary/30 transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-weight="fill">play_arrow</span>
+</button>
+<div class="flex-grow h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<!-- Mock Waveform -->
+<div class="w-full h-full flex gap-0.5 items-center">
+<div class="h-[20%] w-1 bg-outline rounded-full"></div>
+<div class="h-[50%] w-1 bg-outline rounded-full"></div>
+<div class="h-[100%] w-1 bg-outline rounded-full"></div>
+<div class="h-[60%] w-1 bg-outline rounded-full"></div>
+<div class="h-[30%] w-1 bg-outline rounded-full"></div>
+<div class="h-[80%] w-1 bg-outline rounded-full"></div>
+<div class="h-[40%] w-1 bg-outline rounded-full"></div>
+<div class="h-[20%] w-1 bg-outline rounded-full"></div>
+<div class="h-[10%] w-1 bg-outline rounded-full"></div>
+<div class="h-[40%] w-1 bg-outline rounded-full"></div>
+</div>
+</div>
+<span class="text-xs text-on-surface-variant font-mono">0:42</span>
+</div>
+<h3 class="font-headline text-md font-medium text-on-surface italic opacity-70">"Idea for the new navigation flow..."</h3>
+<div class="mt-auto pt-2 flex items-center justify-between text-xs text-secondary-fixed">
+<span>10 mins ago</span>
+<button class="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:text-on-surface">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+</button>
+</div>
+</div>
+<!-- Card 3: Task -->
+<div class="group relative flex flex-col gap-3 p-5 rounded-xl bg-surface-container border border-outline-variant hover:border-outline transition-colors overflow-hidden md:col-span-2 lg:col-span-1">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">check_box</span>
+<span class="text-xs font-medium text-primary uppercase tracking-wider">Task</span>
+</div>
+</div>
+<div class="flex items-start gap-3 mt-1">
+<button class="mt-0.5 w-5 h-5 rounded-md border-2 border-outline-variant flex items-center justify-center hover:border-primary transition-colors flex-shrink-0">
+</button>
+<div>
+<h3 class="font-headline text-lg font-semibold text-on-surface leading-tight">Review Figma handoff</h3>
+<p class="text-sm text-on-surface-variant mt-1">Check the new shared components JSON against the actual design system tokens.</p>
+</div>
+</div>
+<div class="mt-auto pt-4 flex items-center justify-between text-xs text-secondary-fixed">
+<span class="flex items-center gap-1 text-error"><span class="material-symbols-outlined text-[14px]">calendar_today</span> Due today</span>
+<button class="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:text-on-surface">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed bottom-24 md:bottom-8 right-6 w-14 h-14 rounded-2xl bg-primary text-on-primary shadow-lg flex items-center justify-center hover:bg-primary-fixed hover:scale-105 active:scale-95 transition-all z-40 border border-primary-fixed-dim/20">
+<span class="material-symbols-outlined text-3xl font-light">add</span>
+</button>
+<!-- BottomNavBar (Mobile Only based on requirements, but rendering structural intent) -->
+<nav class="bg-surface dark:bg-surface fixed bottom-0 w-full z-50 border-t border-outline-variant dark:border-outline-variant md:hidden">
+<div class="fixed bottom-0 left-0 w-full flex justify-around items-center pt-2 pb-6 px-4">
+<!-- Home -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1 hover:text-on-surface dark:hover:text-on-surface scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="text-label font-label text-xs">Home</span>
+</button>
+<!-- Inbox (Active) -->
+<button class="flex flex-col items-center justify-center text-primary dark:text-primary bg-primary-container/20 rounded-xl px-3 py-1 scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined mb-1" data-weight="fill">inbox</span>
+<span class="text-label font-label text-xs font-semibold">Inbox</span>
+</button>
+<!-- Kanban -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1 hover:text-on-surface dark:hover:text-on-surface scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined mb-1">view_kanban</span>
+<span class="text-label font-label text-xs">Kanban</span>
+</button>
+<!-- Canvas -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1 hover:text-on-surface dark:hover:text-on-surface scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined mb-1">polyline</span>
+<span class="text-label font-label text-xs">Canvas</span>
+</button>
+<!-- Menu -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1 hover:text-on-surface dark:hover:text-on-surface scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined mb-1">menu</span>
+<span class="text-label font-label text-xs">Menu</span>
+</button>
+</div>
+</nav>
+<!-- Desktop Side Nav / Top Nav cluster (Hidden on mobile) -->
+<!-- For simplicity in this single page mockup, relying on Bottom Nav for mobile and Top Nav cluster intent, 
+         though the prompt requested BottomNavBar which implies mobile-first rendering. -->
+</body></html>

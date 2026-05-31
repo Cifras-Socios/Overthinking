@@ -1,0 +1,85 @@
+@use '@angular/material' as mat;
+
+// Include Material theme styles
+@include mat.core();
+
+// Define a dark theme
+$overthinking-theme: mat.define-theme((
+  color: (
+    theme-type: dark,
+    primary: mat.$violet-palette,
+    tertiary: mat.$cyan-palette,
+  ),
+  typography: (
+    brand-family: 'Roboto, sans-serif',
+    plain-family: 'Roboto, sans-serif',
+  ),
+  density: (
+    scale: 0,
+  )
+));
+
+html {
+  @include mat.all-component-themes($overthinking-theme);
+}
+
+// Global resets and base styles
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+  background-color: #121212;
+  color: rgba(255, 255, 255, 0.87);
+}
+
+// Light theme override
+body.light-theme {
+  background-color: #f5f5f5;
+  color: rgba(0, 0, 0, 0.87);
+}
+
+// Scrollbar styling
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+// Global Material overrides
+.mat-mdc-card {
+  background-color: rgba(255, 255, 255, 0.04) !important;
+}
+
+.mat-mdc-dialog-container {
+  --mdc-dialog-container-color: #1e1e2e;
+}
+
+// Utility classes
+.full-width {
+  width: 100%;
+}
+
+// Fix for progress spinner in buttons
+mat-progress-spinner {
+  display: inline-flex !important;
+}

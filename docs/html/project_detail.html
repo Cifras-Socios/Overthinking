@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Overthinking - Project Detail</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#bbf7d0",
+                    "secondary-container": "#27272a",
+                    "on-tertiary-fixed": "#003318",
+                    "on-tertiary-fixed-variant": "#047857",
+                    "surface-tint": "#a78bfa",
+                    "surface-container-high": "#18181b",
+                    "on-secondary-container": "#a1a1aa",
+                    "on-primary-container": "#ede9fe",
+                    "tertiary-fixed-dim": "#6ee7b7",
+                    "surface-container-low": "#0f0f12",
+                    "inverse-on-surface": "#09090b",
+                    "outline-variant": "#27272a",
+                    "on-tertiary": "#001a12",
+                    "on-tertiary-container": "#bbf7d0",
+                    "secondary": "#71717a",
+                    "primary": "#a78bfa",
+                    "outline": "#52525b",
+                    "primary-container": "#7c3aed",
+                    "primary-fixed": "#ede9fe",
+                    "tertiary-container": "#065f46",
+                    "on-secondary-fixed": "#18181b",
+                    "surface-container": "#121215",
+                    "surface-container-highest": "#1e1e22",
+                    "on-secondary": "#09090b",
+                    "on-error-container": "#fca5a5",
+                    "surface-container-lowest": "#09090b",
+                    "on-primary": "#0a0012",
+                    "error-container": "#3b1111",
+                    "tertiary": "#34d399",
+                    "on-primary-fixed-variant": "#5b21b6",
+                    "on-error": "#1a0000",
+                    "surface": "#0c0c0f",
+                    "surface-bright": "#18181b",
+                    "error": "#ef4444",
+                    "primary-fixed-dim": "#c4b5fd",
+                    "on-background": "#fafafa",
+                    "inverse-primary": "#5b21b6",
+                    "secondary-fixed-dim": "#71717a",
+                    "on-surface": "#fafafa",
+                    "on-primary-fixed": "#2e1065",
+                    "surface-variant": "#18181b",
+                    "on-surface-variant": "#a1a1aa",
+                    "background": "#09090b",
+                    "surface-dim": "#0c0c0f",
+                    "on-secondary-fixed-variant": "#3f3f46",
+                    "secondary-fixed": "#a1a1aa",
+                    "inverse-surface": "#fafafa"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Geist", "sans-serif"],
+                    "display": ["Geist", "sans-serif"],
+                    "body": ["Geist", "sans-serif"],
+                    "label": ["Geist", "sans-serif"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        /* Hide scrollbar for horizontal scrolling areas */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface w-full top-0 sticky border-b border-outline-variant dark:border-outline-variant z-40 transition-colors duration-200">
+<div class="flex items-center justify-between px-4 py-2 w-full">
+<button class="text-primary dark:text-primary p-2 -ml-2 rounded-full hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-2xl">cloud_sync</span>
+</button>
+<h1 class="text-on-surface dark:text-on-surface font-headline tracking-tighter text-xl font-bold">Overthinking</h1>
+<button class="text-primary dark:text-primary p-2 -mr-2 rounded-full hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors overflow-hidden flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 pb-24 overflow-y-auto">
+<!-- Project Info Hero -->
+<section class="px-4 pt-8 pb-6">
+<div class="flex items-center space-x-3 mb-2">
+<h2 class="text-3xl font-display font-bold tracking-tighter text-on-surface">Overthinking</h2>
+<span class="px-2 py-0.5 rounded text-xs font-label bg-tertiary/10 text-tertiary border border-tertiary/20 flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                    Active
+                </span>
+</div>
+<p class="text-on-surface-variant text-sm max-w-md leading-relaxed">
+                Personal offline-first external brain app. Architecture and feature planning repository.
+            </p>
+</section>
+<!-- Tab Bar -->
+<nav class="flex overflow-x-auto hide-scrollbar border-b border-outline-variant px-4 space-x-6">
+<button class="pb-3 text-sm font-label font-medium text-primary border-b-2 border-primary whitespace-nowrap">Overview</button>
+<button class="pb-3 text-sm font-label font-medium text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap">Notes</button>
+<button class="pb-3 text-sm font-label font-medium text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap">Tasks</button>
+<button class="pb-3 text-sm font-label font-medium text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap">Kanban</button>
+<button class="pb-3 text-sm font-label font-medium text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap">Canvas</button>
+</nav>
+<!-- Overview Content Area -->
+<div class="p-4 space-y-8">
+<!-- Summary Bento Grid -->
+<div class="grid grid-cols-3 gap-3">
+<div class="bg-surface-container border border-outline-variant rounded-lg p-4 flex flex-col justify-between aspect-square hover:border-primary/50 transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-primary mb-2 group-hover:scale-110 transition-transform origin-left">description</span>
+<div>
+<div class="text-2xl font-bold font-display text-on-surface">12</div>
+<div class="text-xs font-label text-on-surface-variant uppercase tracking-wider">Notes</div>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-lg p-4 flex flex-col justify-between aspect-square hover:border-primary/50 transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-primary mb-2 group-hover:scale-110 transition-transform origin-left">check_circle</span>
+<div>
+<div class="text-2xl font-bold font-display text-on-surface">8</div>
+<div class="text-xs font-label text-on-surface-variant uppercase tracking-wider">Tasks</div>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-lg p-4 flex flex-col justify-between aspect-square hover:border-primary/50 transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-primary mb-2 group-hover:scale-110 transition-transform origin-left">polyline</span>
+<div>
+<div class="text-2xl font-bold font-display text-on-surface">3</div>
+<div class="text-xs font-label text-on-surface-variant uppercase tracking-wider">Canvas</div>
+</div>
+</div>
+</div>
+<!-- Quick Actions -->
+<div class="flex gap-3">
+<button class="flex-1 bg-primary text-on-primary font-label font-medium py-2.5 px-4 rounded-lg flex items-center justify-center gap-2 hover:bg-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'wght' 600;">add</span>
+                    New Note
+                </button>
+<button class="flex-1 bg-transparent border border-outline-variant text-on-surface font-label font-medium py-2.5 px-4 rounded-lg flex items-center justify-center gap-2 hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'wght' 600;">add_task</span>
+                    New Task
+                </button>
+</div>
+<!-- Active Tasks -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-sm font-label font-semibold text-on-surface uppercase tracking-wider">Active Tasks</h3>
+<button class="text-primary text-xs hover:underline font-label">View all</button>
+</div>
+<div class="space-y-2">
+<div class="bg-surface-container border border-outline-variant rounded-lg p-3 flex items-start gap-3 hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="w-5 h-5 rounded border border-outline-variant flex items-center justify-center mt-0.5"></div>
+<div class="flex-1">
+<h4 class="text-sm font-medium text-on-surface mb-1">Build dashboard</h4>
+<div class="flex items-center gap-2 text-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">event</span> Today
+                                <span class="px-1.5 py-0.5 rounded bg-error/10 text-error border border-error/20 font-medium">P1</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-lg p-3 flex items-start gap-3 hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="w-5 h-5 rounded border border-outline-variant flex items-center justify-center mt-0.5"></div>
+<div class="flex-1">
+<h4 class="text-sm font-medium text-on-surface mb-1">Create canvas editor</h4>
+<div class="flex items-center gap-2 text-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">event</span> Tomorrow
+                                <span class="px-1.5 py-0.5 rounded bg-primary/10 text-primary border border-primary/20 font-medium">P2</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Recent Canvas -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-sm font-label font-semibold text-on-surface uppercase tracking-wider">Recent Canvas</h3>
+</div>
+<div class="flex overflow-x-auto hide-scrollbar space-x-4 pb-2 -mx-4 px-4">
+<!-- Canvas Thumbnail 1 -->
+<div class="min-w-[200px] flex-shrink-0 group cursor-pointer">
+<div class="h-28 w-full bg-surface-container-lowest border border-outline-variant rounded-lg mb-2 overflow-hidden relative" data-alt="A highly complex digital flow diagram with intersecting neon violet lines on a dark obsidian background. Geometric nodes containing tiny snippets of code and data points are connected in a vast network. The lighting is moody and developer-focused, creating a technical, precision-driven aesthetic. The overall mood is analytical and advanced." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAf_Th92NrJLPx97FMXVUMOq5tbcaULcKQlud5Vy5I7s5b32188leaYOfJ0w_tDS14t_-3hvs4-g6jYXXHa0aveRr_QRoMC3hP0j9GyC23CcW60MKHCCjOhWn3-djBlWbOrFeQ3O70amd21_Yxn2wzNc1RX62kAimdbc43szqtjNyZkJkk8Foa3WOk8wqpQShmKkZRpGR0Qh1sgqYT0PltR2EsgzLv5Ow6cYndsbQMmzh3Ld2n0hG_c9RZLiGGiWASe3-PPS9E0WXs'); background-size: cover; background-position: center;">
+<div class="absolute inset-0 bg-background/40 group-hover:bg-transparent transition-colors duration-300"></div>
+</div>
+<h4 class="text-sm font-medium text-on-surface truncate group-hover:text-primary transition-colors">Architecture v2</h4>
+<p class="text-xs text-on-surface-variant">Updated 2h ago</p>
+</div>
+<!-- Canvas Thumbnail 2 -->
+<div class="min-w-[200px] flex-shrink-0 group cursor-pointer">
+<div class="h-28 w-full bg-surface-container-lowest border border-outline-variant rounded-lg mb-2 overflow-hidden relative" data-alt="A retro-futuristic dark mode interface schematic showing data synchronization flows. Glowing emerald green and soft violet pathways trace across a deep charcoal canvas. Subtle grid lines define the background structure. The style is strictly technical and high-contrast, perfectly aligning with a developer-grade software tool." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCM7OsJcwziYUoM_S2T43fPG64lsXSOAstJuxeUBFPRYdwdhci5i73-z3RavkRmYxVyMMWOgNvDUNWQsZK7bbiEr-fSvwRcwcraS41-wjd9NF-CU60TO4Isa-F1TTS0JcOawiNnnQhfVasOjRDJx-i8cdUZ_aIOFmOtrfvvR1iTkC5dmaKZPEzcNZCojphKHPq1R3uIbF4pQTXO1a48ioBeDNNWvq43rJf7OAq96kpWnCdmSJJojaxKvEDDx149Ml5e_-_-pmnNtNU'); background-size: cover; background-position: center;">
+<div class="absolute inset-0 bg-background/40 group-hover:bg-transparent transition-colors duration-300"></div>
+</div>
+<h4 class="text-sm font-medium text-on-surface truncate group-hover:text-primary transition-colors">Sync flow</h4>
+<p class="text-xs text-on-surface-variant">Updated yesterday</p>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-surface dark:bg-surface border-t border-outline-variant dark:border-outline-variant fixed bottom-0 left-0 w-full flex justify-around items-center pt-2 pb-6 px-4 z-50">
+<button class="flex flex-col items-center justify-center text-primary dark:text-primary bg-primary-container/20 rounded-xl px-3 py-1 scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-label font-label text-xs mt-1">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1 hover:text-on-surface dark:hover:text-on-surface scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">inbox</span>
+<span class="text-label font-label text-xs mt-1">Inbox</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1 hover:text-on-surface dark:hover:text-on-surface scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">view_kanban</span>
+<span class="text-label font-label text-xs mt-1">Kanban</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1 hover:text-on-surface dark:hover:text-on-surface scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">polyline</span>
+<span class="text-label font-label text-xs mt-1">Canvas</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1 hover:text-on-surface dark:hover:text-on-surface scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">menu</span>
+<span class="text-label font-label text-xs mt-1">Menu</span>
+</button>
+</nav>
+</body></html>

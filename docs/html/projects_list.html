@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Overthinking - Projects List</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Geist -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#1a0000",
+                    "background": "#09090b",
+                    "tertiary-container": "#065f46",
+                    "on-tertiary-container": "#bbf7d0",
+                    "on-primary-container": "#ede9fe",
+                    "secondary-fixed-dim": "#71717a",
+                    "tertiary-fixed-dim": "#6ee7b7",
+                    "on-tertiary": "#001a12",
+                    "surface-dim": "#0c0c0f",
+                    "surface-container-high": "#18181b",
+                    "surface": "#0c0c0f",
+                    "primary-fixed-dim": "#c4b5fd",
+                    "outline": "#52525b",
+                    "primary-fixed": "#ede9fe",
+                    "error": "#ef4444",
+                    "on-primary-fixed": "#2e1065",
+                    "surface-bright": "#18181b",
+                    "inverse-surface": "#fafafa",
+                    "surface-container-lowest": "#09090b",
+                    "tertiary-fixed": "#bbf7d0",
+                    "on-tertiary-fixed-variant": "#047857",
+                    "secondary-fixed": "#a1a1aa",
+                    "on-surface-variant": "#a1a1aa",
+                    "on-secondary-fixed": "#18181b",
+                    "primary": "#a78bfa",
+                    "on-secondary-fixed-variant": "#3f3f46",
+                    "surface-variant": "#18181b",
+                    "secondary-container": "#27272a",
+                    "secondary": "#71717a",
+                    "on-secondary": "#09090b",
+                    "surface-container-highest": "#1e1e22",
+                    "surface-container-low": "#0f0f12",
+                    "primary-container": "#7c3aed",
+                    "surface-tint": "#a78bfa",
+                    "on-background": "#fafafa",
+                    "on-secondary-container": "#a1a1aa",
+                    "outline-variant": "#27272a",
+                    "on-tertiary-fixed": "#003318",
+                    "on-surface": "#fafafa",
+                    "inverse-primary": "#5b21b6",
+                    "inverse-on-surface": "#09090b",
+                    "surface-container": "#121215",
+                    "error-container": "#3b1111",
+                    "tertiary": "#34d399",
+                    "on-primary-fixed-variant": "#5b21b6",
+                    "on-primary": "#0a0012",
+                    "on-error-container": "#fca5a5"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {},
+            "fontFamily": {
+                    "headline": [
+                            "Geist", "sans-serif"
+                    ],
+                    "display": [
+                            "Geist", "sans-serif"
+                    ],
+                    "body": [
+                            "Geist", "sans-serif"
+                    ],
+                    "label": [
+                            "Geist", "sans-serif"
+                    ]
+            },
+            "fontSize": {}
+    },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Geist', sans-serif;
+            background-color: #09090b;
+            color: #fafafa;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col pb-24">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-40 bg-surface dark:bg-surface border-b border-outline-variant dark:border-outline-variant flex items-center justify-between px-4 py-2 transition-colors duration-200">
+<div class="flex items-center gap-3">
+<button aria-label="Sync status" class="p-2 -ml-2 rounded-full hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors duration-200 flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant">
+<span class="material-symbols-outlined">cloud_sync</span>
+</button>
+<h1 class="text-xl font-bold tracking-tighter text-primary dark:text-primary font-headline">Projects</h1>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="Search projects" class="p-2 rounded-full hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors duration-200 flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button aria-label="New project" class="p-2 rounded-full hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors duration-200 flex items-center justify-center text-primary dark:text-primary">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col w-full max-w-3xl mx-auto px-4 py-6">
+<!-- Filter Bar -->
+<div class="flex gap-2 mb-6 overflow-x-auto pb-2 scrollbar-hide">
+<button class="px-4 py-1.5 rounded-full text-sm font-medium bg-secondary-container text-on-surface border border-outline-variant whitespace-nowrap transition-colors duration-200">
+                Active
+            </button>
+<button class="px-4 py-1.5 rounded-full text-sm font-medium bg-transparent text-on-surface-variant border border-outline-variant hover:bg-surface-container-high whitespace-nowrap transition-colors duration-200">
+                Paused
+            </button>
+<button class="px-4 py-1.5 rounded-full text-sm font-medium bg-transparent text-on-surface-variant border border-outline-variant hover:bg-surface-container-high whitespace-nowrap transition-colors duration-200">
+                Archived
+            </button>
+</div>
+<!-- Project Cards List -->
+<div class="flex flex-col gap-3">
+<!-- Card 1: Active -->
+<button class="w-full text-left bg-surface-container rounded-lg border border-outline-variant p-4 hover:bg-surface-container-high transition-colors duration-200 group flex items-center justify-between">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+<h2 class="text-base font-semibold tracking-tight text-on-surface font-headline">Overthinking Redesign</h2>
+</div>
+<div class="flex items-center gap-2 text-xs text-on-surface-variant font-label">
+<span>42 notes</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span>18 tasks</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span>5 canvas</span>
+</div>
+<p class="text-xs text-secondary font-body mt-1">Updated 2 hours ago</p>
+</div>
+<div class="text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+<span class="material-symbols-outlined">chevron_right</span>
+</div>
+</button>
+<!-- Card 2: Active -->
+<button class="w-full text-left bg-surface-container rounded-lg border border-outline-variant p-4 hover:bg-surface-container-high transition-colors duration-200 group flex items-center justify-between">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+<h2 class="text-base font-semibold tracking-tight text-on-surface font-headline">English Study</h2>
+</div>
+<div class="flex items-center gap-2 text-xs text-on-surface-variant font-label">
+<span>12 notes</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span>8 tasks</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span>1 canvas</span>
+</div>
+<p class="text-xs text-secondary font-body mt-1">Updated yesterday</p>
+</div>
+<div class="text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+<span class="material-symbols-outlined">chevron_right</span>
+</div>
+</button>
+<!-- Card 3: Paused -->
+<button class="w-full text-left bg-surface-container rounded-lg border border-outline-variant p-4 hover:bg-surface-container-high transition-colors duration-200 group flex items-center justify-between opacity-80">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<h2 class="text-base font-semibold tracking-tight text-on-surface font-headline">Product Ideas Q3</h2>
+</div>
+<div class="flex items-center gap-2 text-xs text-on-surface-variant font-label">
+<span>8 notes</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span>0 tasks</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span>3 canvas</span>
+</div>
+<p class="text-xs text-secondary font-body mt-1">Updated last week</p>
+</div>
+<div class="text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+<span class="material-symbols-outlined">chevron_right</span>
+</div>
+</button>
+<!-- Card 4: Active but quiet -->
+<button class="w-full text-left bg-surface-container rounded-lg border border-outline-variant p-4 hover:bg-surface-container-high transition-colors duration-200 group flex items-center justify-between">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+<h2 class="text-base font-semibold tracking-tight text-on-surface font-headline">Home Renovation</h2>
+</div>
+<div class="flex items-center gap-2 text-xs text-on-surface-variant font-label">
+<span>3 notes</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span>12 tasks</span>
+</div>
+<p class="text-xs text-secondary font-body mt-1">Updated 2 weeks ago</p>
+</div>
+<div class="text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+<span class="material-symbols-outlined">chevron_right</span>
+</div>
+</button>
+</div>
+<!-- Empty State (Hidden by default for demonstration, toggle class 'hidden' to view) -->
+<div class="hidden flex-col items-center justify-center py-20 text-center px-6">
+<div class="w-16 h-16 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center mb-4 text-on-surface-variant">
+<span class="material-symbols-outlined text-3xl">folder_off</span>
+</div>
+<h3 class="text-lg font-semibold text-on-surface font-headline mb-2">No projects yet</h3>
+<p class="text-sm text-on-surface-variant font-body mb-6 max-w-xs">Create one now or keep capturing loose thoughts in your Inbox.</p>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full font-medium text-sm flex items-center gap-2 hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+                New Project
+            </button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center pt-2 pb-6 px-4 bg-surface dark:bg-surface z-50 border-t border-outline-variant dark:border-outline-variant md:hidden">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1 hover:text-on-surface dark:hover:text-on-surface scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="text-label font-label text-xs">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1 hover:text-on-surface dark:hover:text-on-surface scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined mb-1">inbox</span>
+<span class="text-label font-label text-xs">Inbox</span>
+</button>
+<!-- Active state for Kanban since projects often relate to boards/tasks, though there's no perfect match in labels. Assuming this is part of Home or Kanban. Highlighting Kanban to fit semantic shell mandate fallback. -->
+<button class="flex flex-col items-center justify-center text-primary dark:text-primary bg-primary-container/20 rounded-xl px-3 py-1 scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined mb-1 filled">view_kanban</span>
+<span class="text-label font-label text-xs">Kanban</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1 hover:text-on-surface dark:hover:text-on-surface scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined mb-1">polyline</span>
+<span class="text-label font-label text-xs">Canvas</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1 hover:text-on-surface dark:hover:text-on-surface scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined mb-1">menu</span>
+<span class="text-label font-label text-xs">Menu</span>
+</button>
+</nav>
+<!-- Floating Action Button (FAB) - For quick capture, optional based on constraints, but useful here -->
+<button aria-label="Quick capture" class="fixed bottom-24 right-6 w-14 h-14 bg-primary text-on-primary rounded-2xl shadow-lg flex items-center justify-center hover:bg-primary-container transition-colors md:hidden z-40 border border-outline-variant">
+<span class="material-symbols-outlined text-2xl">edit_square</span>
+</button>
+</body></html>

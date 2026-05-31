@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard - Overthinking</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-container": "#065f46",
+                      "inverse-on-surface": "#09090b",
+                      "primary": "#a78bfa",
+                      "tertiary-fixed-dim": "#6ee7b7",
+                      "primary-container": "#7c3aed",
+                      "primary-fixed-dim": "#c4b5fd",
+                      "on-error-container": "#fca5a5",
+                      "tertiary": "#34d399",
+                      "surface-bright": "#18181b",
+                      "on-primary": "#0a0012",
+                      "on-error": "#1a0000",
+                      "surface-container": "#121215",
+                      "surface": "#0c0c0f",
+                      "secondary-fixed-dim": "#71717a",
+                      "inverse-surface": "#fafafa",
+                      "surface-container-highest": "#1e1e22",
+                      "surface-variant": "#18181b",
+                      "surface-container-lowest": "#09090b",
+                      "on-tertiary-fixed": "#003318",
+                      "surface-container-high": "#18181b",
+                      "secondary-fixed": "#a1a1aa",
+                      "on-surface": "#fafafa",
+                      "on-secondary-fixed": "#18181b",
+                      "on-primary-fixed": "#2e1065",
+                      "outline": "#52525b",
+                      "on-primary-container": "#ede9fe",
+                      "surface-container-low": "#0f0f12",
+                      "outline-variant": "#27272a",
+                      "on-tertiary-container": "#bbf7d0",
+                      "tertiary-fixed": "#bbf7d0",
+                      "surface-dim": "#0c0c0f",
+                      "secondary-container": "#27272a",
+                      "on-tertiary-fixed-variant": "#047857",
+                      "error": "#ef4444",
+                      "on-primary-fixed-variant": "#5b21b6",
+                      "inverse-primary": "#5b21b6",
+                      "on-secondary-fixed-variant": "#3f3f46",
+                      "on-secondary-container": "#a1a1aa",
+                      "secondary": "#71717a",
+                      "on-background": "#fafafa",
+                      "primary-fixed": "#ede9fe",
+                      "background": "#09090b",
+                      "on-secondary": "#09090b",
+                      "error-container": "#3b1111",
+                      "surface-tint": "#a78bfa",
+                      "on-surface-variant": "#a1a1aa",
+                      "on-tertiary": "#001a12"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {},
+              "fontFamily": {
+                      "headline": [
+                              "Geist"
+                      ],
+                      "display": [
+                              "Geist"
+                      ],
+                      "body": [
+                              "Geist"
+                      ],
+                      "label": [
+                              "Geist"
+                      ]
+              },
+              "fontSize": {}
+      },
+          },
+        }
+      </script>
+<style>
+        body { font-family: 'Geist', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .material-symbols-outlined[data-weight="fill"] { font-variation-settings: 'FILL' 1; }
+      </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface text-primary dark:text-primary font-headline tracking-tighter text-on-surface dark:text-on-surface w-full top-0 sticky border-b border-outline-variant dark:border-outline-variant flex items-center justify-between px-4 py-2 w-full z-40 transition-colors duration-200">
+<div class="flex items-center gap-2">
+<button class="text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high p-2 rounded-full transition-colors duration-200 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="cloud_sync">cloud_sync</span>
+</button>
+<span class="text-xl font-bold tracking-tighter text-primary dark:text-primary">Overthinking</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="text-tertiary hover:bg-surface-container-high dark:hover:bg-surface-container-high p-2 rounded-full transition-colors duration-200 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" data-icon="check" data-weight="fill">check</span>
+</button>
+<button class="hover:bg-surface-container-high dark:hover:bg-surface-container-high p-1 rounded-full transition-colors duration-200 flex items-center justify-center">
+<img alt="User Avatar" class="w-8 h-8 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbIOGyW4A9X82P5S7_NaHuagYBxqt_k2nOztqzThkdkNL8U4Lzcb--jhmvk6cCkZg2P3tZMJJP_1r_mdG-w1ZAM9pXHWKSblof9zOvKSeKrmdxBLdXA8lS998rmz7AHXJHtCA_gHejFn8fxJBMYYLhsgyS_TT334NlFrCdoUiyhLTuHm9zVMmoDdJ2RXgL0dfteUwk4bdvzH_qAHF3VZojm4QA4MwlLCl1bK127tvTfZP2URLjHbaF1O3Ic3pkx2V4lTtXNFHAYAw"/>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow p-4 md:p-8 max-w-5xl mx-auto w-full space-y-8">
+<!-- Welcome & Quick Capture -->
+<section class="space-y-4">
+<h1 class="text-3xl md:text-4xl font-headline font-bold tracking-tight text-on-surface">Good morning, Felipe</h1>
+<div class="bg-surface-container border border-outline-variant rounded-xl p-2 flex items-center focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 focus-within:ring-offset-background transition-all">
+<input class="w-full bg-transparent border-none text-on-surface placeholder-on-surface-variant focus:ring-0 text-lg px-4 py-2 font-body" placeholder="Capture a thought..." type="text"/>
+<div class="flex items-center gap-1 px-2">
+<button aria-label="Audio Note" class="text-on-surface-variant hover:text-primary p-2 rounded-lg hover:bg-surface-container-high transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="mic">mic</span>
+</button>
+<button aria-label="Task" class="text-on-surface-variant hover:text-primary p-2 rounded-lg hover:bg-surface-container-high transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="check_box">check_box</span>
+</button>
+<button aria-label="Canvas" class="text-on-surface-variant hover:text-primary p-2 rounded-lg hover:bg-surface-container-high transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="draw">draw</span>
+</button>
+<button aria-label="Submit" class="bg-primary text-on-primary p-2 rounded-lg hover:bg-primary-container transition-colors flex items-center justify-center ml-2">
+<span class="material-symbols-outlined" data-icon="send">send</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Today Overview Cards (Bento Grid Style) -->
+<section class="space-y-4">
+<h2 class="text-xl font-headline font-semibold text-on-surface tracking-tight">Today</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<!-- Card 1 -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-5 hover:bg-surface-container-high transition-colors cursor-pointer group flex flex-col justify-between h-32 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-primary" data-icon="lightbulb" data-weight="fill">lightbulb</span>
+</div>
+<div class="flex items-start justify-between relative z-10">
+<span class="text-4xl font-display font-bold text-primary">7</span>
+</div>
+<div class="relative z-10">
+<p class="text-sm font-label text-on-surface-variant group-hover:text-on-surface transition-colors">Loose thoughts</p>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-5 hover:bg-surface-container-high transition-colors cursor-pointer group flex flex-col justify-between h-32 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-tertiary" data-icon="task_alt" data-weight="fill">task_alt</span>
+</div>
+<div class="flex items-start justify-between relative z-10">
+<span class="text-4xl font-display font-bold text-tertiary">3</span>
+</div>
+<div class="relative z-10">
+<p class="text-sm font-label text-on-surface-variant group-hover:text-on-surface transition-colors">Tasks in progress</p>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-5 hover:bg-surface-container-high transition-colors cursor-pointer group flex flex-col justify-between h-32 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-secondary-fixed-dim" data-icon="graphic_eq" data-weight="fill">graphic_eq</span>
+</div>
+<div class="flex items-start justify-between relative z-10">
+<span class="text-4xl font-display font-bold text-on-surface">1</span>
+</div>
+<div class="relative z-10">
+<p class="text-sm font-label text-on-surface-variant group-hover:text-on-surface transition-colors">Pending audio</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Recent Activity Layout -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Recent Projects -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="text-xl font-headline font-semibold text-on-surface tracking-tight">Recent Projects</h2>
+<button class="text-primary hover:text-primary-fixed text-sm font-label flex items-center">View all <span class="material-symbols-outlined text-sm ml-1" data-icon="arrow_forward">arrow_forward</span></button>
+</div>
+<div class="space-y-3">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex items-center justify-between hover:bg-surface-container transition-colors group cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary group-hover:bg-primary-container/20 transition-colors">
+<span class="material-symbols-outlined" data-icon="folder_open">folder_open</span>
+</div>
+<div>
+<h3 class="font-body text-sm font-medium text-on-surface group-hover:text-primary transition-colors">Design System Audit</h3>
+<p class="text-xs text-on-surface-variant mt-0.5">Updated 2h ago</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity" data-icon="chevron_right">chevron_right</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex items-center justify-between hover:bg-surface-container transition-colors group cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-tertiary group-hover:bg-tertiary-container/20 transition-colors">
+<span class="material-symbols-outlined" data-icon="folder_open">folder_open</span>
+</div>
+<div>
+<h3 class="font-body text-sm font-medium text-on-surface group-hover:text-primary transition-colors">Q3 Marketing Site</h3>
+<p class="text-xs text-on-surface-variant mt-0.5">Updated 5h ago</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</section>
+<!-- Active Canvases -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="text-xl font-headline font-semibold text-on-surface tracking-tight">Active Canvases</h2>
+<button class="p-1 rounded-md hover:bg-surface-container-high text-on-surface-variant transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-surface-container border border-outline-variant rounded-lg p-3 hover:bg-surface-container-high transition-colors cursor-pointer group aspect-[4/3] flex flex-col justify-end relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-surface-container-high to-surface-container opacity-50"></div>
+<div class="relative z-10 flex items-center justify-between">
+<h3 class="font-body text-sm font-medium text-on-surface group-hover:text-primary transition-colors truncate pr-2">Architecture v2</h3>
+<span class="material-symbols-outlined text-primary text-sm" data-icon="draw">draw</span>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-lg p-3 hover:bg-surface-container-high transition-colors cursor-pointer group aspect-[4/3] flex flex-col justify-end relative overflow-hidden">
+<div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-surface-container-high via-surface-container to-surface-container opacity-50"></div>
+<div class="relative z-10 flex items-center justify-between">
+<h3 class="font-body text-sm font-medium text-on-surface group-hover:text-primary transition-colors truncate pr-2">Flow diagram</h3>
+<span class="material-symbols-outlined text-on-surface-variant text-sm group-hover:text-primary transition-colors" data-icon="draw">draw</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="md:hidden bg-surface dark:bg-surface text-label font-label text-xs text-primary dark:text-primary fixed bottom-0 left-0 w-full flex justify-around items-center pt-2 pb-6 px-4 z-50">
+<button class="flex flex-col items-center justify-center text-primary dark:text-primary bg-primary-container/20 rounded-xl px-3 py-1 scale-95 active:scale-90 transition-transform hover:text-on-surface dark:hover:text-on-surface">
+<span class="material-symbols-outlined mb-1" data-icon="home" data-weight="fill">home</span>
+<span>Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1 scale-95 active:scale-90 transition-transform hover:text-on-surface dark:hover:text-on-surface">
+<span class="material-symbols-outlined mb-1" data-icon="inbox">inbox</span>
+<span>Inbox</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1 scale-95 active:scale-90 transition-transform hover:text-on-surface dark:hover:text-on-surface">
+<span class="material-symbols-outlined mb-1" data-icon="view_kanban">view_kanban</span>
+<span>Kanban</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1 scale-95 active:scale-90 transition-transform hover:text-on-surface dark:hover:text-on-surface">
+<span class="material-symbols-outlined mb-1" data-icon="polyline">polyline</span>
+<span>Canvas</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1 scale-95 active:scale-90 transition-transform hover:text-on-surface dark:hover:text-on-surface">
+<span class="material-symbols-outlined mb-1" data-icon="menu">menu</span>
+<span>Menu</span>
+</button>
+</nav>
+<!-- Desktop Side Nav (Hidden on mobile, placeholder for structure as per responsive pivot rule) -->
+<aside class="hidden md:flex flex-col w-64 border-r border-outline-variant bg-surface h-screen fixed left-0 top-0 pt-16 -z-10 opacity-0 pointer-events-none">
+<!-- Kept semantic shell rule: "On WEB (hidden md:flex), hide the BottomNavBar and use the full nav cluster in the TopAppBar." - Nav is in TopAppBar contextually, SideNav is suppressed for this single page view focus -->
+</aside>
+</body></html>

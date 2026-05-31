@@ -1,0 +1,312 @@
+// This is your Prisma schema file.
+// Learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ── Enums ──────────────────────────────────────────────────────────────────────
+
+enum ProjectStatus {
+  active
+  paused
+  completed
+  archived
+}
+
+enum NoteSource {
+  text
+  audio
+  canvas
+  imported
+}
+
+enum NoteType {
+  note
+  idea
+  todo
+  decision
+  reminder
+}
+
+enum NoteStatus {
+  loose
+  suggested
+  classified
+  resolved
+  archived
+}
+
+enum AudioStatus {
+  recording
+  saved
+  compressed
+  uploaded
+  deleted
+}
+
+enum TranscriptionStatus {
+  pending
+  processing
+  completed
+  failed
+}
+
+enum TaskStatus {
+  backlog
+  todo
+  doing
+  review
+  done
+  archived
+}
+
+enum TaskPriority {
+  low
+  medium
+  high
+  urgent
+}
+
+enum SyncStatus {
+  synced
+  pending
+  syncing
+  conflict
+  failed
+}
+
+enum EntityType {
+  note
+  task
+  project
+  canvas_session
+}
+
+enum SyncOperationStatus {
+  pending
+  processing
+  synced
+  failed
+  conflict
+}
+
+enum SyncOperationAction {
+  create
+  update
+  delete
+}
+
+enum VersionSource {
+  local
+  server
+}
+
+enum VersionReason {
+  created
+  updated
+  conflict
+  manual_restore
+  autosave
+}
+
+// ── Models ─────────────────────────────────────────────────────────────────────
+
+model User {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  projects       Project[]
+  notes          Note[]
+  tasks          Task[]
+  canvasSessions CanvasSession[]
+  syncOps        SyncOperation[]
+  versions       EntityVersion[]
+
+  @@map("users")
+}
+
+model Project {
+  id          String        @id @default(uuid())
+  userId      String
+  name        String
+  description String?
+  status      ProjectStatus @default(active)
+  color       String?
+  icon        String?
+  syncStatus  SyncStatus    @default(pending)
+  version     Int           @default(1)
+  lastSyncedVersion Int     @default(0)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  user         User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  noteProjects NoteProject[]
+  taskProjects TaskProject[]
+  canvasProjects CanvasProject[]
+
+  @@index([userId])
+  @@map("projects")
+}
+
+model Note {
+  id                  String              @id @default(uuid())
+  userId              String
+  title               String?
+  content             String
+  source              NoteSource          @default(text)
+  type                NoteType            @default(note)
+  status              NoteStatus          @default(loose)
+  audioUrl            String?
+  localAudioPath      String?
+  audioStatus         AudioStatus?
+  transcriptionText   String?
+  transcriptionStatus TranscriptionStatus?
+  keepOriginalAudio   Boolean?
+  tags                String[]            @default([])
+  reminderAt          DateTime?
+  version             Int                 @default(1)
+  lastSyncedVersion   Int                 @default(0)
+  syncStatus          SyncStatus          @default(pending)
+  createdAt           DateTime            @default(now())
+  updatedAt           DateTime            @updatedAt
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  noteProjects NoteProject[]
+  sourceTasks  Task[]        @relation("NoteToTask")
+
+  @@index([userId])
+  @@index([status])
+  @@map("notes")
+}
+
+model Task {
+  id                String       @id @default(uuid())
+  userId            String
+  title             String
+  description       String?
+  sourceNoteId      String?
+  status            TaskStatus   @default(backlog)
+  priority          TaskPriority @default(medium)
+  dueDate           DateTime?
+  reminderAt        DateTime?
+  version           Int          @default(1)
+  lastSyncedVersion Int          @default(0)
+  syncStatus        SyncStatus   @default(pending)
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sourceNote   Note?         @relation("NoteToTask", fields: [sourceNoteId], references: [id])
+  taskProjects TaskProject[]
+
+  @@index([userId])
+  @@index([status])
+  @@map("tasks")
+}
+
+model CanvasSession {
+  id                String     @id @default(uuid())
+  userId            String
+  name              String
+  description       String?
+  data              Json
+  thumbnailUrl      String?
+  version           Int        @default(1)
+  lastSyncedVersion Int        @default(0)
+  syncStatus        SyncStatus @default(pending)
+  createdAt         DateTime   @default(now())
+  updatedAt         DateTime   @updatedAt
+
+  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  canvasProjects CanvasProject[]
+
+  @@index([userId])
+  @@map("canvas_sessions")
+}
+
+// ── Relationship tables ────────────────────────────────────────────────────────
+
+model NoteProject {
+  id        String   @id @default(uuid())
+  noteId    String
+  projectId String
+  createdAt DateTime @default(now())
+
+  note    Note    @relation(fields: [noteId], references: [id], onDelete: Cascade)
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@unique([noteId, projectId])
+  @@map("note_projects")
+}
+
+model TaskProject {
+  id        String   @id @default(uuid())
+  taskId    String
+  projectId String
+  createdAt DateTime @default(now())
+
+  task    Task    @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@unique([taskId, projectId])
+  @@map("task_projects")
+}
+
+model CanvasProject {
+  id              String   @id @default(uuid())
+  canvasSessionId String
+  projectId       String
+  createdAt       DateTime @default(now())
+
+  canvasSession CanvasSession @relation(fields: [canvasSessionId], references: [id], onDelete: Cascade)
+  project       Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@unique([canvasSessionId, projectId])
+  @@map("canvas_projects")
+}
+
+// ── Versioning & Sync ──────────────────────────────────────────────────────────
+
+model EntityVersion {
+  id         String        @id @default(uuid())
+  userId     String
+  entityType EntityType
+  entityId   String
+  version    Int
+  data       Json
+  source     VersionSource
+  reason     VersionReason
+  createdAt  DateTime      @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([entityType, entityId])
+  @@map("entity_versions")
+}
+
+model SyncOperation {
+  id         String              @id @default(uuid())
+  userId     String
+  entityType EntityType
+  entityId   String
+  operation  SyncOperationAction
+  payload    Json
+  status     SyncOperationStatus @default(pending)
+  createdAt  DateTime            @default(now())
+  syncedAt   DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, status])
+  @@map("sync_operations")
+}

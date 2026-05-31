@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Settings - Overthinking</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#fafafa",
+                        "inverse-on-surface": "#09090b",
+                        "surface-dim": "#0c0c0f",
+                        "outline": "#52525b",
+                        "tertiary-fixed-dim": "#6ee7b7",
+                        "surface-container": "#121215",
+                        "secondary-fixed-dim": "#71717a",
+                        "on-tertiary-fixed-variant": "#047857",
+                        "on-surface-variant": "#a1a1aa",
+                        "on-secondary-fixed-variant": "#3f3f46",
+                        "on-primary-container": "#ede9fe",
+                        "tertiary-fixed": "#bbf7d0",
+                        "on-error": "#1a0000",
+                        "surface-container-high": "#18181b",
+                        "surface-bright": "#18181b",
+                        "surface": "#0c0c0f",
+                        "secondary-fixed": "#a1a1aa",
+                        "on-tertiary-container": "#bbf7d0",
+                        "on-secondary-container": "#a1a1aa",
+                        "secondary-container": "#27272a",
+                        "on-primary-fixed-variant": "#5b21b6",
+                        "primary-fixed-dim": "#c4b5fd",
+                        "outline-variant": "#27272a",
+                        "surface-container-low": "#0f0f12",
+                        "secondary": "#71717a",
+                        "surface-variant": "#18181b",
+                        "on-tertiary": "#001a12",
+                        "surface-tint": "#a78bfa",
+                        "on-primary": "#0a0012",
+                        "primary-container": "#7c3aed",
+                        "primary-fixed": "#ede9fe",
+                        "tertiary-container": "#065f46",
+                        "surface-container-lowest": "#09090b",
+                        "surface-container-highest": "#1e1e22",
+                        "on-tertiary-fixed": "#003318",
+                        "on-background": "#fafafa",
+                        "on-secondary": "#09090b",
+                        "tertiary": "#34d399",
+                        "on-primary-fixed": "#2e1065",
+                        "inverse-surface": "#fafafa",
+                        "error": "#ef4444",
+                        "background": "#09090b",
+                        "on-error-container": "#fca5a5",
+                        "inverse-primary": "#5b21b6",
+                        "error-container": "#3b1111",
+                        "on-secondary-fixed": "#18181b",
+                        "primary": "#a78bfa"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {},
+                    "fontFamily": {
+                        "headline": ["Geist", "sans-serif"],
+                        "display": ["Geist", "sans-serif"],
+                        "body": ["Geist", "sans-serif"],
+                        "label": ["Geist", "sans-serif"]
+                    },
+                    "fontSize": {}
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Geist', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body">
+<!-- TopAppBar (Based on JSON, modified for Settings context) -->
+<header class="bg-surface w-full top-0 sticky border-b border-outline-variant flex items-center justify-between px-4 py-3 z-40 transition-colors duration-200">
+<button aria-label="Back" class="text-primary hover:bg-surface-container-high rounded-full p-2 flex items-center justify-center transition-colors duration-200">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline tracking-tighter text-on-surface text-xl font-bold">Settings</h1>
+<div class="w-10"></div> <!-- Spacer for centering -->
+</header>
+<!-- Main Content -->
+<main class="flex-grow overflow-y-auto pb-24 px-4 pt-6 max-w-md mx-auto w-full space-y-2">
+<!-- Settings Group 1 -->
+<div class="bg-surface-container rounded-lg border border-outline-variant overflow-hidden">
+<a class="flex items-center justify-between p-4 hover:bg-surface-container-high transition-colors border-b border-outline-variant group" href="#">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors" data-icon="person">person</span>
+<span class="text-on-surface font-medium">Profile</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="chevron_right">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-4 hover:bg-surface-container-high transition-colors border-b border-outline-variant group" href="#">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors" data-icon="palette">palette</span>
+<span class="text-on-surface font-medium">Appearance</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="chevron_right">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-4 hover:bg-surface-container-high transition-colors group" href="#">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors" data-icon="mic">mic</span>
+<span class="text-on-surface font-medium">Audio</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="chevron_right">chevron_right</span>
+</a>
+</div>
+<!-- Settings Group 2 -->
+<div class="bg-surface-container rounded-lg border border-outline-variant overflow-hidden mt-6">
+<a class="flex items-center justify-between p-4 hover:bg-surface-container-high transition-colors border-b border-outline-variant group" href="#">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors" data-icon="cloud_sync">cloud_sync</span>
+<span class="text-on-surface font-medium">Offline &amp; Sync</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="chevron_right">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-4 hover:bg-surface-container-high transition-colors border-b border-outline-variant group" href="#">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors" data-icon="lock">lock</span>
+<span class="text-on-surface font-medium">Privacy</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="chevron_right">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-4 hover:bg-surface-container-high transition-colors group" href="#">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors" data-icon="storage">storage</span>
+<span class="text-on-surface font-medium">Data Management</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="chevron_right">chevron_right</span>
+</a>
+</div>
+<!-- Settings Group 3 -->
+<div class="bg-surface-container rounded-lg border border-outline-variant overflow-hidden mt-6">
+<a class="flex items-center justify-between p-4 hover:bg-surface-container-high transition-colors group" href="#">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors" data-icon="info">info</span>
+<span class="text-on-surface font-medium">About</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="chevron_right">chevron_right</span>
+</a>
+</div>
+<!-- Log Out Action -->
+<div class="mt-8 mb-4">
+<button class="w-full flex items-center justify-center gap-2 p-4 rounded-lg border border-error/20 bg-error-container/10 hover:bg-error-container/30 text-error transition-colors font-medium">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                Log Out
+            </button>
+</div>
+</main>
+<!-- BottomNavBar (From JSON) -->
+<!-- Note: Settings is technically a sub-page, but instructions requested keeping the bottom nav shell. 
+         Normally, for a strict top-level only nav, we'd suppress it. Following explicit user prompt to include it.
+         Active state is NONE since Settings is not in the nav array (Home, Inbox, Kanban, Canvas, Menu). -->
+<nav class="bg-surface fixed bottom-0 left-0 w-full flex justify-around items-center pt-2 pb-6 px-4 border-t border-outline-variant z-50 transition-colors duration-200 hidden">
+<!-- Replaced with semantic bottom nav implementation to avoid structural issues with the above class string from JSON -->
+</nav>
+<div class="fixed bottom-0 left-0 w-full flex justify-around items-center pt-2 pb-6 px-4 bg-surface z-50 md:hidden shadow-[0_-4px_24px_rgba(0,0,0,0.5)]">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 scale-95 active:scale-90 transition-transform hover:text-on-surface group" href="#">
+<span class="material-symbols-outlined group-hover:text-on-surface transition-colors" data-icon="home">home</span>
+<span class="text-label font-label text-xs mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 scale-95 active:scale-90 transition-transform hover:text-on-surface group" href="#">
+<span class="material-symbols-outlined group-hover:text-on-surface transition-colors" data-icon="inbox">inbox</span>
+<span class="text-label font-label text-xs mt-1">Inbox</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 scale-95 active:scale-90 transition-transform hover:text-on-surface group" href="#">
+<span class="material-symbols-outlined group-hover:text-on-surface transition-colors" data-icon="view_kanban">view_kanban</span>
+<span class="text-label font-label text-xs mt-1">Kanban</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 scale-95 active:scale-90 transition-transform hover:text-on-surface group" href="#">
+<span class="material-symbols-outlined group-hover:text-on-surface transition-colors" data-icon="polyline">polyline</span>
+<span class="text-label font-label text-xs mt-1">Canvas</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary bg-primary-container/20 rounded-xl px-3 py-1 scale-95 active:scale-90 transition-transform group" href="#">
+<span class="material-symbols-outlined" data-icon="menu" style="font-variation-settings: 'FILL' 1;">menu</span>
+<span class="text-label font-label text-xs mt-1">Menu</span>
+</a>
+</div>
+</body></html>

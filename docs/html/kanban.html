@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Overthinking - Kanban</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#065f46",
+                        "inverse-on-surface": "#09090b",
+                        "primary": "#a78bfa",
+                        "tertiary-fixed-dim": "#6ee7b7",
+                        "primary-container": "#7c3aed",
+                        "primary-fixed-dim": "#c4b5fd",
+                        "on-error-container": "#fca5a5",
+                        "tertiary": "#34d399",
+                        "surface-bright": "#18181b",
+                        "on-primary": "#0a0012",
+                        "on-error": "#1a0000",
+                        "surface-container": "#121215",
+                        "surface": "#0c0c0f",
+                        "secondary-fixed-dim": "#71717a",
+                        "inverse-surface": "#fafafa",
+                        "surface-container-highest": "#1e1e22",
+                        "surface-variant": "#18181b",
+                        "surface-container-lowest": "#09090b",
+                        "on-tertiary-fixed": "#003318",
+                        "surface-container-high": "#18181b",
+                        "secondary-fixed": "#a1a1aa",
+                        "on-surface": "#fafafa",
+                        "on-secondary-fixed": "#18181b",
+                        "on-primary-fixed": "#2e1065",
+                        "outline": "#52525b",
+                        "on-primary-container": "#ede9fe",
+                        "surface-container-low": "#0f0f12",
+                        "outline-variant": "#27272a",
+                        "on-tertiary-container": "#bbf7d0",
+                        "tertiary-fixed": "#bbf7d0",
+                        "surface-dim": "#0c0c0f",
+                        "secondary-container": "#27272a",
+                        "on-tertiary-fixed-variant": "#047857",
+                        "error": "#ef4444",
+                        "on-primary-fixed-variant": "#5b21b6",
+                        "inverse-primary": "#5b21b6",
+                        "on-secondary-fixed-variant": "#3f3f46",
+                        "on-secondary-container": "#a1a1aa",
+                        "secondary": "#71717a",
+                        "on-background": "#fafafa",
+                        "primary-fixed": "#ede9fe",
+                        "background": "#09090b",
+                        "on-secondary": "#09090b",
+                        "error-container": "#3b1111",
+                        "surface-tint": "#a78bfa",
+                        "on-surface-variant": "#a1a1aa",
+                        "on-tertiary": "#001a12"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Geist", "sans-serif"],
+                        "display": ["Geist", "sans-serif"],
+                        "body": ["Geist", "sans-serif"],
+                        "label": ["Geist", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary-container/30 selection:text-primary min-h-screen flex flex-col relative">
+<header class="w-full top-0 sticky bg-surface dark:bg-surface border-b border-outline-variant dark:border-outline-variant flex items-center justify-between px-4 py-2 z-40 transition-colors duration-200 flat no shadows">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary dark:text-primary" style="font-variation-settings: 'FILL' 1;">cloud_sync</span>
+<h1 class="text-xl font-bold tracking-tighter text-primary dark:text-primary font-headline">Overthinking</h1>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant shrink-0">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="A moody, high-contrast digital portrait of a software developer in a dark room illuminated only by the purple and emerald glow of dual monitors. The aesthetic is sleek, modern, and developer-focused, matching the Obsidian design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBU2U6F10llT6K7SNHtqqpN2dhOykZm-DAAHIUuOH6X4E5mMj5gOmyo_JJ3OEe55LYTxYIf4kvbqnTTVokoK3OHNXuq7QYsS5lDep1Kt8yZxAxkNeaK3s1LrjYm8aXxG9VS3C0PMo3cSS7yIeLKKDGKwgKgkz4LLjHTu9WikbI09Mq29hiH2oEf4CR8kl0HWSVzgtXnfl9-4nLZgU_aP2K097AvkD0J6foBBJbHMKRstqOoYBYZWuu2acVulVhQ9XkTVWfgoqSNH9Y"/>
+</div>
+</header>
+<main class="flex-1 w-full max-w-md mx-auto relative pb-28">
+<div class="sticky top-[53px] z-30 bg-background/90 backdrop-blur-md border-b border-outline-variant">
+<div class="flex items-center gap-2 px-4 py-3 overflow-x-auto no-scrollbar">
+<button class="px-4 py-1.5 rounded-full border border-outline-variant text-on-surface-variant text-sm font-label whitespace-nowrap hover:bg-surface-container-high transition-colors">Backlog</button>
+<button class="px-4 py-1.5 rounded-full border border-outline-variant text-on-surface-variant text-sm font-label whitespace-nowrap hover:bg-surface-container-high transition-colors">To Do</button>
+<button class="px-4 py-1.5 rounded-full bg-primary-container/20 text-primary border border-primary/30 text-sm font-label whitespace-nowrap shadow-[0_0_12px_rgba(167,139,250,0.1)]">Doing</button>
+<button class="px-4 py-1.5 rounded-full border border-outline-variant text-on-surface-variant text-sm font-label whitespace-nowrap hover:bg-surface-container-high transition-colors">Review</button>
+</div>
+</div>
+<div class="px-4 py-6 space-y-4">
+<div class="bg-surface-container border border-outline-variant rounded-lg p-4 hover:bg-surface-container-high transition-colors group cursor-pointer relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-error rounded-l-lg opacity-80"></div>
+<div class="flex justify-between items-start mb-3">
+<h3 class="font-headline text-on-surface text-base tracking-tighter leading-snug pr-4">Build sync engine</h3>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">more_horiz</span>
+</button>
+</div>
+<div class="flex flex-wrap items-center gap-2 text-xs font-label mt-2">
+<span class="px-2 py-0.5 rounded border border-error/30 text-error bg-error/10 tracking-wide uppercase font-medium">High</span>
+<span class="px-2 py-0.5 rounded border border-outline-variant text-secondary">Overthinking</span>
+<div class="flex items-center gap-1.5 text-on-surface-variant ml-auto bg-surface-container-lowest px-2 py-1 rounded border border-outline-variant/50">
+<span class="material-symbols-outlined text-[14px]">sync_problem</span>
+<span class="tracking-tight">Pending sync</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-lg p-4 hover:bg-surface-container-high transition-colors group cursor-pointer relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary/50 rounded-l-lg opacity-50"></div>
+<div class="flex justify-between items-start mb-3">
+<h3 class="font-headline text-on-surface text-base tracking-tighter leading-snug pr-4">Design dark mode tokens</h3>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">more_horiz</span>
+</button>
+</div>
+<div class="flex flex-wrap items-center gap-2 text-xs font-label mt-2">
+<span class="px-2 py-0.5 rounded border border-primary/30 text-primary bg-primary/10 tracking-wide uppercase font-medium">Med</span>
+<span class="px-2 py-0.5 rounded border border-outline-variant text-secondary">Overthinking</span>
+<div class="flex items-center gap-1.5 text-tertiary ml-auto bg-tertiary/10 px-2 py-1 rounded border border-tertiary/20">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">cloud_done</span>
+<span class="tracking-tight">Synced</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-lg p-4 hover:bg-surface-container-high transition-colors group cursor-pointer relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-error rounded-l-lg opacity-80"></div>
+<div class="flex justify-between items-start mb-3">
+<h3 class="font-headline text-on-surface text-base tracking-tighter leading-snug pr-4">Refactor state management</h3>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">more_horiz</span>
+</button>
+</div>
+<div class="flex flex-wrap items-center gap-2 text-xs font-label mt-2">
+<span class="px-2 py-0.5 rounded border border-error/30 text-error bg-error/10 tracking-wide uppercase font-medium">High</span>
+<span class="px-2 py-0.5 rounded border border-outline-variant text-secondary">Platform</span>
+<div class="flex items-center gap-1.5 text-tertiary ml-auto bg-tertiary/10 px-2 py-1 rounded border border-tertiary/20">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">cloud_done</span>
+<span class="tracking-tight">Synced</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-primary text-on-primary rounded-xl flex items-center justify-center shadow-[0_4px_24px_rgba(167,139,250,0.3)] hover:bg-primary-container hover:scale-105 active:scale-95 transition-all duration-200 z-40 border border-primary-fixed-dim/50 md:right-auto md:left-1/2 md:-ml-7 md:bottom-28">
+<span class="material-symbols-outlined text-2xl font-bold">add</span>
+</button>
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center pt-2 pb-6 px-4 bg-surface dark:bg-surface border-t border-outline-variant dark:border-outline-variant z-50 md:hidden">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1 hover:text-on-surface dark:hover:text-on-surface scale-95 active:scale-90 transition-transform group">
+<span class="material-symbols-outlined mb-1 group-hover:text-primary transition-colors">home</span>
+<span class="text-label font-label text-xs">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1 hover:text-on-surface dark:hover:text-on-surface scale-95 active:scale-90 transition-transform group">
+<span class="material-symbols-outlined mb-1 group-hover:text-primary transition-colors">inbox</span>
+<span class="text-label font-label text-xs">Inbox</span>
+</button>
+<button class="flex flex-col items-center justify-center text-primary dark:text-primary bg-primary-container/20 rounded-xl px-3 py-1 scale-95 active:scale-90 transition-transform border border-primary/20 shadow-[0_0_10px_rgba(167,139,250,0.1)]">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">view_kanban</span>
+<span class="text-label font-label text-xs font-medium text-primary dark:text-primary">Kanban</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1 hover:text-on-surface dark:hover:text-on-surface scale-95 active:scale-90 transition-transform group">
+<span class="material-symbols-outlined mb-1 group-hover:text-primary transition-colors">polyline</span>
+<span class="text-label font-label text-xs">Canvas</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1 hover:text-on-surface dark:hover:text-on-surface scale-95 active:scale-90 transition-transform group">
+<span class="material-symbols-outlined mb-1 group-hover:text-primary transition-colors">menu</span>
+<span class="text-label font-label text-xs">Menu</span>
+</button>
+</nav>
+</body></html>

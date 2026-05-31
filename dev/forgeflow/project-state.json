@@ -1,0 +1,69 @@
+{
+  "projectName": "Overthinking",
+  "configuredAgents": ["codex", "claude"],
+  "activeAgent": null,
+  "paths": {
+    "docs": "./docs",
+    "specs": "./docs/specs",
+    "skills": "./dev/skills",
+    "state": "./dev/forgeflow",
+    "agents": "./dev/agents"
+  },
+  "stack": {
+    "monorepo": "pnpm workspaces + Turborepo",
+    "frontend": "Angular 21 standalone + PWA + Angular Material + Dexie + Konva",
+    "localDb": "Dexie.js (IndexedDB)",
+    "canvas": "Konva.js",
+    "backend": "NestJS 11 + TypeScript",
+    "orm": "Prisma 6 + PostgreSQL 16",
+    "validation": "Zod",
+    "queue": "BullMQ + Redis 7 (stub para MVP)",
+    "storage": "MinIO (dev) / S3 (prod)",
+    "auth": "JWT + Refresh Tokens"
+  },
+  "apps": { "web": "apps/web", "api": "apps/api" },
+  "packages": {
+    "domain": "packages/domain",
+    "schemas": "packages/schemas",
+    "sync": "packages/sync",
+    "canvas": "packages/canvas",
+    "audio": "packages/audio",
+    "utils": "packages/utils",
+    "config": "packages/config"
+  },
+  "agentRuntime": {
+    "cli": "claude",
+    "commandTemplate": "claude",
+    "runtimes": {
+      "codex": { "cli": "codex", "commandTemplate": "codex" },
+      "claude": { "cli": "claude", "commandTemplate": "claude" }
+    }
+  },
+  "currentPhase": "review",
+  "currentImplementationPhase": 12,
+  "status": {
+    "planning": "completed",
+    "implementation": "completed",
+    "review": "in_progress",
+    "testing": "pending",
+    "handoff": "pending"
+  },
+  "phases": {
+    "0": "completed", "1": "completed", "2": "completed",
+    "3": "completed", "4": "completed", "5": "completed",
+    "6": "completed", "7": "completed", "8": "completed",
+    "9": "completed", "10": "completed", "11": "completed",
+    "12": "completed"
+  },
+  "uiReview": {
+    "sprint1": "completed",
+    "sprint2": "completed",
+    "sprint3": "completed",
+    "sprint4": "completed"
+  },
+  "openQuestions": 0,
+  "lastRuntimeUsed": "claude",
+  "lastUpdatedBy": "forgeflow",
+  "version": 5,
+  "updatedAt": "2026-05-31T00:00:00.000Z"
+}

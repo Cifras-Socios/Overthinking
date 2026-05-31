@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Audio Note Modal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "outline": "#52525b",
+                "on-tertiary-container": "#bbf7d0",
+                "on-tertiary": "#001a12",
+                "secondary-fixed-dim": "#71717a",
+                "surface": "#0c0c0f",
+                "primary-container": "#7c3aed",
+                "surface-container-lowest": "#09090b",
+                "on-primary-fixed": "#2e1065",
+                "on-primary-fixed-variant": "#5b21b6",
+                "tertiary-container": "#065f46",
+                "surface-container": "#121215",
+                "tertiary-fixed-dim": "#6ee7b7",
+                "surface-container-low": "#0f0f12",
+                "surface-variant": "#18181b",
+                "secondary": "#71717a",
+                "surface-container-high": "#18181b",
+                "tertiary": "#34d399",
+                "on-tertiary-fixed": "#003318",
+                "primary-fixed": "#ede9fe",
+                "on-error-container": "#fca5a5",
+                "on-tertiary-fixed-variant": "#047857",
+                "on-surface-variant": "#a1a1aa",
+                "inverse-on-surface": "#09090b",
+                "background": "#09090b",
+                "on-primary": "#0a0012",
+                "error": "#ef4444",
+                "on-secondary": "#09090b",
+                "on-secondary-fixed": "#18181b",
+                "on-surface": "#fafafa",
+                "tertiary-fixed": "#bbf7d0",
+                "on-error": "#1a0000",
+                "on-primary-container": "#ede9fe",
+                "surface-container-highest": "#1e1e22",
+                "primary": "#a78bfa",
+                "surface-dim": "#0c0c0f",
+                "on-secondary-container": "#a1a1aa",
+                "primary-fixed-dim": "#c4b5fd",
+                "outline-variant": "#27272a",
+                "inverse-surface": "#fafafa",
+                "error-container": "#3b1111",
+                "on-background": "#fafafa",
+                "surface-tint": "#a78bfa",
+                "secondary-fixed": "#a1a1aa",
+                "on-secondary-fixed-variant": "#3f3f46",
+                "surface-bright": "#18181b",
+                "inverse-primary": "#5b21b6",
+                "secondary-container": "#27272a"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "spacing": {},
+        "fontFamily": {
+                "headline": [
+                        "Geist"
+                ],
+                "display": [
+                        "Geist"
+                ],
+                "body": [
+                        "Geist"
+                ],
+                "label": [
+                        "Geist"
+                ]
+        },
+        "fontSize": {}
+},
+    },
+  }
+</script>
+<style>
+  body {
+    font-family: 'Geist', sans-serif;
+  }
+  .waveform-bar {
+    animation: pulse 1s infinite alternate ease-in-out;
+  }
+  @keyframes pulse {
+    0% { height: 10px; }
+    100% { height: 40px; }
+  }
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface h-screen w-screen flex items-center justify-center overflow-hidden">
+<!-- Mobile Container (Mockup for preview) -->
+<div class="w-full max-w-md h-[800px] max-h-screen bg-surface-container-lowest relative shadow-2xl overflow-hidden flex flex-col">
+<!-- State 1: Recording -->
+<div class="flex-1 flex flex-col p-6 h-full transition-opacity duration-300" id="state-recording">
+<!-- Header -->
+<div class="flex justify-between items-center mb-8">
+<h2 class="text-lg font-headline tracking-tighter text-on-surface">Record Note</h2>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer" onclick="toggleState()">close</span>
+</div>
+<!-- Main Content -->
+<div class="flex-1 flex flex-col items-center justify-center space-y-12">
+<!-- Timer -->
+<div class="text-6xl font-display font-medium text-on-surface tracking-tighter">
+          00:32
+        </div>
+<!-- Waveform Visualization -->
+<div class="flex items-center space-x-1 h-12 w-full justify-center">
+<!-- Animated Bars -->
+<div class="w-1 bg-primary rounded-full waveform-bar" style="animation-delay: 0.1s; height: 20px;"></div>
+<div class="w-1 bg-primary rounded-full waveform-bar" style="animation-delay: 0.3s; height: 35px;"></div>
+<div class="w-1 bg-primary rounded-full waveform-bar" style="animation-delay: 0.2s; height: 15px;"></div>
+<div class="w-1 bg-primary rounded-full waveform-bar" style="animation-delay: 0.5s; height: 40px;"></div>
+<div class="w-1 bg-primary rounded-full waveform-bar" style="animation-delay: 0.1s; height: 25px;"></div>
+<div class="w-1 bg-primary rounded-full waveform-bar" style="animation-delay: 0.4s; height: 10px;"></div>
+<div class="w-1 bg-primary rounded-full waveform-bar" style="animation-delay: 0.2s; height: 30px;"></div>
+<div class="w-1 bg-primary rounded-full waveform-bar" style="animation-delay: 0.6s; height: 15px;"></div>
+<div class="w-1 bg-primary rounded-full waveform-bar" style="animation-delay: 0.3s; height: 35px;"></div>
+<div class="w-1 bg-primary rounded-full waveform-bar" style="animation-delay: 0.1s; height: 20px;"></div>
+</div>
+<!-- Status Label -->
+<div class="flex items-center space-x-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">cloud_done</span>
+<span>Saved locally while recording</span>
+</div>
+</div>
+<!-- Bottom Actions -->
+<div class="mt-auto pt-6 flex space-x-4">
+<button class="flex-1 py-3 px-4 rounded-lg text-on-surface-variant font-medium hover:bg-surface-variant transition-colors border border-transparent">
+          Cancel
+        </button>
+<button class="flex-1 py-3 px-4 rounded-lg bg-error/10 text-error border border-error/20 font-medium hover:bg-error/20 transition-colors flex items-center justify-center space-x-2" onclick="toggleState()">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">stop_circle</span>
+<span>Stop</span>
+</button>
+</div>
+</div>
+<!-- State 2: Review (Initially Hidden) -->
+<div class="flex-1 flex flex-col p-6 h-full absolute inset-0 bg-surface-container-lowest transition-opacity duration-300 opacity-0 pointer-events-none" id="state-review">
+<!-- Header -->
+<div class="flex justify-between items-center mb-6">
+<h2 class="text-lg font-headline tracking-tighter text-on-surface">Review Note</h2>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer" onclick="toggleState()">close</span>
+</div>
+<div class="flex-1 overflow-y-auto space-y-6 pb-24">
+<!-- Audio Player -->
+<div class="bg-surface-container p-4 rounded-xl border border-outline-variant flex flex-col space-y-4">
+<div class="flex items-center space-x-4">
+<button class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-primary-fixed-dim transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<div class="flex-1">
+<!-- Progress Bar -->
+<div class="h-1.5 w-full bg-surface-variant rounded-full overflow-hidden relative">
+<div class="absolute top-0 left-0 h-full w-1/3 bg-primary rounded-full"></div>
+</div>
+</div>
+<div class="text-xs text-on-surface-variant font-medium tabular-nums">
+              00:00 / 00:47
+            </div>
+</div>
+</div>
+<!-- Info Notice -->
+<div class="flex items-start space-x-3 bg-surface-container-low p-3 rounded-lg border border-outline-variant/50">
+<span class="material-symbols-outlined text-primary text-xl mt-0.5" style="font-variation-settings: 'FILL' 1;">info</span>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+            This audio will be transcribed when online.
+          </p>
+</div>
+<!-- Title Input -->
+<div class="space-y-2">
+<label class="text-sm font-medium text-on-surface">Title <span class="text-on-surface-variant font-normal">(Optional)</span></label>
+<input class="w-full bg-surface-container border border-outline-variant rounded-lg px-4 py-3 text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent focus:ring-offset-2 focus:ring-offset-background transition-all" placeholder="e.g., Morning thoughts..." type="text"/>
+</div>
+<!-- Projects -->
+<div class="space-y-3">
+<label class="text-sm font-medium text-on-surface">Projects <span class="text-on-surface-variant font-normal">(Optional)</span></label>
+<button class="flex items-center space-x-2 text-sm text-primary hover:text-primary-fixed-dim transition-colors">
+<span class="material-symbols-outlined text-lg">add</span>
+<span>Add project</span>
+</button>
+</div>
+</div>
+<!-- Bottom Actions -->
+<div class="absolute bottom-0 left-0 w-full p-4 bg-surface-container-lowest border-t border-outline-variant flex flex-col space-y-3">
+<button class="w-full py-3 px-4 rounded-lg text-on-surface border border-outline-variant font-medium hover:bg-surface-variant transition-colors flex items-center justify-center space-x-2" onclick="toggleState()">
+<span class="material-symbols-outlined">mic</span>
+<span>Record again</span>
+</button>
+<div class="flex space-x-3">
+<button class="flex-1 py-3 px-4 rounded-lg text-on-surface-variant font-medium hover:bg-surface-variant transition-colors border border-transparent">
+            Cancel
+          </button>
+<button class="flex-[2] py-3 px-4 rounded-lg bg-primary text-on-primary font-medium hover:bg-primary-fixed-dim transition-colors shadow-[0_0_15px_rgba(167,139,250,0.15)]">
+            Save as note
+          </button>
+</div>
+</div>
+</div>
+</div>
+<script>
+    let isRecording = true;
+    
+    function toggleState() {
+      const recordingState = document.getElementById('state-recording');
+      const reviewState = document.getElementById('state-review');
+      
+      if (isRecording) {
+        // Switch to Review
+        recordingState.classList.add('opacity-0', 'pointer-events-none');
+        reviewState.classList.remove('opacity-0', 'pointer-events-none');
+      } else {
+        // Switch back to Recording
+        recordingState.classList.remove('opacity-0', 'pointer-events-none');
+        reviewState.classList.add('opacity-0', 'pointer-events-none');
+      }
+      isRecording = !isRecording;
+    }
+  </script>
+</body></html>

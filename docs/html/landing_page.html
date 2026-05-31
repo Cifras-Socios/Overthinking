@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Overthinking - Your External Brain</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#18181b",
+                        "surface-container": "#121215",
+                        "secondary-fixed-dim": "#71717a",
+                        "error": "#ef4444",
+                        "background": "#09090b",
+                        "tertiary": "#34d399",
+                        "on-error": "#1a0000",
+                        "surface-container-highest": "#1e1e22",
+                        "inverse-surface": "#fafafa",
+                        "surface": "#0c0c0f",
+                        "secondary": "#71717a",
+                        "on-tertiary-fixed": "#003318",
+                        "on-primary-container": "#ede9fe",
+                        "tertiary-container": "#065f46",
+                        "on-secondary": "#09090b",
+                        "on-background": "#fafafa",
+                        "on-tertiary-fixed-variant": "#047857",
+                        "surface-container-low": "#0f0f12",
+                        "on-primary-fixed": "#2e1065",
+                        "surface-tint": "#a78bfa",
+                        "outline-variant": "#27272a",
+                        "on-secondary-fixed-variant": "#3f3f46",
+                        "surface-variant": "#18181b",
+                        "secondary-container": "#27272a",
+                        "on-surface": "#fafafa",
+                        "tertiary-fixed-dim": "#6ee7b7",
+                        "on-secondary-fixed": "#18181b",
+                        "secondary-fixed": "#a1a1aa",
+                        "primary-fixed-dim": "#c4b5fd",
+                        "outline": "#52525b",
+                        "on-tertiary": "#001a12",
+                        "on-surface-variant": "#a1a1aa",
+                        "primary-fixed": "#ede9fe",
+                        "surface-bright": "#18181b",
+                        "on-error-container": "#fca5a5",
+                        "inverse-primary": "#5b21b6",
+                        "inverse-on-surface": "#09090b",
+                        "surface-dim": "#0c0c0f",
+                        "tertiary-fixed": "#bbf7d0",
+                        "primary-container": "#7c3aed",
+                        "on-primary-fixed-variant": "#5b21b6",
+                        "surface-container-lowest": "#09090b",
+                        "on-primary": "#0a0012",
+                        "primary": "#a78bfa",
+                        "error-container": "#3b1111",
+                        "on-secondary-container": "#a1a1aa",
+                        "on-tertiary-container": "#bbf7d0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Geist", "sans-serif"],
+                        "display": ["Geist", "sans-serif"],
+                        "body": ["Geist", "sans-serif"],
+                        "label": ["Geist", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Geist', sans-serif;
+            background-color: #09090b;
+            color: #fafafa;
+        }
+        .bg-grid-pattern {
+            background-image: linear-gradient(to right, #27272a 1px, transparent 1px),
+                              linear-gradient(to bottom, #27272a 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col pt-16">
+<!-- TopAppBar JSON Component -->
+<header class="fixed top-0 w-full z-50 bg-background dark:bg-background border-b border-outline-variant flex justify-between items-center h-16 px-6 mx-auto">
+<div class="flex items-center gap-2 text-primary dark:text-primary">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="text-xl font-headline font-bold text-on-background tracking-tighter">Overthinking</span>
+</div>
+<button class="font-headline tracking-tight text-primary font-bold hover:text-primary transition-colors duration-200 active:scale-95 transition-transform flex items-center gap-2">
+            Create account
+        </button>
+</header>
+<main class="flex-grow">
+<!-- Hero Section -->
+<section class="relative pt-24 pb-32 overflow-hidden flex flex-col items-center justify-center text-center px-6 min-h-[707px]">
+<div class="absolute inset-0 bg-grid-pattern opacity-20 pointer-events-none"></div>
+<div class="absolute inset-0 bg-gradient-to-b from-transparent to-background pointer-events-none"></div>
+<div class="relative z-10 max-w-4xl mx-auto space-y-8">
+<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-outline-variant bg-surface-container text-sm text-secondary font-medium tracking-wide mb-4">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                    Now in public beta
+                </div>
+<h1 class="text-5xl md:text-7xl font-display font-bold tracking-tight text-on-background leading-tight">
+                    Your external brain for <span class="text-primary">thoughts</span>, tasks, projects, and visual ideas.
+                </h1>
+<p class="text-xl md:text-2xl text-secondary max-w-2xl mx-auto font-light">
+                    Capture first. Organize later.
+                </p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-8">
+<button class="w-full sm:w-auto px-8 py-4 bg-primary text-on-primary font-bold rounded-lg hover:bg-primary-fixed-dim transition-colors duration-200 active:scale-95 border border-transparent focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background">
+                        Create account
+                    </button>
+<button class="w-full sm:w-auto px-8 py-4 bg-transparent text-on-background font-medium rounded-lg border border-outline-variant hover:bg-surface-container transition-colors duration-200 active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background">
+                        Login
+                    </button>
+</div>
+</div>
+</section>
+<!-- Feature Grid (Bento Style) -->
+<section class="py-24 px-6 bg-surface-container-lowest">
+<div class="max-w-7xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Card 1: Quick capture -->
+<div class="col-span-1 md:col-span-1 bg-surface-container border border-outline-variant rounded-xl p-8 flex flex-col gap-6 hover:bg-surface-container-high transition-colors duration-300 group">
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest border border-outline-variant flex items-center justify-center text-primary group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined" data-icon="mic">mic</span>
+</div>
+<div>
+<h3 class="text-xl font-headline font-bold text-on-background mb-2">Quick capture</h3>
+<p class="text-secondary">Text and audio.</p>
+</div>
+</div>
+<!-- Card 2: Global Kanban -->
+<div class="col-span-1 md:col-span-1 bg-surface-container border border-outline-variant rounded-xl p-8 flex flex-col gap-6 hover:bg-surface-container-high transition-colors duration-300 group">
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest border border-outline-variant flex items-center justify-center text-primary group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined" data-icon="view_kanban">view_kanban</span>
+</div>
+<div>
+<h3 class="text-xl font-headline font-bold text-on-background mb-2">Global Kanban</h3>
+<p class="text-secondary">Tasks anywhere.</p>
+</div>
+</div>
+<!-- Card 3: Visual canvas -->
+<div class="col-span-1 md:col-span-1 bg-surface-container border border-outline-variant rounded-xl p-8 flex flex-col gap-6 hover:bg-surface-container-high transition-colors duration-300 group">
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest border border-outline-variant flex items-center justify-center text-primary group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined" data-icon="brush">brush</span>
+</div>
+<div>
+<h3 class="text-xl font-headline font-bold text-on-background mb-2">Visual canvas</h3>
+<p class="text-secondary">Draw your ideas.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Offline Section -->
+<section class="py-32 px-6 border-t border-outline-variant relative overflow-hidden">
+<div class="absolute right-0 top-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="max-w-4xl mx-auto text-center relative z-10 space-y-8">
+<div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-surface-container border border-outline-variant text-secondary mb-4 mx-auto">
+<span class="material-symbols-outlined text-3xl" data-icon="wifi_off">wifi_off</span>
+</div>
+<h2 class="text-4xl md:text-5xl font-display font-bold tracking-tight text-on-background">
+                    Use it even without internet.
+                </h2>
+<p class="text-xl text-secondary max-w-2xl mx-auto font-light">
+                    Your thoughts are saved locally and synced when possible.
+                </p>
+<div class="pt-8">
+<div class="inline-flex items-center gap-3 px-6 py-3 rounded-lg border border-outline-variant bg-surface-container-lowest font-mono text-sm text-secondary">
+<span class="material-symbols-outlined text-tertiary text-sm" data-icon="sync">sync</span>
+                        Local-first architecture
+                    </div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer JSON Component -->
+<footer class="w-full bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-outline-variant">
+<div class="flex flex-col md:flex-row justify-between items-center py-12 px-8 max-w-7xl mx-auto gap-4">
+<div class="text-lg font-headline font-bold text-on-background">
+                Overthinking
+            </div>
+<nav class="flex flex-wrap items-center justify-center gap-6">
+<a class="font-body text-sm text-secondary hover:text-tertiary transition-colors duration-200 underline-offset-4 hover:underline" href="#">Privacy</a>
+<a class="font-body text-sm text-secondary hover:text-tertiary transition-colors duration-200 underline-offset-4 hover:underline" href="#">Terms</a>
+<a class="font-body text-sm text-secondary hover:text-tertiary transition-colors duration-200 underline-offset-4 hover:underline" href="#">Changelog</a>
+<a class="font-body text-sm text-secondary hover:text-tertiary transition-colors duration-200 underline-offset-4 hover:underline" href="#">Github</a>
+</nav>
+<div class="font-body text-sm text-secondary">
+                © 2024 Overthinking. Built for focus.
+            </div>
+</div>
+</footer>
+</body></html>
