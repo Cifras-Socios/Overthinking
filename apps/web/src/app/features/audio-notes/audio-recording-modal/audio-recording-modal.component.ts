@@ -19,6 +19,7 @@ export interface AudioRecordingResult {
   title?: string;
   audioBlob: Blob;
   projectId?: string;
+  durationSeconds: number;
 }
 
 type RecordingState = 'recording' | 'review';
@@ -146,13 +147,14 @@ type RecordingState = 'recording' | 'review';
       width: 100%;
       max-width: 480px;
       min-height: 520px;
-      background: #09090b;
-      color: #fafafa;
+      background: var(--ot-surface-container-lowest);
+      color: var(--ot-on-surface);
       display: flex;
       flex-direction: column;
       position: relative;
-      border-radius: 16px;
+      border-radius: 12px;
       overflow: hidden;
+      font-family: var(--ot-font);
     }
 
     .state-panel {
@@ -174,8 +176,8 @@ type RecordingState = 'recording' | 'review';
       margin: 0;
       font-size: 18px;
       font-weight: 600;
-      color: #fafafa;
-      letter-spacing: -0.5px;
+      color: var(--ot-on-surface);
+      letter-spacing: 0;
     }
 
     /* Recording state */
@@ -191,8 +193,8 @@ type RecordingState = 'recording' | 'review';
     .timer-display {
       font-size: 64px;
       font-weight: 500;
-      color: #fafafa;
-      letter-spacing: -2px;
+      color: var(--ot-on-surface);
+      letter-spacing: 0;
       font-variant-numeric: tabular-nums;
     }
 
@@ -207,7 +209,7 @@ type RecordingState = 'recording' | 'review';
 
     .waveform-bar {
       width: 4px;
-      background: #a78bfa;
+      background: var(--ot-primary);
       border-radius: 9999px;
       animation: waveform-pulse 1s infinite alternate ease-in-out;
     }
@@ -222,18 +224,18 @@ type RecordingState = 'recording' | 'review';
       align-items: center;
       gap: 8px;
       font-size: 14px;
-      color: #a1a1aa;
+      color: var(--ot-on-surface-variant);
     }
 
     .status-icon {
       font-size: 18px;
       width: 18px;
       height: 18px;
-      color: #34d399;
+      color: var(--ot-tertiary);
     }
 
     .status-text {
-      color: #a1a1aa;
+      color: var(--ot-on-surface-variant);
     }
 
     .recording-actions {
@@ -244,13 +246,13 @@ type RecordingState = 'recording' | 'review';
 
     .cancel-btn {
       flex: 1;
-      color: #a1a1aa !important;
+      color: var(--ot-on-surface-variant) !important;
     }
 
     .stop-btn {
       flex: 1;
       background: rgba(239, 68, 68, 0.1) !important;
-      color: #ef4444 !important;
+      color: var(--ot-error) !important;
       border: 1px solid rgba(239, 68, 68, 0.2) !important;
       border-radius: 8px !important;
       display: flex;
@@ -270,8 +272,8 @@ type RecordingState = 'recording' | 'review';
     }
 
     .audio-player {
-      background: #121215;
-      border: 1px solid #27272a;
+      background: var(--ot-surface-container);
+      border: 1px solid var(--ot-outline-variant);
       border-radius: 12px;
       padding: 16px;
       display: flex;
@@ -283,8 +285,8 @@ type RecordingState = 'recording' | 'review';
       width: 40px !important;
       height: 40px !important;
       border-radius: 50% !important;
-      background: #a78bfa !important;
-      color: #0a0012 !important;
+      background: var(--ot-primary) !important;
+      color: var(--ot-on-primary) !important;
       flex-shrink: 0;
     }
 
@@ -295,7 +297,7 @@ type RecordingState = 'recording' | 'review';
     .progress-track {
       height: 6px;
       width: 100%;
-      background: #18181b;
+      background: var(--ot-surface-variant);
       border-radius: 9999px;
       overflow: hidden;
       cursor: pointer;
@@ -307,14 +309,14 @@ type RecordingState = 'recording' | 'review';
       top: 0;
       left: 0;
       height: 100%;
-      background: #a78bfa;
+      background: var(--ot-primary);
       border-radius: 9999px;
       transition: width 0.1s linear;
     }
 
     .duration-text {
       font-size: 12px;
-      color: #a1a1aa;
+      color: var(--ot-on-surface-variant);
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
     }
@@ -323,14 +325,14 @@ type RecordingState = 'recording' | 'review';
       display: flex;
       align-items: flex-start;
       gap: 12px;
-      background: #0f0f12;
+      background: var(--ot-surface-container-low);
       border: 1px solid rgba(39, 39, 42, 0.5);
       border-radius: 8px;
       padding: 12px;
     }
 
     .info-icon {
-      color: #a78bfa;
+      color: var(--ot-primary);
       font-size: 20px;
       width: 20px;
       height: 20px;
@@ -341,7 +343,7 @@ type RecordingState = 'recording' | 'review';
     .info-notice p {
       margin: 0;
       font-size: 14px;
-      color: #a1a1aa;
+      color: var(--ot-on-surface-variant);
       line-height: 1.5;
     }
 
@@ -371,14 +373,14 @@ type RecordingState = 'recording' | 'review';
       flex-direction: column;
       gap: 12px;
       margin-top: 16px;
-      border-top: 1px solid #27272a;
+      border-top: 1px solid var(--ot-outline-variant);
       padding-top: 16px;
     }
 
     .record-again-btn {
       width: 100%;
-      border: 1px solid #27272a !important;
-      color: #fafafa !important;
+      border: 1px solid var(--ot-outline-variant) !important;
+      color: var(--ot-on-surface) !important;
       border-radius: 8px !important;
     }
 
@@ -443,7 +445,9 @@ export class AudioRecordingModalComponent implements OnInit, OnDestroy {
   }
 
   durationDisplay(): string {
-    const secs = Math.floor(this.audioDurationSecs());
+    const raw = this.audioDurationSecs();
+    // webm from MediaRecorder often reports Infinity — fall back to elapsed recording time
+    const secs = Math.floor(isFinite(raw) && raw > 0 ? raw : this.elapsedSeconds());
     const m = Math.floor(secs / 60).toString().padStart(2, '0');
     const s = (secs % 60).toString().padStart(2, '0');
     return `${m}:${s}`;
@@ -503,7 +507,8 @@ export class AudioRecordingModalComponent implements OnInit, OnDestroy {
     if (!this.audioUrl) return;
     this.audioElement = new Audio(this.audioUrl);
     this.audioElement.onloadedmetadata = () => {
-      this.audioDurationSecs.set(this.audioElement?.duration ?? 0);
+      const d = this.audioElement?.duration ?? 0;
+      if (isFinite(d) && d > 0) this.audioDurationSecs.set(d);
     };
     this.audioElement.ontimeupdate = () => {
       const current = this.audioElement?.currentTime ?? 0;
@@ -557,6 +562,7 @@ export class AudioRecordingModalComponent implements OnInit, OnDestroy {
       title: this.noteTitle.trim() || undefined,
       audioBlob: this.audioBlob,
       projectId: this.selectedProjectId || undefined,
+      durationSeconds: this.elapsedSeconds(),
     };
     this.dialogRef.close(result);
   }

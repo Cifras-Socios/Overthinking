@@ -6,7 +6,7 @@ export const CreateNoteSchema = z.object({
   source: z.enum(['text', 'audio', 'canvas', 'imported']).default('text'),
   type: z.enum(['note', 'idea', 'todo', 'decision', 'reminder']).default('note'),
   tags: z.array(z.string()).default([]),
-  projectIds: z.array(z.string().uuid()).optional(),
+  projectIds: z.array(z.string().min(1)).optional(),
   reminderAt: z.coerce.date().optional(),
 });
 
@@ -17,11 +17,11 @@ export const UpdateNoteSchema = CreateNoteSchema.partial().extend({
 });
 
 export const ConvertNoteToTaskSchema = z.object({
-  noteId: z.string().uuid(),
+  noteId: z.string().min(1),
   taskTitle: z.string().min(1).max(200),
   priority: z.enum(['low', 'medium', 'high', 'urgent']).default('medium'),
   markNoteAsResolved: z.boolean().default(false),
-  projectIds: z.array(z.string().uuid()).optional(),
+  projectIds: z.array(z.string().min(1)).optional(),
 });
 
 export type CreateNoteDto = z.infer<typeof CreateNoteSchema>;

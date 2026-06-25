@@ -12,10 +12,6 @@ import {
   Validators,
 } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { MatButtonModule } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatIconModule } from '@angular/material/icon';
 import { AuthService } from '../../../core/auth/auth.service';
@@ -28,234 +24,351 @@ import { AuthService } from '../../../core/auth/auth.service';
     CommonModule,
     ReactiveFormsModule,
     RouterLink,
-    MatFormFieldModule,
-    MatInputModule,
-    MatButtonModule,
-    MatCardModule,
     MatProgressSpinnerModule,
     MatIconModule,
   ],
   template: `
     <div class="auth-container">
-      <mat-card class="auth-card">
-        <mat-card-header>
-          <mat-card-title>
-            <div class="brand">
-              <mat-icon>cloud_sync</mat-icon>
-              <span>Overthinking</span>
-            </div>
-          </mat-card-title>
-          <mat-card-subtitle>Precision in Darkness</mat-card-subtitle>
-        </mat-card-header>
+      <div class="auth-card">
+        <!-- Brand -->
+        <div class="brand">
+          <mat-icon class="brand-icon">cloud_sync</mat-icon>
+          <span class="brand-name">Overthinking</span>
+        </div>
+        <p class="brand-tagline">Precision in Darkness</p>
 
-        <mat-card-content>
-          <form [formGroup]="form" (ngSubmit)="onSubmit()">
-            <mat-form-field appearance="outline" class="full-width">
-              <mat-label>Email</mat-label>
+        <!-- Form -->
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">
+          <!-- Email -->
+          <div class="field-group">
+            <label class="field-label">Email</label>
+            <div class="input-wrapper">
+              <mat-icon class="input-icon">email</mat-icon>
               <input
-                matInput
+                class="field-input"
                 type="email"
                 formControlName="email"
                 placeholder="developer@overthinking.app"
                 autocomplete="email"
               />
-              <mat-icon matPrefix>email</mat-icon>
-              @if (form.get('email')?.hasError('required') && form.get('email')?.touched) {
-                <mat-error>Email is required</mat-error>
-              }
-              @if (form.get('email')?.hasError('email') && form.get('email')?.touched) {
-                <mat-error>Please enter a valid email</mat-error>
-              }
-            </mat-form-field>
+            </div>
+            @if (form.get('email')?.hasError('email') && form.get('email')?.touched) {
+              <span class="field-error">Please enter a valid email</span>
+            }
+          </div>
 
-            <div class="password-label-row">
-              <span class="password-label">Password</span>
+          <!-- Password -->
+          <div class="field-group">
+            <div class="field-label-row">
+              <label class="field-label">Password</label>
               <a class="forgot-link" href="#" (click)="$event.preventDefault()">Forgot password?</a>
             </div>
-
-            <mat-form-field appearance="outline" class="full-width">
-              <mat-label>Password</mat-label>
+            <div class="input-wrapper">
+              <mat-icon class="input-icon">lock</mat-icon>
               <input
-                matInput
+                class="field-input"
                 [type]="showPassword() ? 'text' : 'password'"
                 formControlName="password"
                 autocomplete="current-password"
               />
-              <mat-icon matPrefix>lock</mat-icon>
               <button
-                mat-icon-button
-                matSuffix
                 type="button"
+                class="toggle-visibility"
                 (click)="showPassword.set(!showPassword())"
               >
                 <mat-icon>{{ showPassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
               </button>
-              @if (form.get('password')?.hasError('required') && form.get('password')?.touched) {
-                <mat-error>Password is required</mat-error>
-              }
-            </mat-form-field>
+            </div>
+          </div>
 
-            @if (errorMessage()) {
-              <div class="error-banner">
-                <mat-icon>error</mat-icon>
-                <span>{{ errorMessage() }}</span>
-              </div>
+          @if (errorMessage()) {
+            <div class="error-banner">
+              <mat-icon>error_outline</mat-icon>
+              <span>{{ errorMessage() }}</span>
+            </div>
+          }
+
+          <button
+            type="submit"
+            class="submit-btn"
+            [disabled]="loading() || form.invalid"
+          >
+            @if (loading()) {
+              <mat-progress-spinner diameter="20" mode="indeterminate" />
+            } @else {
+              Login
             }
+          </button>
+        </form>
 
-            <button
-              mat-raised-button
-              color="primary"
-              type="submit"
-              class="full-width submit-btn"
-              [disabled]="loading() || form.invalid"
-            >
-              @if (loading()) {
-                <mat-progress-spinner diameter="20" mode="indeterminate" />
-              } @else {
-                Login
-              }
-            </button>
-          </form>
-        </mat-card-content>
-
-        <mat-card-actions>
-          <p class="register-link">
-            Don't have an account?
-            <a mat-button color="primary" routerLink="/auth/register">Create account</a>
-          </p>
-        </mat-card-actions>
-      </mat-card>
+        <p class="register-link">
+          Don't have an account?
+          <a routerLink="/auth/register">Create account</a>
+        </p>
+      </div>
 
       <div class="offline-notice">
-        <mat-icon class="notice-icon">info</mat-icon>
+        <div class="notice-icon-wrap">
+          <mat-icon class="notice-icon">info</mat-icon>
+        </div>
         <span>You need internet connection to login for the first time.</span>
       </div>
     </div>
   `,
   styles: [
     `
+    :host {
+      display: contents;
+    }
+
     .auth-container {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       min-height: 100vh;
-      background: radial-gradient(ellipse at center, rgba(103,80,164,0.15) 0%, #09090b 70%);
+      background: var(--ot-background);
+      color: var(--ot-on-surface);
+      font-family: var(--ot-font);
       padding: 16px;
       gap: 16px;
     }
 
+    /* Card */
     .auth-card {
       width: 100%;
-      max-width: 420px;
-      padding: 24px;
+      max-width: 448px;
+      background: var(--ot-surface-container);
+      border: 1px solid var(--ot-outline-variant);
+      border-radius: 12px;
+      padding: 32px;
     }
 
+    /* Brand */
     .brand {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 24px;
-      font-weight: 700;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 6px;
     }
 
-    .brand mat-icon {
+    .brand-icon {
       font-size: 32px;
       width: 32px;
       height: 32px;
-      color: #a78bfa;
+      line-height: 1;
+      color: var(--ot-primary);
     }
 
-    mat-card-header {
-      margin-bottom: 24px;
+    .brand-name {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--ot-on-surface);
+      letter-spacing: 0;
     }
 
-    mat-card-title {
-      margin-bottom: 8px;
+    .brand-tagline {
+      text-align: center;
+      font-size: 13px;
+      color: var(--ot-on-surface-variant);
+      margin: 0 0 28px;
     }
 
-    .full-width {
-      width: 100%;
-    }
-
+    /* Fields */
     form {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 16px;
     }
 
-    .password-label-row {
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: -4px;
     }
 
-    .password-label {
-      font-size: 12px;
-      color: rgba(255,255,255,0.6);
+    .field-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ot-secondary);
     }
 
     .forgot-link {
-      font-size: 12px;
-      color: #a78bfa;
+      font-size: 13px;
+      color: var(--ot-primary);
       text-decoration: none;
     }
 
     .forgot-link:hover {
-      color: #c4b5fd;
-      text-decoration: underline;
+      color: var(--ot-primary-fixed-dim);
+    }
+
+    .input-wrapper {
+      display: flex;
+      align-items: center;
+      background: var(--ot-surface-container-lowest);
+      border: 1px solid var(--ot-outline-variant);
+      border-radius: 8px;
+      padding: 0 14px;
+      height: 48px;
+      gap: 10px;
+      transition: border-color 0.15s;
+    }
+
+    .input-wrapper:focus-within {
+      border-color: var(--ot-primary);
+      box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.25);
+    }
+
+    .input-icon {
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+      line-height: 1;
+      color: var(--ot-outline);
+      flex-shrink: 0;
+    }
+
+    .field-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--ot-on-surface);
+      font-size: 14px;
+      caret-color: var(--ot-primary);
+    }
+
+    .field-input::placeholder {
+      color: var(--ot-outline);
+    }
+
+    .toggle-visibility {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      color: var(--ot-outline);
+      flex-shrink: 0;
+    }
+
+    .toggle-visibility mat-icon {
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+    }
+
+    .field-error {
+      font-size: 11px;
+      color: var(--ot-error);
     }
 
     .error-banner {
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 12px;
-      background: rgba(244, 67, 54, 0.1);
-      border: 1px solid rgba(244, 67, 54, 0.3);
-      border-radius: 4px;
-      color: #f44336;
-      font-size: 14px;
+      padding: 10px 14px;
+      background: rgba(248, 113, 113, 0.08);
+      border: 1px solid rgba(248, 113, 113, 0.25);
+      border-radius: 8px;
+      color: var(--ot-error);
+      font-size: 13px;
     }
 
+    .error-banner mat-icon {
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Submit button */
     .submit-btn {
-      margin-top: 8px;
+      width: 100%;
       height: 48px;
+      background: var(--ot-primary);
+      color: var(--ot-on-primary);
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+      margin-top: 4px;
     }
 
+    .submit-btn:hover:not(:disabled) {
+      background: var(--ot-primary-fixed-dim);
+    }
+
+    .submit-btn:disabled {
+      background: rgba(167, 139, 250, 0.45);
+      color: var(--ot-on-primary-container);
+      cursor: not-allowed;
+    }
+
+    /* Register link */
     .register-link {
       text-align: center;
-      width: 100%;
-      margin: 0;
-      color: rgba(255,255,255,0.6);
-      font-size: 14px;
+      margin: 20px 0 0;
+      font-size: 13px;
+      color: var(--ot-secondary);
     }
 
-    mat-card-actions {
-      padding-top: 16px;
+    .register-link a {
+      color: var(--ot-primary);
+      font-weight: 600;
+      text-decoration: none;
     }
 
+    .register-link a:hover {
+      color: var(--ot-primary-fixed-dim);
+    }
+
+    /* Offline notice */
     .offline-notice {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       width: 100%;
-      max-width: 420px;
+      max-width: 448px;
       padding: 12px 16px;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.08);
+      background: var(--ot-surface-container-high);
+      border: 1px solid var(--ot-outline-variant);
       border-radius: 8px;
       font-size: 13px;
-      color: rgba(255,255,255,0.6);
+      color: var(--ot-on-surface-variant);
+      line-height: 1.4;
+    }
+
+    .notice-icon-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--ot-tertiary-container);
+      flex-shrink: 0;
     }
 
     .notice-icon {
-      color: #34d399;
-      font-size: 20px;
-      width: 20px;
-      height: 20px;
-      flex-shrink: 0;
+      font-size: 16px;
+      width: 16px;
+      height: 16px;
+      color: var(--ot-tertiary-fixed);
     }
   `,
   ],

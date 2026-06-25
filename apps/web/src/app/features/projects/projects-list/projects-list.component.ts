@@ -15,6 +15,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatDialog } from '@angular/material/dialog';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import type { Project } from '@overthinking/domain';
 import { ProjectsApiService, type CreateProjectDto } from '../../../data-access/api-clients/projects-api.service';
 import { CreateProjectDialogComponent } from './create-project-dialog.component';
@@ -33,6 +34,7 @@ type FilterStatus = 'active' | 'paused' | 'archived';
     MatIconModule,
     MatChipsModule,
     MatProgressSpinnerModule,
+    MatTooltipModule,
   ],
   template: `
     <div class="projects-container">
@@ -148,7 +150,12 @@ type FilterStatus = 'active' | 'paused' | 'archived';
   `,
   styles: [
     `
-    .projects-container { max-width: 800px; margin: 0 auto; }
+    .projects-container {
+      max-width: 768px;
+      margin: 0 auto;
+      color: var(--ot-on-surface);
+      font-family: var(--ot-font);
+    }
 
     .page-header {
       display: flex;
@@ -163,8 +170,8 @@ type FilterStatus = 'active' | 'paused' | 'archived';
       gap: 12px;
     }
 
-    .page-title h1 { margin: 0; font-size: 28px; font-weight: 700; }
-    .page-title mat-icon { font-size: 28px; width: 28px; height: 28px; color: #6750a4; }
+    .page-title h1 { margin: 0; font-size: 24px; font-weight: 700; }
+    .page-title mat-icon { font-size: 28px; width: 28px; height: 28px; color: var(--ot-primary); }
 
     .header-actions {
       display: flex;
@@ -177,14 +184,14 @@ type FilterStatus = 'active' | 'paused' | 'archived';
       display: flex;
       align-items: center;
       gap: 8px;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.12);
+      background: var(--ot-surface-container);
+      border: 1px solid var(--ot-outline-variant);
       border-radius: 8px;
       padding: 4px 12px;
       margin-bottom: 16px;
     }
 
-    .search-bar mat-icon { color: rgba(255,255,255,0.4); font-size: 18px; width: 18px; height: 18px; }
+    .search-bar mat-icon { color: var(--ot-on-surface-variant); font-size: 18px; width: 18px; height: 18px; }
 
     .search-input {
       flex: 1;
@@ -210,22 +217,22 @@ type FilterStatus = 'active' | 'paused' | 'archived';
       border-radius: 99px;
       font-size: 13px;
       font-weight: 500;
-      border: 1px solid rgba(255,255,255,0.12);
-      background: rgba(255,255,255,0.04);
-      color: rgba(255,255,255,0.6);
+      border: 1px solid var(--ot-outline-variant);
+      background: var(--ot-surface-container);
+      color: var(--ot-on-surface-variant);
       cursor: pointer;
       white-space: nowrap;
       transition: background 0.15s, color 0.15s;
     }
 
     .filter-chip.active {
-      background: rgba(255,255,255,0.12);
-      color: #fff;
-      border-color: rgba(255,255,255,0.2);
+      background: var(--ot-secondary-container);
+      color: var(--ot-on-surface);
+      border-color: var(--ot-outline-variant);
     }
 
     .filter-chip:hover:not(.active) {
-      background: rgba(255,255,255,0.08);
+      background: var(--ot-surface-container-high);
     }
 
     .loading-state, .empty-state {
@@ -241,12 +248,12 @@ type FilterStatus = 'active' | 'paused' | 'archived';
       width: 64px;
       height: 64px;
       border-radius: 50%;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.1);
+      background: var(--ot-surface-container);
+      border: 1px solid var(--ot-outline-variant);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: rgba(255,255,255,0.4);
+      color: var(--ot-on-surface-variant);
     }
 
     .empty-icon-wrap mat-icon { font-size: 28px; width: 28px; height: 28px; }
@@ -264,13 +271,16 @@ type FilterStatus = 'active' | 'paused' | 'archived';
       align-items: center;
       gap: 14px;
       padding: 16px;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
+      margin-bottom: 12px;
+      border: 1px solid var(--ot-outline-variant);
+      border-radius: 8px;
+      background: var(--ot-surface-container);
       cursor: pointer;
       transition: background 0.15s;
     }
 
     .project-row:hover {
-      background: rgba(255,255,255,0.04);
+      background: var(--ot-surface-container-high);
     }
 
     .project-row:hover .chevron-icon {
@@ -305,14 +315,14 @@ type FilterStatus = 'active' | 'paused' | 'archived';
       align-items: center;
       gap: 4px;
       font-size: 12px;
-      color: rgba(255,255,255,0.45);
+      color: var(--ot-secondary);
     }
 
     .meta-dot {
       width: 3px;
       height: 3px;
       border-radius: 50%;
-      background: rgba(255,255,255,0.2);
+      background: var(--ot-outline-variant);
     }
 
     .status-text {
@@ -336,14 +346,14 @@ type FilterStatus = 'active' | 'paused' | 'archived';
 
     .project-updated {
       font-size: 11px;
-      color: rgba(255,255,255,0.4);
+      color: var(--ot-on-surface-variant);
       white-space: nowrap;
     }
 
     .chevron-icon {
       opacity: 0;
       transition: opacity 0.15s;
-      color: rgba(255,255,255,0.4);
+      color: var(--ot-on-surface-variant);
       font-size: 18px;
       width: 18px;
       height: 18px;
@@ -410,10 +420,10 @@ export class ProjectsListComponent implements OnInit {
 
   getStatusColor(status: string): string {
     const map: Record<string, string> = {
-      active: '#6750a4',
+      active: '#34d399',
       paused: '#f59e0b',
       archived: '#888',
-      completed: '#6750a4',
+      completed: '#a78bfa',
     };
     return map[status] ?? '#888';
   }

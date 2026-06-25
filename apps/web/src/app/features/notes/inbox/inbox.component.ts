@@ -9,7 +9,6 @@ import {
   computed,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -22,7 +21,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import type { Note } from '@overthinking/domain';
 import { NotesRepository } from '../../../data-access/repositories/notes.repository';
 import { AuthService } from '../../../core/auth/auth.service';
-import { CaptureComponent } from '../../capture/capture.component';
+import { NoteDetailDialogComponent, type NoteDetailDialogResult } from '../note-detail-dialog/note-detail-dialog.component';
 
 type SortOption = 'newest' | 'oldest' | 'az';
 type FilterOption = 'all' | 'notes' | 'tasks' | 'audio';
@@ -33,7 +32,6 @@ type FilterOption = 'all' | 'notes' | 'tasks' | 'audio';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     CommonModule,
-    RouterLink,
     MatCardModule,
     MatButtonModule,
     MatIconModule,
@@ -42,7 +40,6 @@ type FilterOption = 'all' | 'notes' | 'tasks' | 'audio';
     MatTooltipModule,
     MatDividerModule,
     MatProgressSpinnerModule,
-    CaptureComponent,
   ],
   template: `
     <div class="inbox-container">
@@ -56,6 +53,7 @@ type FilterOption = 'all' | 'notes' | 'tasks' | 'audio';
           </h1>
           <!-- Sort dropdown -->
           <button mat-button [matMenuTriggerFor]="sortMenu" class="sort-btn">
+            <mat-icon>sort</mat-icon>
             {{ sortLabel() }}
             <mat-icon>expand_more</mat-icon>
           </button>
@@ -106,7 +104,7 @@ type FilterOption = 'all' | 'notes' | 'tasks' | 'audio';
       } @else {
         <div class="notes-grid">
           @for (note of filteredNotes(); track note.id) {
-            <div class="note-card">
+            <div class="note-card" (click)="openNote(note)">
               <!-- Task-type card -->
               @if (note.type === 'todo') {
                 <div class="note-card-header">
@@ -118,7 +116,7 @@ type FilterOption = 'all' | 'notes' | 'tasks' | 'audio';
                     <span class="sync-dot"></span>
                     {{ getSyncShortLabel(note.syncStatus) }}
                   </div>
-                  <button mat-icon-button class="more-btn" [matMenuTriggerFor]="noteMenu">
+                  <button mat-icon-button class="more-btn" [matMenuTriggerFor]="noteMenu" (click)="$event.stopPropagation()">
                     <mat-icon>more_horiz</mat-icon>
                   </button>
                 </div>
@@ -157,7 +155,7 @@ type FilterOption = 'all' | 'notes' | 'tasks' | 'audio';
                       {{ getSyncShortLabel(note.syncStatus) }}
                     </div>
                   }
-                  <button mat-icon-button class="more-btn" [matMenuTriggerFor]="noteMenu">
+                  <button mat-icon-button class="more-btn" [matMenuTriggerFor]="noteMenu" (click)="$event.stopPropagation()">
                     <mat-icon>more_horiz</mat-icon>
                   </button>
                 </div>
@@ -195,7 +193,7 @@ type FilterOption = 'all' | 'notes' | 'tasks' | 'audio';
                     <span class="sync-dot"></span>
                     {{ getSyncShortLabel(note.syncStatus) }}
                   </div>
-                  <button mat-icon-button class="more-btn" [matMenuTriggerFor]="noteMenu">
+                  <button mat-icon-button class="more-btn" [matMenuTriggerFor]="noteMenu" (click)="$event.stopPropagation()">
                     <mat-icon>more_horiz</mat-icon>
                   </button>
                 </div>
@@ -241,12 +239,14 @@ type FilterOption = 'all' | 'notes' | 'tasks' | 'audio';
   styles: [
     `
     .inbox-container {
-      max-width: 960px;
+      max-width: 1024px;
       margin: 0 auto;
+      color: var(--ot-on-surface);
+      font-family: var(--ot-font);
     }
 
     .page-header {
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .header-top {
@@ -258,8 +258,9 @@ type FilterOption = 'all' | 'notes' | 'tasks' | 'audio';
 
     .page-title-text {
       margin: 0;
-      font-size: 28px;
+      font-size: 24px;
       font-weight: 700;
+      letter-spacing: 0;
       flex: 1;
       display: flex;
       align-items: center;
@@ -267,8 +268,8 @@ type FilterOption = 'all' | 'notes' | 'tasks' | 'audio';
     }
 
     .count-badge {
-      background: #6750a4;
-      color: white;
+      background: var(--ot-primary-container);
+      color: var(--ot-on-primary-container);
       border-radius: 12px;
       padding: 2px 10px;
       font-size: 12px;
@@ -280,13 +281,14 @@ type FilterOption = 'all' | 'notes' | 'tasks' | 'audio';
       align-items: center;
       gap: 4px;
       font-size: 13px;
-      color: rgba(255,255,255,0.6);
-      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--ot-on-surface-variant);
+      border: 1px solid var(--ot-outline-variant);
       border-radius: 8px;
+      background: var(--ot-surface);
     }
 
     .page-subtitle {
-      color: rgba(255,255,255,0.6);
+      color: var(--ot-on-surface-variant);
       margin: 0;
       font-size: 14px;
     }
@@ -305,22 +307,22 @@ type FilterOption = 'all' | 'notes' | 'tasks' | 'audio';
       border-radius: 99px;
       font-size: 13px;
       font-weight: 500;
-      border: 1px solid rgba(255,255,255,0.12);
-      background: rgba(255,255,255,0.04);
-      color: rgba(255,255,255,0.6);
+      border: 1px solid var(--ot-outline-variant);
+      background: var(--ot-surface-container);
+      color: var(--ot-on-surface-variant);
       cursor: pointer;
       white-space: nowrap;
       transition: background 0.15s, color 0.15s;
     }
 
     .filter-chip.active {
-      background: #6750a4;
-      color: #fff;
+      background: var(--ot-primary-container);
+      color: var(--ot-on-primary-container);
       border-color: transparent;
     }
 
     .filter-chip:hover:not(.active) {
-      background: rgba(255,255,255,0.08);
+      background: var(--ot-surface-container-high);
     }
 
     .loading-state, .empty-state {
@@ -331,6 +333,7 @@ type FilterOption = 'all' | 'notes' | 'tasks' | 'audio';
       padding: 64px 16px;
       gap: 16px;
       text-align: center;
+      color: var(--ot-on-surface-variant);
     }
 
     .empty-icon {
@@ -359,18 +362,23 @@ type FilterOption = 'all' | 'notes' | 'tasks' | 'audio';
 
     /* Note card */
     .note-card {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.08);
+      background: var(--ot-surface-container);
+      border: 1px solid var(--ot-outline-variant);
       border-radius: 12px;
-      padding: 16px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       gap: 10px;
       transition: border-color 0.2s;
     }
 
+    .note-card {
+      cursor: pointer;
+    }
+
     .note-card:hover {
-      border-color: rgba(255,255,255,0.16);
+      border-color: var(--ot-outline);
+      background: var(--ot-surface-container-high);
     }
 
     .note-card-header {
@@ -390,15 +398,15 @@ type FilterOption = 'all' | 'notes' | 'tasks' | 'audio';
       font-size: 18px;
       width: 18px;
       height: 18px;
-      color: #d0bcff;
+      color: var(--ot-primary);
     }
 
     .type-label {
       font-size: 11px;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: #d0bcff;
+      letter-spacing: 0;
+      color: var(--ot-primary);
     }
 
     /* Sync pill */
@@ -409,8 +417,8 @@ type FilterOption = 'all' | 'notes' | 'tasks' | 'audio';
       padding: 2px 8px;
       border-radius: 6px;
       font-size: 10px;
-      border: 1px solid rgba(255,255,255,0.08);
-      background: rgba(0,0,0,0.2);
+      border: 1px solid var(--ot-outline-variant);
+      background: var(--ot-surface-container-lowest);
     }
 
     .sync-dot {
@@ -419,14 +427,14 @@ type FilterOption = 'all' | 'notes' | 'tasks' | 'audio';
       border-radius: 50%;
     }
 
-    .sync-synced .sync-dot { background: #4ade80; }
-    .sync-synced { color: #4ade80; }
+    .sync-synced .sync-dot { background: var(--ot-tertiary); }
+    .sync-synced { color: var(--ot-tertiary); }
     .sync-pending .sync-dot { background: #60a5fa; }
     .sync-pending { color: #60a5fa; }
-    .sync-conflict .sync-dot { background: #f87171; }
-    .sync-conflict { color: #f87171; }
-    .sync-failed .sync-dot { background: #f87171; }
-    .sync-failed { color: #f87171; }
+    .sync-conflict .sync-dot { background: var(--ot-error); }
+    .sync-conflict { color: var(--ot-error); }
+    .sync-failed .sync-dot { background: var(--ot-error); }
+    .sync-failed { color: var(--ot-error); }
     .sync-syncing .sync-dot { background: #fbbf24; }
     .sync-syncing { color: #fbbf24; }
 
@@ -435,11 +443,11 @@ type FilterOption = 'all' | 'notes' | 'tasks' | 'audio';
       align-items: center;
       gap: 4px;
       font-size: 10px;
-      color: rgba(255,255,255,0.5);
-      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--ot-on-surface-variant);
+      border: 1px solid var(--ot-outline-variant);
       padding: 2px 8px;
       border-radius: 6px;
-      background: rgba(0,0,0,0.2);
+      background: var(--ot-surface-container-lowest);
     }
 
     .spin-icon {
@@ -473,7 +481,7 @@ type FilterOption = 'all' | 'notes' | 'tasks' | 'audio';
       width: 18px;
       height: 18px;
       border-radius: 4px;
-      border: 2px solid rgba(255,255,255,0.2);
+      border: 2px solid var(--ot-outline-variant);
       flex-shrink: 0;
       margin-top: 2px;
     }
@@ -483,20 +491,20 @@ type FilterOption = 'all' | 'notes' | 'tasks' | 'audio';
       align-items: center;
       gap: 4px;
       font-size: 12px;
-      color: rgba(255,255,255,0.4);
+      color: var(--ot-on-surface-variant);
     }
 
     .task-due mat-icon { font-size: 14px; width: 14px; height: 14px; }
-    .task-due.overdue { color: #f87171; }
-    .task-due.overdue mat-icon { color: #f87171; }
+    .task-due.overdue { color: var(--ot-error); }
+    .task-due.overdue mat-icon { color: var(--ot-error); }
 
     /* Audio player */
     .audio-player {
       display: flex;
       align-items: center;
       gap: 10px;
-      background: rgba(0,0,0,0.2);
-      border: 1px solid rgba(255,255,255,0.08);
+      background: var(--ot-surface-container-lowest);
+      border: 1px solid var(--ot-outline-variant);
       border-radius: 8px;
       padding: 8px 12px;
     }
@@ -505,8 +513,8 @@ type FilterOption = 'all' | 'notes' | 'tasks' | 'audio';
       width: 32px !important;
       height: 32px !important;
       line-height: 32px !important;
-      background: rgba(208, 188, 255, 0.15) !important;
-      color: #d0bcff !important;
+      background: rgba(167, 139, 250, 0.18) !important;
+      color: var(--ot-primary) !important;
       flex-shrink: 0;
     }
 
@@ -515,7 +523,7 @@ type FilterOption = 'all' | 'notes' | 'tasks' | 'audio';
     .progress-track {
       flex: 1;
       height: 4px;
-      background: rgba(255,255,255,0.12);
+      background: var(--ot-surface-container-highest);
       border-radius: 2px;
       cursor: pointer;
       position: relative;
@@ -523,7 +531,7 @@ type FilterOption = 'all' | 'notes' | 'tasks' | 'audio';
 
     .progress-fill {
       height: 100%;
-      background: #d0bcff;
+      background: var(--ot-primary);
       border-radius: 2px;
       transition: width 0.1s;
     }
@@ -531,7 +539,7 @@ type FilterOption = 'all' | 'notes' | 'tasks' | 'audio';
     .audio-duration {
       font-size: 11px;
       font-family: monospace;
-      color: rgba(255,255,255,0.5);
+      color: var(--ot-on-surface-variant);
       white-space: nowrap;
     }
 
@@ -544,7 +552,7 @@ type FilterOption = 'all' | 'notes' | 'tasks' | 'audio';
 
     /* Note content */
     .note-title {
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 600;
       margin: 0;
       line-height: 1.3;
@@ -553,7 +561,7 @@ type FilterOption = 'all' | 'notes' | 'tasks' | 'audio';
     .note-body {
       font-size: 13px;
       line-height: 1.5;
-      opacity: 0.7;
+      color: var(--ot-on-surface-variant);
       margin: 0;
       display: -webkit-box;
       -webkit-line-clamp: 3;
@@ -571,7 +579,7 @@ type FilterOption = 'all' | 'notes' | 'tasks' | 'audio';
 
     .note-date {
       font-size: 11px;
-      opacity: 0.4;
+      color: var(--ot-secondary);
     }
 
     .note-tags {
@@ -583,11 +591,11 @@ type FilterOption = 'all' | 'notes' | 'tasks' | 'audio';
       font-size: 10px;
       padding: 2px 8px;
       border-radius: 10px;
-      background: rgba(103, 80, 164, 0.2);
-      color: #d0bcff;
+      background: rgba(124, 58, 237, 0.2);
+      color: var(--ot-primary);
     }
 
-    .danger-item { color: #f44336; }
+    .danger-item { color: var(--ot-error); }
 
     /* FAB */
     .inbox-fab {
@@ -595,6 +603,8 @@ type FilterOption = 'all' | 'notes' | 'tasks' | 'audio';
       bottom: 88px;
       right: 24px;
       z-index: 100;
+      --mdc-fab-container-color: var(--ot-primary);
+      --mat-fab-foreground-color: var(--ot-on-primary);
     }
   `,
   ],
@@ -746,8 +756,24 @@ export class InboxComponent implements OnInit {
     this.audioProgressMap.set(note.id, 0);
   }
 
+  openNote(note: Note): void {
+    const isMobile = window.innerWidth < 600;
+    const ref = this._dialog.open(NoteDetailDialogComponent, {
+      data: { note },
+      panelClass: isMobile ? ['note-detail-panel', 'note-detail-mobile'] : 'note-detail-panel',
+      width: isMobile ? '100vw' : '560px',
+      maxWidth: '100vw',
+      position: isMobile ? { bottom: '0', left: '0' } : undefined,
+    });
+
+    ref.afterClosed().subscribe((result: NoteDetailDialogResult | undefined) => {
+      if (result?.action === 'assigned' || result?.action === 'archived') {
+        this.allNotes.update(notes => notes.filter(n => n.id !== result.noteId));
+      }
+    });
+  }
+
   openCapture(): void {
-    // Scroll to top to access capture bar
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 

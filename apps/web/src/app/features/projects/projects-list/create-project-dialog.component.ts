@@ -17,7 +17,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 
 const PRESET_COLORS = [
-  '#6750a4', '#ef4444', '#f97316', '#eab308', '#22c55e', '#3b82f6',
+  '#a78bfa', '#ef4444', '#f97316', '#eab308', '#34d399', '#3b82f6',
 ];
 
 @Component({

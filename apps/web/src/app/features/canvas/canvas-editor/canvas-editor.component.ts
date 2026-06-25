@@ -145,6 +145,9 @@ import { db } from '../../../data-access/local-db/db';
       flex-direction: column;
       height: calc(100vh - 112px);
       margin: -24px;
+      background: var(--ot-background);
+      color: var(--ot-on-surface);
+      font-family: var(--ot-font);
     }
 
     .toolbar {
@@ -152,8 +155,8 @@ import { db } from '../../../data-access/local-db/db';
       align-items: center;
       gap: 12px;
       padding: 8px 16px;
-      background: rgba(255,255,255,0.05);
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: var(--ot-surface);
+      border-bottom: 1px solid var(--ot-outline-variant);
       flex-wrap: wrap;
       flex-shrink: 0;
     }
@@ -167,13 +170,13 @@ import { db } from '../../../data-access/local-db/db';
     .toolbar-divider {
       width: 1px;
       height: 20px;
-      background: rgba(255,255,255,0.1);
+      background: var(--ot-outline-variant);
       flex-shrink: 0;
     }
 
     .toolbar-label {
       font-size: 11px;
-      opacity: 0.5;
+      color: var(--ot-secondary);
       text-transform: uppercase;
       font-weight: 600;
       white-space: nowrap;
@@ -183,25 +186,25 @@ import { db } from '../../../data-access/local-db/db';
       width: 36px;
       height: 36px;
       border-radius: 6px;
-      border: 1px solid rgba(255,255,255,0.1);
-      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--ot-outline-variant);
+      background: var(--ot-surface-container);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: rgba(255,255,255,0.5);
+      color: var(--ot-on-surface-variant);
       transition: all 0.2s;
     }
 
     .tool-btn:hover {
-      background: rgba(255,255,255,0.08);
-      color: rgba(255,255,255,0.8);
+      background: var(--ot-surface-container-high);
+      color: var(--ot-on-surface);
     }
 
     .tool-btn.active {
-      background: rgba(103,80,164,0.2);
-      border-color: #a78bfa;
-      color: #a78bfa;
+      background: rgba(124, 58, 237, 0.2);
+      border-color: var(--ot-primary);
+      color: var(--ot-primary);
     }
 
     .tool-btn mat-icon {
@@ -228,10 +231,10 @@ import { db } from '../../../data-access/local-db/db';
     .color-btn:hover { transform: scale(1.2); }
 
     .color-btn.selected {
-      border-color: white;
+      border-color: var(--ot-on-surface);
       width: 26px;
       height: 26px;
-      box-shadow: 0 0 0 2px rgba(255,255,255,0.3);
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3);
     }
 
     .stroke-options {
@@ -243,7 +246,7 @@ import { db } from '../../../data-access/local-db/db';
       width: 32px;
       height: 24px;
       border-radius: 4px;
-      border: 1px solid rgba(255,255,255,0.1);
+      border: 1px solid var(--ot-outline-variant);
       background: transparent;
       cursor: pointer;
       display: flex;
@@ -253,13 +256,13 @@ import { db } from '../../../data-access/local-db/db';
     }
 
     .stroke-btn:hover, .stroke-btn.selected {
-      background: rgba(103, 80, 164, 0.3);
+      background: rgba(124, 58, 237, 0.3);
     }
 
     .stroke-preview {
       display: block;
       width: 18px;
-      background: white;
+      background: var(--ot-on-surface);
       border-radius: 2px;
     }
 
@@ -272,10 +275,10 @@ import { db } from '../../../data-access/local-db/db';
       align-items: center;
       gap: 12px;
       padding: 8px 16px;
-      background: rgba(255,255,255,0.03);
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: var(--ot-surface);
+      border-bottom: 1px solid var(--ot-outline-variant);
       font-size: 13px;
-      color: rgba(255,255,255,0.7);
+      color: var(--ot-on-surface-variant);
       flex-shrink: 0;
     }
 
@@ -283,24 +286,24 @@ import { db } from '../../../data-access/local-db/db';
       font-size: 16px;
       width: 16px;
       height: 16px;
-      color: #34d399;
+      color: var(--ot-tertiary);
     }
 
     .session-name {
       font-weight: 600;
-      color: rgba(255,255,255,0.9);
+      color: var(--ot-on-surface);
     }
 
     .save-status-text {
       font-size: 12px;
-      color: rgba(255,255,255,0.5);
+      color: var(--ot-secondary);
     }
 
     .canvas-wrapper {
       flex: 1;
       overflow: hidden;
       background-color: #050507;
-      background-image: radial-gradient(circle, rgba(255,255,255,0.15) 1px, transparent 1px);
+      background-image: radial-gradient(circle, var(--ot-outline-variant) 1px, transparent 1px);
       background-size: 24px 24px;
     }
 

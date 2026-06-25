@@ -15,10 +15,6 @@ import {
   Validators,
 } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { MatButtonModule } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatIconModule } from '@angular/material/icon';
 import { AuthService } from '../../../core/auth/auth.service';
@@ -40,17 +36,13 @@ function passwordMatchValidator(): ValidatorFn {
     CommonModule,
     ReactiveFormsModule,
     RouterLink,
-    MatFormFieldModule,
-    MatInputModule,
-    MatButtonModule,
-    MatCardModule,
     MatProgressSpinnerModule,
     MatIconModule,
   ],
   template: `
     <div class="auth-container">
       <header class="register-top-bar">
-        <button mat-icon-button routerLink="/auth/login" class="back-btn">
+        <button type="button" routerLink="/auth/login" class="back-btn" aria-label="Go back">
           <mat-icon>arrow_back</mat-icon>
         </button>
         <span class="top-bar-title">Overthinking</span>
@@ -65,76 +57,84 @@ function passwordMatchValidator(): ValidatorFn {
           </div>
 
           <form [formGroup]="form" (ngSubmit)="onSubmit()">
-            <mat-form-field appearance="outline" class="full-width">
-              <mat-label>Full Name</mat-label>
+            <div class="field-group">
+              <label class="field-label">Full Name</label>
+              <div class="input-wrapper">
+                <mat-icon class="input-icon">person</mat-icon>
               <input
-                matInput
+                class="field-input"
                 formControlName="name"
                 placeholder="John Doe"
                 autocomplete="name"
               />
-              <mat-icon matPrefix>person</mat-icon>
+              </div>
               @if (form.get('name')?.hasError('required') && form.get('name')?.touched) {
-                <mat-error>Name is required</mat-error>
+                <span class="field-error">Name is required</span>
               }
-            </mat-form-field>
+            </div>
 
-            <mat-form-field appearance="outline" class="full-width">
-              <mat-label>Email Address</mat-label>
+            <div class="field-group">
+              <label class="field-label">Email Address</label>
+              <div class="input-wrapper">
+                <mat-icon class="input-icon">mail</mat-icon>
               <input
-                matInput
+                class="field-input"
                 type="email"
                 formControlName="email"
                 placeholder="name@example.com"
                 autocomplete="email"
               />
-              <mat-icon matPrefix>mail</mat-icon>
+              </div>
               @if (form.get('email')?.hasError('required') && form.get('email')?.touched) {
-                <mat-error>Email is required</mat-error>
+                <span class="field-error">Email is required</span>
               }
               @if (form.get('email')?.hasError('email') && form.get('email')?.touched) {
-                <mat-error>Please enter a valid email</mat-error>
+                <span class="field-error">Please enter a valid email</span>
               }
-            </mat-form-field>
+            </div>
 
-            <mat-form-field appearance="outline" class="full-width">
-              <mat-label>Password</mat-label>
+            <div class="field-group">
+              <label class="field-label">Password</label>
+              <div class="input-wrapper">
+                <mat-icon class="input-icon">lock</mat-icon>
               <input
-                matInput
+                class="field-input"
                 [type]="showPassword() ? 'text' : 'password'"
                 formControlName="password"
                 autocomplete="new-password"
               />
-              <mat-icon matPrefix>lock</mat-icon>
               <button
-                mat-icon-button
-                matSuffix
                 type="button"
+                class="toggle-visibility"
+                aria-label="Toggle password visibility"
                 (click)="showPassword.set(!showPassword())"
               >
                 <mat-icon>{{ showPassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
               </button>
+              </div>
               @if (form.get('password')?.hasError('required') && form.get('password')?.touched) {
-                <mat-error>Password is required</mat-error>
+                <span class="field-error">Password is required</span>
               }
               @if (form.get('password')?.hasError('minlength') && form.get('password')?.touched) {
-                <mat-error>Password must be at least 8 characters</mat-error>
+                <span class="field-error">Password must be at least 8 characters</span>
               }
-            </mat-form-field>
+            </div>
 
-            <mat-form-field appearance="outline" class="full-width">
-              <mat-label>Confirm Password</mat-label>
+            <div class="field-group">
+              <label class="field-label">Confirm Password</label>
+              <div class="input-wrapper">
+                <mat-icon class="input-icon">lock_reset</mat-icon>
               <input
-                matInput
+                class="field-input"
                 [type]="showPassword() ? 'text' : 'password'"
                 formControlName="confirmPassword"
                 autocomplete="new-password"
               />
-              <mat-icon matPrefix>lock_reset</mat-icon>
+              </div>
               @if (form.hasError('passwordMismatch') && form.get('confirmPassword')?.touched) {
-                <mat-error>Passwords do not match</mat-error>
+                <span class="field-error">Passwords do not match</span>
               }
-            </mat-form-field>
+            </div>
 
             @if (errorMessage()) {
               <div class="error-banner">
@@ -144,10 +144,8 @@ function passwordMatchValidator(): ValidatorFn {
             }
 
             <button
-              mat-raised-button
-              color="primary"
               type="submit"
-              class="full-width submit-btn"
+              class="submit-btn"
               [disabled]="loading() || form.invalid"
             >
               @if (loading()) {
@@ -160,7 +158,7 @@ function passwordMatchValidator(): ValidatorFn {
 
           <p class="login-link">
             Already have an account?
-            <a mat-button color="primary" routerLink="/auth/login">Login</a>
+            <a routerLink="/auth/login">Login</a>
           </p>
         </div>
       </div>
@@ -172,22 +170,39 @@ function passwordMatchValidator(): ValidatorFn {
       display: flex;
       flex-direction: column;
       min-height: 100vh;
-      background: radial-gradient(ellipse at center, rgba(103,80,164,0.15) 0%, #09090b 70%);
+      background: var(--ot-background);
+      color: var(--ot-on-surface);
+      font-family: var(--ot-font);
     }
 
     .register-top-bar {
       display: flex;
       align-items: center;
-      padding: 8px 12px;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-      background: rgba(12,12,15,0.8);
+      padding: 8px 16px;
+      border-bottom: 1px solid var(--ot-outline-variant);
+      background: var(--ot-surface);
       position: sticky;
       top: 0;
       z-index: 10;
     }
 
     .back-btn {
-      color: rgba(255,255,255,0.7);
+      width: 40px;
+      height: 40px;
+      border: 0;
+      border-radius: 9999px;
+      background: transparent;
+      color: var(--ot-on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .back-btn:hover {
+      background: var(--ot-surface-container-high);
+      color: var(--ot-on-surface);
     }
 
     .top-bar-title {
@@ -195,8 +210,8 @@ function passwordMatchValidator(): ValidatorFn {
       text-align: center;
       font-size: 18px;
       font-weight: 700;
-      color: #a78bfa;
-      letter-spacing: -0.5px;
+      color: var(--ot-primary);
+      letter-spacing: 0;
     }
 
     .top-bar-spacer {
@@ -207,13 +222,13 @@ function passwordMatchValidator(): ValidatorFn {
       flex: 1;
       display: flex;
       justify-content: center;
-      padding: 32px 16px;
+      padding: 32px 24px;
       overflow-y: auto;
     }
 
     .auth-inner {
       width: 100%;
-      max-width: 420px;
+      max-width: 448px;
     }
 
     .page-title {
@@ -225,23 +240,93 @@ function passwordMatchValidator(): ValidatorFn {
       font-size: 28px;
       font-weight: 700;
       margin: 0 0 8px;
-      letter-spacing: -0.5px;
+      letter-spacing: 0;
     }
 
     .page-title p {
       font-size: 14px;
-      color: rgba(255,255,255,0.5);
+      color: var(--ot-on-surface-variant);
       margin: 0;
-    }
-
-    .full-width {
-      width: 100%;
     }
 
     form {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 20px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      color: var(--ot-on-surface);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .input-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 0 12px;
+      background: var(--ot-surface-container);
+      border: 1px solid var(--ot-outline-variant);
+      border-radius: 8px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input-wrapper:focus-within {
+      border-color: var(--ot-primary);
+      box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.25);
+    }
+
+    .input-icon {
+      color: var(--ot-on-surface-variant);
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .field-input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ot-on-surface);
+      font: inherit;
+      font-size: 14px;
+    }
+
+    .field-input::placeholder {
+      color: var(--ot-on-surface-variant);
+    }
+
+    .toggle-visibility {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      background: transparent;
+      color: var(--ot-on-surface-variant);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .toggle-visibility mat-icon {
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+    }
+
+    .field-error {
+      color: var(--ot-error);
+      font-size: 12px;
     }
 
     .error-banner {
@@ -249,24 +334,57 @@ function passwordMatchValidator(): ValidatorFn {
       align-items: center;
       gap: 8px;
       padding: 12px;
-      background: rgba(244, 67, 54, 0.1);
-      border: 1px solid rgba(244, 67, 54, 0.3);
-      border-radius: 4px;
-      color: #f44336;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      border-radius: 8px;
+      color: var(--ot-error);
       font-size: 14px;
     }
 
     .submit-btn {
-      margin-top: 8px;
-      height: 48px;
+      margin-top: 12px;
+      min-height: 48px;
+      width: 100%;
+      border: 0;
+      border-radius: 8px;
+      background: var(--ot-primary);
+      color: var(--ot-on-primary);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s, opacity 0.2s;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      background: var(--ot-primary-fixed-dim);
+    }
+
+    .submit-btn:disabled {
+      cursor: not-allowed;
+      background: rgba(167, 139, 250, 0.45);
+      color: var(--ot-on-primary-container);
     }
 
     .login-link {
       text-align: center;
       width: 100%;
-      margin: 16px 0 0;
-      color: rgba(255,255,255,0.6);
+      margin: 24px 0 0;
+      color: var(--ot-on-surface-variant);
       font-size: 14px;
+    }
+
+    .login-link a {
+      color: var(--ot-primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .login-link a:hover {
+      color: var(--ot-primary-fixed-dim);
     }
   `,
   ],

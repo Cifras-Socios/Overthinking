@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 export const CreateSyncOperationSchema = z.object({
   entityType: z.enum(['note', 'task', 'project', 'canvas_session']),
-  entityId: z.string().uuid(),
+  entityId: z.string().min(1),
   operation: z.enum(['create', 'update', 'delete']),
   payload: z.record(z.unknown()),
 });

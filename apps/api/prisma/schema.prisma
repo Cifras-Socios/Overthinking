@@ -169,9 +169,10 @@ model Note {
   audioUrl            String?
   localAudioPath      String?
   audioStatus         AudioStatus?
-  transcriptionText   String?
-  transcriptionStatus TranscriptionStatus?
-  keepOriginalAudio   Boolean?
+  transcriptionText      String?
+  transcriptionStatus    TranscriptionStatus?
+  audioDurationSeconds   Int?                 @default(0)
+  keepOriginalAudio      Boolean?
   tags                String[]            @default([])
   reminderAt          DateTime?
   version             Int                 @default(1)

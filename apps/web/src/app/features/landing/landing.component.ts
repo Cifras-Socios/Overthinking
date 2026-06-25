@@ -13,20 +13,19 @@ import { MatIconModule } from '@angular/material/icon';
     <!-- Top Navigation Bar -->
     <header class="landing-nav">
       <div class="nav-brand">
-        <mat-icon>cloud_sync</mat-icon>
+        <mat-icon>psychology</mat-icon>
         <span class="brand-text">Overthinking</span>
       </div>
       <div class="nav-actions">
-        <a mat-button routerLink="/auth/login" class="nav-login-btn">Login</a>
-        <a mat-flat-button routerLink="/auth/register" color="primary" class="nav-register-btn">Get Started</a>
+        <a routerLink="/auth/register" class="nav-register-btn">Create account</a>
       </div>
     </header>
 
     <main class="landing-main">
       <!-- Hero Section -->
       <section class="hero-section">
-        <div class="hero-glow"></div>
         <div class="hero-grid"></div>
+        <div class="hero-fade"></div>
         <div class="hero-content">
           <!-- Beta Badge -->
           <div class="beta-badge">
@@ -36,24 +35,20 @@ import { MatIconModule } from '@angular/material/icon';
 
           <!-- Headline -->
           <h1 class="hero-headline">
-            Your thoughts,<br>
-            finally<br>
-            <span class="gradient-text">organized.</span>
+            Your external brain for <span class="accent-text">thoughts</span>, tasks, projects, and visual ideas.
           </h1>
 
           <!-- Subtitle -->
           <p class="hero-subtitle">
-            Capture anything. Organize later. Never lose a thought again.
+            Capture first. Organize later.
           </p>
 
           <!-- CTA Buttons -->
           <div class="hero-ctas">
             <a mat-flat-button routerLink="/auth/register" color="primary" class="cta-primary">
-              Start for free →
+              Create account
             </a>
-            <button mat-stroked-button class="cta-secondary">
-              See how it works
-            </button>
+            <a mat-stroked-button routerLink="/auth/login" class="cta-secondary">Login</a>
           </div>
         </div>
       </section>
@@ -64,11 +59,11 @@ import { MatIconModule } from '@angular/material/icon';
           <!-- Card 1: Quick capture -->
           <div class="feature-card">
             <div class="feature-icon feature-icon--amber">
-              <mat-icon>bolt</mat-icon>
+              <mat-icon>mic</mat-icon>
             </div>
             <div>
               <h3 class="feature-title">Quick capture</h3>
-              <p class="feature-desc">Text, audio, or canvas — capture thoughts in seconds, no friction</p>
+              <p class="feature-desc">Text and audio.</p>
             </div>
           </div>
 
@@ -79,18 +74,18 @@ import { MatIconModule } from '@angular/material/icon';
             </div>
             <div>
               <h3 class="feature-title">Global Kanban</h3>
-              <p class="feature-desc">See all your tasks in one board. Filter by project.</p>
+              <p class="feature-desc">Tasks anywhere.</p>
             </div>
           </div>
 
           <!-- Card 3: Visual canvas -->
           <div class="feature-card">
             <div class="feature-icon feature-icon--teal">
-              <mat-icon>draw</mat-icon>
+              <mat-icon>brush</mat-icon>
             </div>
             <div>
               <h3 class="feature-title">Visual canvas</h3>
-              <p class="feature-desc">Think visually with an infinite whiteboard. Saved offline.</p>
+              <p class="feature-desc">Draw your ideas.</p>
             </div>
           </div>
         </div>
@@ -101,18 +96,14 @@ import { MatIconModule } from '@angular/material/icon';
         <div class="offline-glow"></div>
         <div class="offline-content">
           <mat-icon class="offline-icon">wifi_off</mat-icon>
-          <h2 class="offline-heading">Works offline, always</h2>
+          <h2 class="offline-heading">Use it even without internet.</h2>
           <p class="offline-text">
-            Your thoughts don't wait for internet. Everything saves locally and syncs when you're back online.
+            Your thoughts are saved locally and synced when possible.
           </p>
           <div class="offline-stats">
             <div class="stat-badge">
-              <mat-icon>offline_bolt</mat-icon>
-              100% offline-first
-            </div>
-            <div class="stat-badge">
               <mat-icon>sync</mat-icon>
-              Auto-sync when online
+              Local-first architecture
             </div>
           </div>
         </div>
@@ -124,7 +115,7 @@ import { MatIconModule } from '@angular/material/icon';
       <div class="footer-content">
         <div class="footer-brand">
           <span class="footer-brand-name">Overthinking</span>
-          <span class="footer-copy">© 2026</span>
+          <span class="footer-copy">© 2026 Overthinking. Built for focus.</span>
         </div>
         <nav class="footer-links">
           <a href="#" class="footer-link">Privacy</a>
@@ -143,9 +134,9 @@ import { MatIconModule } from '@angular/material/icon';
       display: flex;
       flex-direction: column;
       min-height: 100vh;
-      background-color: #09090b;
-      color: #fafafa;
-      font-family: 'Geist', sans-serif;
+      background-color: var(--ot-background);
+      color: var(--ot-on-background);
+      font-family: var(--ot-font);
     }
 
     /* ===== NAV ===== */
@@ -156,8 +147,8 @@ import { MatIconModule } from '@angular/material/icon';
       right: 0;
       z-index: 50;
       height: 64px;
-      background-color: #09090b;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      background-color: var(--ot-background);
+      border-bottom: 1px solid var(--ot-outline-variant);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -168,7 +159,7 @@ import { MatIconModule } from '@angular/material/icon';
       display: flex;
       align-items: center;
       gap: 8px;
-      color: #a78bfa;
+      color: var(--ot-primary);
     }
 
     .nav-brand mat-icon {
@@ -180,8 +171,8 @@ import { MatIconModule } from '@angular/material/icon';
     .brand-text {
       font-size: 18px;
       font-weight: 700;
-      letter-spacing: -0.03em;
-      color: #fafafa;
+      letter-spacing: 0;
+      color: var(--ot-on-background);
     }
 
     .nav-actions {
@@ -190,12 +181,15 @@ import { MatIconModule } from '@angular/material/icon';
       gap: 8px;
     }
 
-    .nav-login-btn {
-      color: #a1a1aa !important;
+    .nav-register-btn {
+      color: var(--ot-primary);
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.2s, transform 0.2s;
     }
 
-    .nav-register-btn {
-      font-weight: 600;
+    .nav-register-btn:hover {
+      color: var(--ot-primary-fixed-dim);
     }
 
     /* ===== MAIN ===== */
@@ -213,15 +207,8 @@ import { MatIconModule } from '@angular/material/icon';
       align-items: center;
       justify-content: center;
       text-align: center;
-      min-height: 620px;
+      min-height: 707px;
       overflow: hidden;
-    }
-
-    .hero-glow {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse at center, rgba(103, 80, 164, 0.12) 0%, transparent 70%);
-      pointer-events: none;
     }
 
     .hero-grid {
@@ -232,6 +219,13 @@ import { MatIconModule } from '@angular/material/icon';
         linear-gradient(to bottom, rgba(39, 39, 42, 0.4) 1px, transparent 1px);
       background-size: 40px 40px;
       opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .hero-fade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent, var(--ot-background));
       pointer-events: none;
     }
 
@@ -252,19 +246,19 @@ import { MatIconModule } from '@angular/material/icon';
       gap: 8px;
       padding: 8px 16px;
       border-radius: 9999px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      background-color: #121215;
+      border: 1px solid var(--ot-outline-variant);
+      background-color: var(--ot-surface-container);
       font-size: 13px;
       font-weight: 500;
-      color: #a1a1aa;
-      letter-spacing: 0.04em;
+      color: var(--ot-secondary);
+      letter-spacing: 0;
     }
 
     .beta-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background-color: #a78bfa;
+      background-color: var(--ot-primary);
       animation: pulse 2s infinite;
     }
 
@@ -277,22 +271,19 @@ import { MatIconModule } from '@angular/material/icon';
       font-size: clamp(40px, 7vw, 72px);
       font-weight: 700;
       line-height: 1.05;
-      letter-spacing: -0.04em;
-      color: #fafafa;
+      letter-spacing: 0;
+      color: var(--ot-on-background);
       margin: 0;
     }
 
-    .gradient-text {
-      background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 50%, #c4b5fd 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+    .accent-text {
+      color: var(--ot-primary);
     }
 
     .hero-subtitle {
       font-size: clamp(16px, 2.5vw, 22px);
       font-weight: 300;
-      color: #71717a;
+      color: var(--ot-secondary);
       max-width: 520px;
       margin: 0;
       line-height: 1.5;
@@ -323,13 +314,13 @@ import { MatIconModule } from '@angular/material/icon';
       height: auto !important;
       line-height: 1.4 !important;
       border-color: rgba(255, 255, 255, 0.15) !important;
-      color: #fafafa !important;
+      color: var(--ot-on-background) !important;
     }
 
     /* ===== FEATURES ===== */
     .features-section {
       padding: 96px 24px;
-      background-color: #09090b;
+      background-color: var(--ot-surface-container-lowest);
     }
 
     .features-grid {
@@ -341,14 +332,27 @@ import { MatIconModule } from '@angular/material/icon';
     }
 
     @media (max-width: 768px) {
+      .hero-section {
+        min-height: min(560px, calc(100svh - 160px));
+        padding: 64px 24px 72px;
+      }
+
+      .hero-content {
+        gap: 20px;
+      }
+
+      .features-section {
+        padding: 48px 24px 72px;
+      }
+
       .features-grid {
         grid-template-columns: 1fr;
       }
     }
 
     .feature-card {
-      background-color: #1e1e2e;
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      background-color: var(--ot-surface-container);
+      border: 1px solid var(--ot-outline-variant);
       border-radius: 12px;
       padding: 24px;
       display: flex;
@@ -358,15 +362,15 @@ import { MatIconModule } from '@angular/material/icon';
     }
 
     .feature-card:hover {
-      border-color: rgba(255, 255, 255, 0.12);
-      background-color: #222236;
+      border-color: var(--ot-outline);
+      background-color: var(--ot-surface-container-high);
     }
 
     .feature-icon {
       width: 48px;
       height: 48px;
       border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--ot-outline-variant);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -383,32 +387,26 @@ import { MatIconModule } from '@angular/material/icon';
       height: 22px;
     }
 
-    .feature-icon--amber {
-      background-color: rgba(245, 158, 11, 0.1);
-    }
-    .feature-icon--amber mat-icon { color: #f59e0b; }
-
-    .feature-icon--primary {
-      background-color: rgba(167, 139, 250, 0.1);
-    }
-    .feature-icon--primary mat-icon { color: #a78bfa; }
-
+    .feature-icon--amber,
+    .feature-icon--primary,
     .feature-icon--teal {
-      background-color: rgba(52, 211, 153, 0.1);
+      background-color: var(--ot-surface-container-highest);
     }
-    .feature-icon--teal mat-icon { color: #34d399; }
+    .feature-icon--amber mat-icon,
+    .feature-icon--primary mat-icon,
+    .feature-icon--teal mat-icon { color: var(--ot-primary); }
 
     .feature-title {
       font-size: 18px;
       font-weight: 700;
-      color: #fafafa;
+      color: var(--ot-on-background);
       margin: 0 0 8px 0;
-      letter-spacing: -0.01em;
+      letter-spacing: 0;
     }
 
     .feature-desc {
       font-size: 14px;
-      color: #71717a;
+      color: var(--ot-secondary);
       margin: 0;
       line-height: 1.6;
     }
@@ -417,7 +415,7 @@ import { MatIconModule } from '@angular/material/icon';
     .offline-section {
       position: relative;
       padding: 128px 24px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-top: 1px solid var(--ot-outline-variant);
       overflow: hidden;
       text-align: center;
     }
@@ -450,21 +448,21 @@ import { MatIconModule } from '@angular/material/icon';
       font-size: 48px !important;
       width: 48px !important;
       height: 48px !important;
-      color: #a78bfa;
+      color: var(--ot-secondary);
     }
 
     .offline-heading {
       font-size: clamp(28px, 5vw, 48px);
       font-weight: 700;
-      letter-spacing: -0.04em;
-      color: #fafafa;
+      letter-spacing: 0;
+      color: var(--ot-on-background);
       margin: 0;
     }
 
     .offline-text {
       font-size: 18px;
       font-weight: 300;
-      color: #71717a;
+      color: var(--ot-secondary);
       max-width: 520px;
       margin: 0;
       line-height: 1.6;
@@ -485,11 +483,11 @@ import { MatIconModule } from '@angular/material/icon';
       gap: 8px;
       padding: 10px 20px;
       border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      background-color: #09090b;
+      border: 1px solid var(--ot-outline-variant);
+      background-color: var(--ot-surface-container-lowest);
       font-size: 13px;
       font-weight: 500;
-      color: #a1a1aa;
+      color: var(--ot-secondary);
       font-family: monospace;
     }
 
@@ -497,13 +495,13 @@ import { MatIconModule } from '@angular/material/icon';
       font-size: 16px;
       width: 16px;
       height: 16px;
-      color: #34d399;
+      color: var(--ot-tertiary);
     }
 
     /* ===== FOOTER ===== */
     .landing-footer {
-      background-color: #09090b;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      background-color: var(--ot-surface-container-lowest);
+      border-top: 1px solid var(--ot-outline-variant);
       padding: 48px 32px;
     }
 
@@ -527,13 +525,13 @@ import { MatIconModule } from '@angular/material/icon';
     .footer-brand-name {
       font-size: 16px;
       font-weight: 700;
-      letter-spacing: -0.02em;
-      color: #fafafa;
+      letter-spacing: 0;
+      color: var(--ot-on-background);
     }
 
     .footer-copy {
       font-size: 13px;
-      color: #52525b;
+      color: var(--ot-secondary);
     }
 
     .footer-links {
@@ -544,18 +542,18 @@ import { MatIconModule } from '@angular/material/icon';
 
     .footer-link {
       font-size: 13px;
-      color: #71717a;
+      color: var(--ot-secondary);
       text-decoration: none;
       transition: color 0.2s;
     }
 
     .footer-link:hover {
-      color: #a1a1aa;
+      color: var(--ot-tertiary);
       text-decoration: underline;
     }
 
     .footer-sep {
-      color: #3f3f46;
+      color: var(--ot-outline);
       font-size: 13px;
     }
   `],

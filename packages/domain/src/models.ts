@@ -52,6 +52,7 @@ export interface Note {
   audioStatus?: AudioStatus;
   transcriptionText?: string;
   transcriptionStatus?: TranscriptionStatus;
+  audioDurationSeconds?: number;
   keepOriginalAudio?: boolean;
   tags: string[];
   reminderAt?: Date;

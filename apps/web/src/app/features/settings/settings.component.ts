@@ -170,32 +170,43 @@ type Theme = 'dark' | 'light';
   `,
   styles: [
     `
-    .settings-container { max-width: 680px; margin: 0 auto; }
+    .settings-container {
+      max-width: 448px;
+      margin: 0 auto;
+      color: var(--ot-on-surface);
+      font-family: var(--ot-font);
+    }
 
     .settings-nav-list {
       margin-bottom: 24px;
-      border-radius: 12px;
+      border-radius: 8px;
       overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.08);
+      border: 1px solid var(--ot-outline-variant);
+      background: var(--ot-surface-container);
     }
 
     .settings-nav-item {
-      color: rgba(255,255,255,0.87) !important;
+      color: var(--ot-on-surface) !important;
+      --mdc-list-list-item-label-text-color: var(--ot-on-surface);
+      --mdc-list-list-item-leading-icon-color: var(--ot-on-surface-variant);
+      --mdc-list-list-item-trailing-icon-color: var(--ot-on-surface-variant);
     }
 
     .page-header {
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 32px;
+      margin-bottom: 24px;
     }
 
-    .page-header h1 { margin: 0; font-size: 28px; font-weight: 700; }
-    .page-header mat-icon { font-size: 28px; width: 28px; height: 28px; color: #6750a4; }
+    .page-header h1 { margin: 0; font-size: 24px; font-weight: 700; }
+    .page-header mat-icon { font-size: 28px; width: 28px; height: 28px; color: var(--ot-primary); }
 
     .settings-card {
       margin-bottom: 16px;
-      border-radius: 12px !important;
+      border-radius: 8px !important;
+      background: var(--ot-surface-container) !important;
+      border-color: var(--ot-outline-variant) !important;
     }
 
     mat-card-content { padding: 16px !important; }
@@ -211,8 +222,8 @@ type Theme = 'dark' | 'light';
       width: 56px;
       height: 56px;
       border-radius: 50%;
-      background: #6750a4;
-      color: white;
+      background: var(--ot-primary);
+      color: var(--ot-on-primary);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -255,15 +266,15 @@ type Theme = 'dark' | 'light';
     }
 
     .danger-card {
-      border-color: rgba(239, 68, 68, 0.2) !important;
+      border-color: rgba(239, 68, 68, 0.35) !important;
     }
 
-    .danger-icon { color: #f87171; }
+    .danger-icon { color: var(--ot-error); }
 
     .warning-text {
       font-size: 13px;
       line-height: 1.6;
-      color: rgba(255,255,255,0.6);
+      color: var(--ot-on-surface-variant);
       margin: 0;
     }
 
@@ -275,7 +286,7 @@ type Theme = 'dark' | 'light';
 
     .confirm-text {
       font-size: 13px;
-      color: #f87171;
+      color: var(--ot-error);
     }
   `,
   ],

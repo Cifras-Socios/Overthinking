@@ -190,9 +190,9 @@ const DURATION_OPTIONS = [
       display: flex;
       flex-direction: column;
       min-height: 100vh;
-      background-color: #09090b;
-      color: #fafafa;
-      font-family: 'Geist', sans-serif;
+      background-color: var(--ot-background);
+      color: var(--ot-on-surface);
+      font-family: var(--ot-font);
     }
 
     /* ===== HEADER ===== */
@@ -200,8 +200,8 @@ const DURATION_OPTIONS = [
       position: sticky;
       top: 0;
       z-index: 40;
-      background-color: #0c0c0f;
-      border-bottom: 1px solid #27272a;
+      background-color: var(--ot-surface);
+      border-bottom: 1px solid var(--ot-outline-variant);
       padding: 8px 16px;
       display: flex;
       align-items: center;
@@ -224,13 +224,13 @@ const DURATION_OPTIONS = [
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #a1a1aa;
+      color: var(--ot-on-surface-variant);
       transition: background-color 0.2s, color 0.2s;
     }
 
     .back-btn:hover {
-      background-color: #18181b;
-      color: #fafafa;
+      background-color: var(--ot-surface-container-high);
+      color: var(--ot-on-surface);
     }
 
     .back-btn mat-icon {
@@ -242,8 +242,8 @@ const DURATION_OPTIONS = [
     .page-title {
       font-size: 20px;
       font-weight: 700;
-      letter-spacing: -0.03em;
-      color: #a78bfa;
+      letter-spacing: 0;
+      color: var(--ot-primary);
       margin: 0;
     }
 
@@ -261,8 +261,8 @@ const DURATION_OPTIONS = [
 
     /* ===== CARD ===== */
     .settings-card {
-      background-color: #121215;
-      border: 1px solid #27272a;
+      background-color: var(--ot-surface-container);
+      border: 1px solid var(--ot-outline-variant);
       border-radius: 8px;
       padding: 24px;
       display: flex;
@@ -287,14 +287,14 @@ const DURATION_OPTIONS = [
     .card-title {
       font-size: 18px;
       font-weight: 600;
-      letter-spacing: -0.02em;
-      color: #fafafa;
+      letter-spacing: 0;
+      color: var(--ot-on-surface);
       margin: 0;
     }
 
     .card-subtitle {
       font-size: 13px;
-      color: #71717a;
+      color: var(--ot-secondary);
       margin: 0;
     }
 
@@ -322,20 +322,20 @@ const DURATION_OPTIONS = [
     }
 
     .radio-row:hover:not(.radio-row--selected) {
-      background-color: #1e1e22;
-      border-color: #27272a;
+      background-color: var(--ot-surface-container-highest);
+      border-color: var(--ot-outline-variant);
     }
 
     .radio-row--selected {
-      background-color: #18181b;
-      border-color: #27272a;
+      background-color: var(--ot-surface-container-high);
+      border-color: var(--ot-outline-variant);
     }
 
     .radio-indicator {
       width: 20px;
       height: 20px;
       border-radius: 50%;
-      border: 2px solid #52525b;
+      border: 2px solid var(--ot-outline);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -344,14 +344,14 @@ const DURATION_OPTIONS = [
     }
 
     .radio-indicator--selected {
-      border-color: #a78bfa;
+      border-color: var(--ot-primary);
     }
 
     .radio-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background-color: #a78bfa;
+      background-color: var(--ot-primary);
       opacity: 0;
       transition: opacity 0.15s;
     }
@@ -362,15 +362,15 @@ const DURATION_OPTIONS = [
       font-size: 20px !important;
       width: 20px !important;
       height: 20px !important;
-      color: #a1a1aa;
+      color: var(--ot-on-surface-variant);
       flex-shrink: 0;
     }
 
-    .radio-icon--warn { color: #ef4444; }
+    .radio-icon--warn { color: var(--ot-error); }
 
     .radio-label {
       font-size: 14px;
-      color: #fafafa;
+      color: var(--ot-on-surface);
     }
 
     .radio-text {
@@ -381,7 +381,7 @@ const DURATION_OPTIONS = [
 
     .radio-desc {
       font-size: 11px;
-      color: #71717a;
+      color: var(--ot-secondary);
       margin-top: 2px;
     }
 
@@ -392,10 +392,10 @@ const DURATION_OPTIONS = [
 
     .duration-select {
       width: 100%;
-      background-color: #09090b;
-      border: 1px solid #27272a;
+      background-color: var(--ot-surface-container-lowest);
+      border: 1px solid var(--ot-outline-variant);
       border-radius: 6px;
-      color: #fafafa;
+      color: var(--ot-on-surface);
     }
 
     /* ===== SAVE ===== */

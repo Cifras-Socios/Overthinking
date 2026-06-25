@@ -139,7 +139,7 @@ interface ThemePresetOption {
             <button
               class="color-swatch"
               [class.color-swatch--selected]="accentColor() === 'violet'"
-              style="background-color: #6750a4"
+              style="background-color: var(--ot-primary)"
               (click)="selectAccent('violet')"
               aria-label="Violet accent"
             >
@@ -242,9 +242,9 @@ interface ThemePresetOption {
       display: flex;
       flex-direction: column;
       min-height: 100vh;
-      background-color: #09090b;
-      color: #fafafa;
-      font-family: 'Geist', sans-serif;
+      background-color: var(--ot-background);
+      color: var(--ot-on-surface);
+      font-family: var(--ot-font);
     }
 
     /* ===== HEADER ===== */
@@ -252,8 +252,8 @@ interface ThemePresetOption {
       position: sticky;
       top: 0;
       z-index: 40;
-      background-color: #0c0c0f;
-      border-bottom: 1px solid #27272a;
+      background-color: var(--ot-surface);
+      border-bottom: 1px solid var(--ot-outline-variant);
       padding: 12px 16px;
       display: flex;
       align-items: center;
@@ -276,13 +276,13 @@ interface ThemePresetOption {
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #a1a1aa;
+      color: var(--ot-on-surface-variant);
       transition: background-color 0.2s, color 0.2s;
     }
 
     .back-btn:hover {
-      background-color: #18181b;
-      color: #fafafa;
+      background-color: var(--ot-surface-container-high);
+      color: var(--ot-on-surface);
     }
 
     .back-btn mat-icon {
@@ -294,8 +294,8 @@ interface ThemePresetOption {
     .page-title {
       font-size: 20px;
       font-weight: 700;
-      letter-spacing: -0.03em;
-      color: #a78bfa;
+      letter-spacing: 0;
+      color: var(--ot-primary);
       margin: 0;
     }
 
@@ -321,9 +321,9 @@ interface ThemePresetOption {
     .section-label {
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0;
       text-transform: uppercase;
-      color: #71717a;
+      color: var(--ot-secondary);
       margin: 0;
     }
 
@@ -347,21 +347,21 @@ interface ThemePresetOption {
       gap: 12px;
       padding: 24px;
       border-radius: 8px;
-      background-color: #121215;
-      border: 1px solid #27272a;
+      background-color: var(--ot-surface-container);
+      border: 1px solid var(--ot-outline-variant);
       cursor: pointer;
       transition: all 0.2s;
       overflow: hidden;
     }
 
     .scheme-card:hover:not(.scheme-card--selected) {
-      background-color: #18181b;
-      border-color: #52525b;
-      color: #fafafa;
+      background-color: var(--ot-surface-container-high);
+      border-color: var(--ot-outline);
+      color: var(--ot-on-surface);
     }
 
     .scheme-card--selected {
-      border: 2px solid #6750a4;
+      border: 2px solid var(--ot-primary);
       box-shadow: 0 0 15px rgba(167, 139, 250, 0.1);
     }
 
@@ -372,19 +372,19 @@ interface ThemePresetOption {
       font-size: 16px !important;
       width: 16px !important;
       height: 16px !important;
-      color: #a78bfa;
+      color: var(--ot-primary);
     }
 
     .scheme-icon {
       width: 48px;
       height: 48px;
       border-radius: 50%;
-      background-color: #1e1e22;
-      border: 1px solid #27272a;
+      background-color: var(--ot-surface-container-highest);
+      border: 1px solid var(--ot-outline-variant);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #a1a1aa;
+      color: var(--ot-on-surface-variant);
     }
 
     .scheme-icon--selected {
@@ -392,15 +392,15 @@ interface ThemePresetOption {
       border-color: rgba(167, 139, 250, 0.3);
     }
 
-    .scheme-icon--selected mat-icon { color: #a78bfa; }
+    .scheme-icon--selected mat-icon { color: var(--ot-primary); }
 
     .scheme-label {
       font-size: 14px;
       font-weight: 500;
-      color: #a1a1aa;
+      color: var(--ot-on-surface-variant);
     }
 
-    .scheme-label--selected { color: #a78bfa; }
+    .scheme-label--selected { color: var(--ot-primary); }
 
     /* ===== PRESETS ===== */
     .presets-grid {
@@ -429,7 +429,7 @@ interface ThemePresetOption {
       width: 100%;
       aspect-ratio: 16/9;
       border-radius: 6px;
-      border: 1px solid #27272a;
+      border: 1px solid var(--ot-outline-variant);
       overflow: hidden;
       transition: border-color 0.2s;
       display: flex;
@@ -437,11 +437,11 @@ interface ThemePresetOption {
     }
 
     .preset-card:hover .preset-preview:not(.preset-preview--selected) {
-      border-color: #52525b;
+      border-color: var(--ot-outline);
     }
 
     .preset-preview--selected {
-      border: 2px solid #a78bfa;
+      border: 2px solid var(--ot-primary);
       box-shadow: 0 0 10px rgba(167, 139, 250, 0.15);
     }
 
@@ -456,7 +456,7 @@ interface ThemePresetOption {
       font-size: 12px !important;
       width: 12px !important;
       height: 12px !important;
-      color: #a78bfa;
+      color: var(--ot-primary);
     }
 
     .preset-ui-lines {
@@ -470,7 +470,7 @@ interface ThemePresetOption {
     .ui-line {
       height: 4px;
       border-radius: 2px;
-      background: rgba(255,255,255,0.15);
+      background: rgba(255, 255, 255, 0.15);
     }
     .ui-line--short { width: 33%; }
     .ui-line--full { width: 100%; }
@@ -487,13 +487,13 @@ interface ThemePresetOption {
     .preset-name {
       font-size: 11px;
       font-weight: 500;
-      color: #a1a1aa;
+      color: var(--ot-on-surface-variant);
       text-align: center;
       transition: color 0.2s;
     }
 
-    .preset-card:hover .preset-name { color: #fafafa; }
-    .preset-name--selected { color: #a78bfa; }
+    .preset-card:hover .preset-name { color: var(--ot-on-surface); }
+    .preset-name--selected { color: var(--ot-primary); }
 
     /* ===== TWO COL ===== */
     .two-col-row {
@@ -538,19 +538,19 @@ interface ThemePresetOption {
       font-size: 14px !important;
       width: 14px !important;
       height: 14px !important;
-      color: #fff;
+      color: var(--ot-on-surface);
     }
 
     .color-swatch--custom {
       background: none !important;
-      border: 1px dashed #52525b !important;
-      color: #a1a1aa;
+      border: 1px dashed var(--ot-outline) !important;
+      color: var(--ot-on-surface-variant);
       transition: border-color 0.2s, color 0.2s;
     }
 
     .color-swatch--custom:hover {
-      border-color: #a78bfa !important;
-      color: #a78bfa;
+      border-color: var(--ot-primary) !important;
+      color: var(--ot-primary);
       transform: none;
     }
 
@@ -563,7 +563,7 @@ interface ThemePresetOption {
     .swatch-divider {
       width: 1px;
       height: 24px;
-      background-color: #27272a;
+      background-color: var(--ot-outline-variant);
       margin: 0 4px;
     }
 
@@ -571,8 +571,8 @@ interface ThemePresetOption {
     .density-toggle {
       display: flex;
       padding: 4px;
-      background-color: #121215;
-      border: 1px solid #27272a;
+      background-color: var(--ot-surface-container);
+      border: 1px solid var(--ot-outline-variant);
       border-radius: 8px;
       width: fit-content;
     }
@@ -585,22 +585,22 @@ interface ThemePresetOption {
       border-radius: 6px;
       font-size: 14px;
       font-weight: 500;
-      color: #a1a1aa;
+      color: var(--ot-on-surface-variant);
       transition: all 0.15s;
     }
 
-    .density-btn:hover:not(.density-btn--active) { color: #fafafa; }
+    .density-btn:hover:not(.density-btn--active) { color: var(--ot-on-surface); }
 
     .density-btn--active {
-      background-color: #18181b;
-      color: #fafafa;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+      background-color: var(--ot-surface-container-high);
+      color: var(--ot-on-surface);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
     }
 
     /* ===== SAVE ===== */
     .save-area {
       padding-top: 24px;
-      border-top: 1px solid #27272a;
+      border-top: 1px solid var(--ot-outline-variant);
       display: flex;
       justify-content: flex-end;
     }

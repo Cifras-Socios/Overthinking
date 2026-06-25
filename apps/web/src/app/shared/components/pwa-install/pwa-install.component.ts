@@ -17,9 +17,9 @@ import { MatIconModule } from '@angular/material/icon';
     @if (showBanner()) {
       <div class="pwa-banner">
         <mat-icon>install_mobile</mat-icon>
-        <span>Instale o Overthinking para usar offline</span>
-        <button mat-flat-button color="accent" (click)="install()">Instalar</button>
-        <button mat-icon-button (click)="dismiss()">
+        <span>Install Overthinking to use it offline</span>
+        <button mat-flat-button class="install-btn" (click)="install()">Install</button>
+        <button mat-icon-button class="dismiss-btn" aria-label="Dismiss install prompt" (click)="dismiss()">
           <mat-icon>close</mat-icon>
         </button>
       </div>
@@ -31,11 +31,28 @@ import { MatIconModule } from '@angular/material/icon';
       align-items: center;
       gap: 12px;
       padding: 10px 16px;
-      background: #6750a4;
-      color: white;
+      background: var(--ot-surface-container);
+      color: var(--ot-on-surface);
+      border-bottom: 1px solid var(--ot-outline-variant);
       font-size: 14px;
     }
+
+    .pwa-banner mat-icon {
+      color: var(--ot-primary);
+    }
+
     .pwa-banner span { flex: 1; }
+
+    .install-btn {
+      --mdc-filled-button-container-color: var(--ot-primary);
+      --mdc-filled-button-label-text-color: var(--ot-on-primary);
+      min-height: 32px;
+      height: 32px;
+    }
+
+    .dismiss-btn {
+      color: var(--ot-on-surface-variant);
+    }
   `],
 })
 export class PwaInstallComponent implements OnInit {

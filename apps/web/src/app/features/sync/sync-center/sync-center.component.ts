@@ -232,12 +232,14 @@ interface FailedItem {
   `,
   styles: [`
     .sync-center-container {
-      max-width: 800px;
+      max-width: 672px;
       margin: 0 auto;
-      padding: 24px;
+      padding: 24px 16px;
       display: flex;
       flex-direction: column;
       gap: 24px;
+      color: var(--ot-on-surface);
+      font-family: var(--ot-font);
     }
 
     .sync-header {
@@ -256,21 +258,21 @@ interface FailedItem {
       font-size: 28px;
       width: 28px;
       height: 28px;
-      color: #a78bfa;
+      color: var(--ot-primary);
     }
 
     .sync-title {
       margin: 0;
       font-size: 24px;
       font-weight: 700;
-      color: #a78bfa;
-      letter-spacing: -0.5px;
+      color: var(--ot-primary);
+      letter-spacing: 0;
     }
 
     .sync-subtitle {
       margin: 2px 0 0;
       font-size: 12px;
-      color: #a1a1aa;
+      color: var(--ot-on-surface-variant);
     }
 
     /* Bento Grid */
@@ -281,15 +283,15 @@ interface FailedItem {
     }
 
     .bento-card {
-      background: #121215;
-      border: 1px solid #27272a;
+      background: var(--ot-surface-container);
+      border: 1px solid var(--ot-outline-variant);
       border-radius: 12px;
       padding: 16px;
       transition: background 0.2s;
     }
 
     .bento-card:hover {
-      background: #18181b;
+      background: var(--ot-surface-container-high);
     }
 
     .bento-wide {
@@ -323,7 +325,7 @@ interface FailedItem {
 
     .primary-bg {
       background: rgba(167, 139, 250, 0.1);
-      color: #a78bfa;
+      color: var(--ot-primary);
     }
 
     .bento-info {
@@ -334,7 +336,7 @@ interface FailedItem {
     .bento-label {
       margin: 0;
       font-size: 13px;
-      color: #a1a1aa;
+      color: var(--ot-on-surface-variant);
       font-weight: 500;
     }
 
@@ -342,28 +344,28 @@ interface FailedItem {
       margin: 2px 0 0;
       font-size: 28px;
       font-weight: 700;
-      color: #fafafa;
+      color: var(--ot-on-surface);
       line-height: 1;
     }
 
     .bento-sublabel {
       margin: 2px 0 0;
       font-size: 11px;
-      color: #71717a;
+      color: var(--ot-secondary);
     }
 
     .bento-icon-row {
       display: flex;
       align-items: center;
       gap: 8px;
-      color: #a1a1aa;
+      color: var(--ot-on-surface-variant);
     }
 
     .bento-tag {
       font-size: 11px;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0;
     }
 
     .sync-all-btn {
@@ -372,16 +374,16 @@ interface FailedItem {
     }
 
     /* Colors */
-    .error-color { color: #ef4444 !important; }
-    .success-color { color: #34d399 !important; }
-    .primary-icon { color: #a78bfa; }
-    .error-icon { color: #ef4444; }
+    .error-color { color: var(--ot-error) !important; }
+    .success-color { color: var(--ot-tertiary) !important; }
+    .primary-icon { color: var(--ot-primary); }
+    .error-icon { color: var(--ot-error); }
 
     /* Tabs */
     .sync-tabs {
-      border-radius: 12px;
+      border-radius: 8px;
       overflow: hidden;
-      border: 1px solid #27272a;
+      border: 1px solid var(--ot-outline-variant);
     }
 
     .tab-content {
@@ -394,15 +396,15 @@ interface FailedItem {
     .section-label {
       font-size: 11px;
       font-weight: 500;
-      color: #71717a;
+      color: var(--ot-secondary);
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      letter-spacing: 0;
       margin: 0 0 8px;
     }
 
     .sync-item {
-      background: #09090b;
-      border: 1px solid #27272a;
+      background: var(--ot-surface-container-lowest);
+      border: 1px solid var(--ot-outline-variant);
       border-radius: 8px;
       padding: 12px;
       display: flex;
@@ -412,7 +414,7 @@ interface FailedItem {
     }
 
     .sync-item:hover {
-      background: #121215;
+      background: var(--ot-surface-container);
     }
 
     .item-icon {
@@ -431,7 +433,7 @@ interface FailedItem {
       margin: 0;
       font-size: 14px;
       font-weight: 500;
-      color: #fafafa;
+      color: var(--ot-on-surface);
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -440,7 +442,7 @@ interface FailedItem {
     .item-meta {
       margin: 2px 0 0;
       font-size: 12px;
-      color: #71717a;
+      color: var(--ot-secondary);
     }
 
     .op-badge {
@@ -451,9 +453,9 @@ interface FailedItem {
       border-radius: 4px;
     }
 
-    .op-create { background: rgba(52, 211, 153, 0.1); color: #34d399; }
-    .op-update { background: rgba(167, 139, 250, 0.1); color: #a78bfa; }
-    .op-delete { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
+    .op-create { background: rgba(52, 211, 153, 0.1); color: var(--ot-tertiary); }
+    .op-update { background: rgba(167, 139, 250, 0.1); color: var(--ot-primary); }
+    .op-delete { background: rgba(239, 68, 68, 0.1); color: var(--ot-error); }
 
     .sync-now-btn {
       flex-shrink: 0;

@@ -3,9 +3,11 @@ import {
   Component,
   EventEmitter,
   Input,
+  OnInit,
   Output,
   inject,
   signal,
+  computed,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -20,6 +22,8 @@ import { NotesRepository } from '../../data-access/repositories/notes.repository
 import { AuthService } from '../../core/auth/auth.service';
 import { AudioRecordingModalComponent } from '../audio-notes/audio-recording-modal/audio-recording-modal.component';
 import type { AudioRecordingResult } from '../audio-notes/audio-recording-modal/audio-recording-modal.component';
+import { AudioApiService, TranscriptionUsage } from '../../data-access/api-clients/audio-api.service';
+import { SyncEngineService } from '../../data-access/sync-engine/sync-engine.service';
 
 @Component({
   selector: 'app-capture',
@@ -53,7 +57,8 @@ import type { AudioRecordingResult } from '../audio-notes/audio-recording-modal/
           class="action-btn"
           aria-label="Record audio note"
           (click)="openAudioModal()"
-          matTooltip="Audio note"
+          [matTooltip]="micTooltip()"
+          [disabled]="transcriptionUsage()?.remainingSeconds === 0"
         >
           <mat-icon>mic</mat-icon>
         </button>
@@ -189,11 +194,13 @@ import type { AudioRecordingResult } from '../audio-notes/audio-recording-modal/
   `,
   ],
 })
-export class CaptureComponent {
+export class CaptureComponent implements OnInit {
   private readonly notesRepo = inject(NotesRepository);
   private readonly authService = inject(AuthService);
   private readonly dialog = inject(MatDialog);
   private readonly router = inject(Router);
+  private readonly audioApi = inject(AudioApiService);
+  private readonly syncEngine = inject(SyncEngineService);
 
   @Input() showCancel = false;
   @Output() readonly cancel = new EventEmitter<void>();
@@ -202,6 +209,27 @@ export class CaptureComponent {
   content = '';
   readonly saving = signal(false);
   readonly savedMessage = signal(false);
+  readonly transcriptionUsage = signal<TranscriptionUsage | null>(null);
+
+  readonly usageLabel = computed(() => {
+    const u = this.transcriptionUsage();
+    if (!u) return 'Audio transcription';
+    const used = Math.floor(u.usedSeconds / 60);
+    const limit = Math.floor(u.limitSeconds / 60);
+    return `${used}m / ${limit}m transcribed`;
+  });
+
+  readonly micTooltip = computed(() => {
+    const u = this.transcriptionUsage();
+    if (!u) return 'Audio note';
+    if (u.remainingSeconds === 0) return 'Transcription limit reached (60 min)';
+    const rem = Math.floor(u.remainingSeconds / 60);
+    return `Audio note — ${rem}m remaining`;
+  });
+
+  ngOnInit(): void {
+    this.audioApi.getUsage().subscribe((usage) => this.transcriptionUsage.set(usage));
+  }
 
   async saveNote(): Promise<void> {
     if (!this.content.trim() || this.saving()) return;
@@ -248,9 +276,10 @@ export class CaptureComponent {
 
         const userId = this.authService.currentUser()?.id ?? 'local';
         const audioUrl = URL.createObjectURL(result.audioBlob);
+        const noteId = `note_${Date.now()}_${Math.random().toString(36).slice(2)}`;
 
-        await this.notesRepo.create({
-          id: `note_${Date.now()}_${Math.random().toString(36).slice(2)}`,
+        const note = await this.notesRepo.create({
+          id: noteId,
           userId,
           title: result.title,
           content: result.title ?? 'Audio note',
@@ -265,7 +294,36 @@ export class CaptureComponent {
         this.savedMessage.set(true);
         this.saved.emit();
         setTimeout(() => this.savedMessage.set(false), 2000);
+
+        // Sync note to server first, then transcribe with Groq
+        this.transcribeAfterSync(note.id, result.audioBlob, result.durationSeconds);
       });
+  }
+
+  private async transcribeAfterSync(noteId: string, audioBlob: Blob, durationSeconds: number): Promise<void> {
+    try {
+      await this.syncEngine.startSync();
+
+      this.audioApi.transcribe(noteId, audioBlob, durationSeconds).subscribe({
+        next: (transcribed) => {
+          this.notesRepo.update(noteId, {
+            content: transcribed.transcriptionText,
+            transcriptionStatus: 'completed',
+            transcriptionText: transcribed.transcriptionText,
+            audioDurationSeconds: durationSeconds,
+          });
+          // Refresh usage counter
+          this.audioApi.getUsage().subscribe((u) => this.transcriptionUsage.set(u));
+        },
+        error: (err) => {
+          console.warn('[AudioCapture] Groq transcription failed:', err);
+          this.notesRepo.update(noteId, { transcriptionStatus: 'failed' });
+        },
+      });
+    } catch (err) {
+      console.warn('[AudioCapture] Sync before transcription failed:', err);
+      this.notesRepo.update(noteId, { transcriptionStatus: 'failed' });
+    }
   }
 
   openCanvas(): void {

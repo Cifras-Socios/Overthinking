@@ -1,9 +1,12 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  HostListener,
+  OnInit,
   ViewChild,
   inject,
   signal,
+  computed,
 } from '@angular/core';
 import { MatSidenav } from '@angular/material/sidenav';
 import { CommonModule } from '@angular/common';
@@ -15,9 +18,11 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { AuthService } from '../auth/auth.service';
 import { SyncStatusComponent } from '../../shared/components/sync-status/sync-status.component';
 import { PwaInstallComponent } from '../../shared/components/pwa-install/pwa-install.component';
+import { AudioApiService, type TranscriptionUsage } from '../../data-access/api-clients/audio-api.service';
 
 interface NavItem {
   label: string;
@@ -41,6 +46,7 @@ interface NavItem {
     MatButtonModule,
     MatMenuModule,
     MatTooltipModule,
+    MatSnackBarModule,
     SyncStatusComponent,
     PwaInstallComponent,
   ],
@@ -74,6 +80,28 @@ interface NavItem {
         </mat-nav-list>
 
         <div class="sidenav-footer">
+          <!-- Audio transcription usage -->
+          @if (audioUsage(); as usage) {
+            <div class="audio-usage" [class.audio-usage--warn]="usagePct() >= 75" [class.audio-usage--full]="usagePct() >= 100">
+              <div class="audio-usage-header">
+                <span class="material-symbols-outlined audio-usage-icon">transcribe</span>
+                <span class="audio-usage-title">Transcription</span>
+                <span class="audio-usage-value">{{ usedMin() }}m / 60m</span>
+              </div>
+              <div class="audio-usage-track">
+                <div
+                  class="audio-usage-fill"
+                  [style.width.%]="usagePct()"
+                ></div>
+              </div>
+              @if (usagePct() >= 100) {
+                <p class="audio-usage-msg audio-usage-msg--full">Limite atingido</p>
+              } @else if (usagePct() >= 75) {
+                <p class="audio-usage-msg audio-usage-msg--warn">{{ remMin() }}min restantes</p>
+              }
+            </div>
+          }
+
           <mat-divider />
           <div class="user-info">
             @if (user()) {
@@ -90,10 +118,14 @@ interface NavItem {
       </mat-sidenav>
 
       <mat-sidenav-content>
-        <mat-toolbar color="primary" class="app-toolbar">
+        <mat-toolbar class="app-toolbar">
           <button mat-icon-button (click)="sidenav.toggle()" class="menu-btn">
             <mat-icon>menu</mat-icon>
           </button>
+          <div class="toolbar-brand">
+            <mat-icon class="toolbar-brand-icon">cloud_sync</mat-icon>
+            <span>Overthinking</span>
+          </div>
           <span class="toolbar-spacer"></span>
           <app-sync-status />
           <button mat-icon-button [matMenuTriggerFor]="userMenu">
@@ -147,12 +179,14 @@ interface NavItem {
     `
     .shell-container {
       height: 100vh;
+      background: var(--ot-background);
     }
 
     .app-sidenav {
       width: 256px;
-      background: #1e1e2e;
-      border-right: 1px solid rgba(255,255,255,0.08);
+      background: var(--ot-surface);
+      border-right: 1px solid var(--ot-outline-variant);
+      color: var(--ot-on-surface);
     }
 
     .sidenav-header {
@@ -160,11 +194,11 @@ interface NavItem {
       align-items: center;
       gap: 12px;
       padding: 20px 16px;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid var(--ot-outline-variant);
     }
 
     .brand-icon {
-      color: #6750a4;
+      color: var(--ot-primary);
       font-size: 28px;
       width: 28px;
       height: 28px;
@@ -173,8 +207,8 @@ interface NavItem {
     .brand-name {
       font-size: 18px;
       font-weight: 700;
-      color: white;
-      letter-spacing: 0.5px;
+      color: var(--ot-primary);
+      letter-spacing: 0;
     }
 
     .nav-list {
@@ -185,17 +219,22 @@ interface NavItem {
     .nav-list a {
       border-radius: 8px;
       margin: 2px 8px;
-      color: rgba(255,255,255,0.7);
+      color: var(--ot-on-surface-variant);
+      --mdc-list-list-item-label-text-color: var(--ot-on-surface-variant);
+      --mdc-list-list-item-leading-icon-color: var(--ot-on-surface-variant);
     }
 
     .nav-list a.active-link {
-      background: rgba(103, 80, 164, 0.2);
-      color: #d0bcff;
+      background: rgba(124, 58, 237, 0.2);
+      color: var(--ot-primary);
+      --mdc-list-list-item-label-text-color: var(--ot-primary);
+      --mdc-list-list-item-leading-icon-color: var(--ot-primary);
+      border: 1px solid rgba(167, 139, 250, 0.18);
     }
 
     .sidenav-footer {
       padding: 16px;
-      border-top: 1px solid rgba(255,255,255,0.08);
+      border-top: 1px solid var(--ot-outline-variant);
     }
 
     .user-info {
@@ -209,8 +248,8 @@ interface NavItem {
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      background: #6750a4;
-      color: white;
+      background: var(--ot-primary);
+      color: var(--ot-on-primary);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -227,7 +266,7 @@ interface NavItem {
     .user-name {
       font-size: 13px;
       font-weight: 600;
-      color: white;
+      color: var(--ot-on-surface);
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -235,7 +274,7 @@ interface NavItem {
 
     .user-email {
       font-size: 11px;
-      color: rgba(255,255,255,0.5);
+      color: var(--ot-secondary);
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -245,7 +284,29 @@ interface NavItem {
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+      height: 53px;
+      padding: 0 16px;
+      background: var(--ot-surface) !important;
+      color: var(--ot-on-surface);
+      border-bottom: 1px solid var(--ot-outline-variant);
+      box-shadow: none;
+      font-family: var(--ot-font);
+    }
+
+    .toolbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ot-primary);
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .toolbar-brand-icon {
+      color: var(--ot-primary);
+      font-size: 24px;
+      width: 24px;
+      height: 24px;
     }
 
     .toolbar-spacer {
@@ -260,8 +321,9 @@ interface NavItem {
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      background: #6750a4;
-      color: white;
+      background: var(--ot-surface-container-high);
+      border: 1px solid var(--ot-outline-variant);
+      color: var(--ot-on-surface);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -273,6 +335,7 @@ interface NavItem {
       padding: 24px;
       min-height: calc(100vh - 64px);
       overflow-y: auto;
+      background: var(--ot-background);
     }
 
     .bottom-nav {
@@ -281,8 +344,8 @@ interface NavItem {
       bottom: 0;
       left: 0;
       width: 100%;
-      background: #1e1e2e;
-      border-top: 1px solid rgba(255,255,255,0.08);
+      background: var(--ot-surface);
+      border-top: 1px solid var(--ot-outline-variant);
       z-index: 200;
       justify-content: space-around;
       align-items: center;
@@ -304,7 +367,7 @@ interface NavItem {
       text-decoration: none;
       padding: 4px 12px;
       border-radius: 8px;
-      transition: color 0.2s;
+      transition: color 0.2s, background 0.2s, transform 0.2s;
     }
 
     .bottom-nav-item mat-icon {
@@ -315,8 +378,73 @@ interface NavItem {
 
     .bottom-nav-item.active,
     .bottom-nav-item.active-link {
-      color: #d0bcff;
+      color: var(--ot-primary);
+      background: rgba(124, 58, 237, 0.2);
     }
+
+    /* ── Audio usage widget ── */
+    .audio-usage {
+      margin: 0 0 16px;
+      padding: 12px 14px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--ot-outline-variant);
+      border-radius: 10px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .audio-usage--warn {
+      background: rgba(245,158,11,0.08);
+      border-color: rgba(245,158,11,0.3);
+    }
+    .audio-usage--full {
+      background: rgba(239,68,68,0.08);
+      border-color: rgba(239,68,68,0.3);
+    }
+    .audio-usage-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .audio-usage-icon {
+      font-size: 15px;
+      color: var(--ot-primary);
+      flex-shrink: 0;
+    }
+    .audio-usage--warn .audio-usage-icon { color: #f59e0b; }
+    .audio-usage--full .audio-usage-icon { color: #ef4444; }
+    .audio-usage-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ot-on-surface-variant);
+      flex: 1;
+    }
+    .audio-usage-value {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ot-secondary);
+      font-family: monospace;
+    }
+    .audio-usage-track {
+      height: 5px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .audio-usage-fill {
+      height: 100%;
+      background: var(--ot-primary);
+      border-radius: 3px;
+      transition: width 0.5s ease, background 0.3s;
+      max-width: 100%;
+    }
+    .audio-usage--warn .audio-usage-fill { background: #f59e0b; }
+    .audio-usage--full .audio-usage-fill { background: #ef4444; }
+    .audio-usage-msg {
+      font-size: 11px;
+      margin: 6px 0 0;
+    }
+    .audio-usage-msg--warn { color: #fbbf24; }
+    .audio-usage-msg--full { color: #f87171; }
 
     @media (max-width: 768px) {
       .menu-btn {
@@ -328,20 +456,50 @@ interface NavItem {
       }
 
       .main-content {
-        padding-bottom: 80px;
+        padding: 24px 16px 96px;
       }
     }
   `,
   ],
 })
-export class ShellComponent {
+export class ShellComponent implements OnInit {
   @ViewChild('sidenav') sidenav!: MatSidenav;
 
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly audioApi = inject(AudioApiService);
+  private readonly snackBar = inject(MatSnackBar);
 
   readonly user = this.authService.currentUser;
   readonly isMobile = signal(window.innerWidth < 768);
+  readonly audioUsage = signal<TranscriptionUsage | null>(null);
+
+  readonly usagePct = computed(() => {
+    const u = this.audioUsage();
+    return u ? Math.min(100, Math.round((u.usedSeconds / u.limitSeconds) * 100)) : 0;
+  });
+  readonly usedMin = computed(() => Math.floor((this.audioUsage()?.usedSeconds ?? 0) / 60));
+  readonly remMin = computed(() => Math.floor((this.audioUsage()?.remainingSeconds ?? 3600) / 60));
+
+  ngOnInit(): void {
+    this.audioApi.getUsage().subscribe((usage) => {
+      this.audioUsage.set(usage);
+      const pct = Math.round((usage.usedSeconds / usage.limitSeconds) * 100);
+      if (pct >= 75 && pct < 100) {
+        this.snackBar.open(
+          `⚠️ ${this.remMin()}min de transcrição restantes (${pct}% usado)`,
+          'OK',
+          { duration: 6000, panelClass: ['snack-warn'] },
+        );
+      } else if (pct >= 100) {
+        this.snackBar.open(
+          '🔴 Limite de 1h de transcrição atingido',
+          'OK',
+          { duration: 8000, panelClass: ['snack-error'] },
+        );
+      }
+    });
+  }
 
   readonly navItems: NavItem[] = [
     { label: 'Dashboard', icon: 'dashboard', route: '/app/dashboard' },
@@ -353,6 +511,11 @@ export class ShellComponent {
     { label: 'Sync', icon: 'sync', route: '/app/sync' },
     { label: 'Settings', icon: 'settings', route: '/app/settings' },
   ];
+
+  @HostListener('window:resize')
+  onResize(): void {
+    this.isMobile.set(window.innerWidth < 768);
+  }
 
   toggleSidenav(): void {
     void this.sidenav.toggle();

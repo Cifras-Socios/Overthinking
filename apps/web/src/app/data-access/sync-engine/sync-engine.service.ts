@@ -63,7 +63,6 @@ export class SyncEngineService implements OnDestroy {
       this.syncStatus$.next('syncing');
 
       const operations = pendingItems.map((item) => ({
-        id: item.id,
         entityType: item.entityType,
         entityId: item.entityId,
         operation: item.operation,
@@ -72,7 +71,7 @@ export class SyncEngineService implements OnDestroy {
 
       await new Promise<void>((resolve, reject) => {
         this.http
-          .post(`${environment.apiUrl}/api/sync/batch`, { operations })
+          .post(`${environment.apiUrl}/api/sync/batch`, operations)
           .subscribe({
             next: async () => {
               const ids = pendingItems.map((i) => i.id);

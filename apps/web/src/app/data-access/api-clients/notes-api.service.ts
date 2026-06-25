@@ -18,12 +18,14 @@ export interface UpdateNoteDto {
   status?: string;
   type?: string;
   tags?: string[];
+  projectIds?: string[];
 }
 
 export interface ConvertToTaskDto {
-  title?: string;
-  priority?: string;
-  dueDate?: string;
+  taskTitle: string;
+  priority?: 'low' | 'medium' | 'high' | 'urgent';
+  markNoteAsResolved?: boolean;
+  projectIds?: string[];
 }
 
 @Injectable({ providedIn: 'root' })

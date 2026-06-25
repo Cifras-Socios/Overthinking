@@ -83,7 +83,12 @@ import { CreateTaskDialogComponent } from './create-task-dialog.component';
   `,
   styles: [
     `
-    .tasks-container { max-width: 800px; margin: 0 auto; }
+    .tasks-container {
+      max-width: 800px;
+      margin: 0 auto;
+      color: var(--ot-on-surface);
+      font-family: var(--ot-font);
+    }
 
     .page-header {
       display: flex;
@@ -99,7 +104,7 @@ import { CreateTaskDialogComponent } from './create-task-dialog.component';
     }
 
     .page-title h1 { margin: 0; font-size: 28px; font-weight: 700; }
-    .page-title mat-icon { font-size: 28px; width: 28px; height: 28px; color: #6750a4; }
+    .page-title mat-icon { font-size: 28px; width: 28px; height: 28px; color: var(--ot-primary); }
 
     .loading-state, .empty-state {
       display: flex;

@@ -80,7 +80,12 @@ import { AuthService } from '../../../core/auth/auth.service';
   `,
   styles: [
     `
-    .canvas-list-container { max-width: 1200px; margin: 0 auto; }
+    .canvas-list-container {
+      max-width: 1024px;
+      margin: 0 auto;
+      color: var(--ot-on-surface);
+      font-family: var(--ot-font);
+    }
 
     .page-header {
       display: flex;
@@ -95,8 +100,8 @@ import { AuthService } from '../../../core/auth/auth.service';
       gap: 12px;
     }
 
-    .page-title h1 { margin: 0; font-size: 28px; font-weight: 700; }
-    .page-title mat-icon { font-size: 28px; width: 28px; height: 28px; color: #6750a4; }
+    .page-title h1 { margin: 0; font-size: 24px; font-weight: 700; }
+    .page-title mat-icon { font-size: 28px; width: 28px; height: 28px; color: var(--ot-primary); }
 
     .loading-state, .empty-state {
       display: flex;
@@ -105,6 +110,7 @@ import { AuthService } from '../../../core/auth/auth.service';
       padding: 64px;
       gap: 16px;
       text-align: center;
+      color: var(--ot-on-surface-variant);
     }
 
     .empty-icon { font-size: 64px; width: 64px; height: 64px; opacity: 0.3; }
@@ -116,19 +122,24 @@ import { AuthService } from '../../../core/auth/auth.service';
     }
 
     .session-card {
-      border-radius: 12px !important;
+      border-radius: 8px !important;
       overflow: hidden;
-      transition: transform 0.2s, box-shadow 0.2s;
+      background: var(--ot-surface-container) !important;
+      border-color: var(--ot-outline-variant) !important;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
     }
 
     .session-card:hover {
       transform: translateY(-3px);
-      box-shadow: 0 12px 32px rgba(0,0,0,0.3) !important;
+      background: var(--ot-surface-container-high) !important;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3) !important;
     }
 
     .session-thumbnail {
       height: 140px;
-      background: linear-gradient(135deg, #1e1e3e, #2d2d5e);
+      background-color: #050507;
+      background-image: radial-gradient(circle, var(--ot-outline-variant) 1px, transparent 1px);
+      background-size: 22px 22px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -143,8 +154,8 @@ import { AuthService } from '../../../core/auth/auth.service';
 
     mat-card-content { padding: 12px 16px 16px !important; }
     .session-name { margin: 0 0 4px; font-size: 15px; font-weight: 600; }
-    .session-desc { margin: 0 0 4px; font-size: 12px; opacity: 0.6; }
-    .session-date { margin: 0; font-size: 11px; opacity: 0.4; }
+    .session-desc { margin: 0 0 4px; font-size: 12px; color: var(--ot-on-surface-variant); }
+    .session-date { margin: 0; font-size: 11px; color: var(--ot-secondary); }
   `,
   ],
 })

@@ -30,27 +30,31 @@ export class SyncService {
     const failed: string[] = [];
 
     for (const dto of batch) {
-      const syncOp = await this.prisma.syncOperation.create({
-        data: {
-          userId,
-          entityType: dto.entityType,
-          entityId: dto.entityId,
-          operation: dto.operation,
-          payload: dto.payload as object,
-          status: 'processing',
-        },
-      });
+      let syncOpId: string | null = null;
 
       try {
+        const syncOp = await this.prisma.syncOperation.create({
+          data: {
+            userId,
+            entityType: dto.entityType,
+            entityId: dto.entityId,
+            operation: dto.operation,
+            payload: dto.payload as object,
+            status: 'processing',
+          },
+        });
+        syncOpId = syncOp.id;
+
         const payloadVersion = (dto.payload as Record<string, unknown>)['version'];
         const serverVersion = await this.getEntityVersion(dto.entityType, dto.entityId, userId);
 
+        // Conflict: server was independently modified (server version >= client's new version)
+        // Normal sequential update: server at N, client sends N+1 → no conflict
         if (
           serverVersion !== null &&
           typeof payloadVersion === 'number' &&
-          payloadVersion !== serverVersion
+          serverVersion >= payloadVersion
         ) {
-          // Conflict detected
           await this.prisma.syncOperation.update({
             where: { id: syncOp.id },
             data: { status: 'conflict' },
@@ -75,12 +79,13 @@ export class SyncService {
 
         synced.push(syncOp.id);
       } catch {
-        await this.prisma.syncOperation.update({
-          where: { id: syncOp.id },
-          data: { status: 'failed' },
-        });
-
-        failed.push(syncOp.id);
+        if (syncOpId) {
+          await this.prisma.syncOperation.update({
+            where: { id: syncOpId },
+            data: { status: 'failed' },
+          }).catch(() => undefined);
+        }
+        failed.push(dto.entityId);
       }
     }
 
@@ -146,7 +151,16 @@ export class SyncService {
               userId,
               content: (payload['content'] as string) ?? '',
               title: payload['title'] as string | undefined,
+              source: (payload['source'] as any) ?? 'text',
+              type: (payload['type'] as any) ?? 'note',
+              status: (payload['status'] as any) ?? 'loose',
               tags: (payload['tags'] as string[]) ?? [],
+              audioUrl: payload['audioUrl'] as string | undefined,
+              localAudioPath: payload['localAudioPath'] as string | undefined,
+              transcriptionText: payload['transcriptionText'] as string | undefined,
+              transcriptionStatus: payload['transcriptionStatus'] as any | undefined,
+              audioStatus: payload['audioStatus'] as any | undefined,
+              reminderAt: payload['reminderAt'] ? new Date(payload['reminderAt'] as string) : undefined,
               syncStatus: 'synced',
             },
           });
@@ -211,6 +225,7 @@ export class SyncService {
   ): Promise<void> {
     switch (entityType) {
       case 'note': {
+        const projectIds = payload['projectIds'] as string[] | undefined;
         const note = await this.prisma.note.update({
           where: { id: entityId },
           data: {
@@ -218,6 +233,18 @@ export class SyncService {
             ...(payload['title'] !== undefined && { title: payload['title'] as string }),
             ...(payload['tags'] !== undefined && { tags: payload['tags'] as string[] }),
             ...(payload['status'] !== undefined && { status: payload['status'] as any }),
+            ...(payload['audioUrl'] !== undefined && { audioUrl: payload['audioUrl'] as string }),
+            ...(payload['localAudioPath'] !== undefined && { localAudioPath: payload['localAudioPath'] as string }),
+            ...(payload['transcriptionText'] !== undefined && { transcriptionText: payload['transcriptionText'] as string }),
+            ...(payload['transcriptionStatus'] !== undefined && { transcriptionStatus: payload['transcriptionStatus'] as any }),
+            ...(payload['audioStatus'] !== undefined && { audioStatus: payload['audioStatus'] as any }),
+            ...(payload['reminderAt'] !== undefined && { reminderAt: payload['reminderAt'] ? new Date(payload['reminderAt'] as string) : null }),
+            ...(projectIds !== undefined && {
+              noteProjects: {
+                deleteMany: {},
+                create: projectIds.map((pid) => ({ projectId: pid })),
+              },
+            }),
             version: { increment: 1 },
             syncStatus: 'synced',
           },

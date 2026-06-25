@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Get,
@@ -11,7 +12,7 @@ import {
   CreateSyncOperationSchema,
   ResolveConflictSchema,
 } from '@overthinking/schemas';
-import { z } from 'zod';
+import { z, ZodError } from 'zod';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { CurrentUser } from '../auth/current-user.decorator';
 import { SyncService } from './sync.service';
@@ -27,8 +28,15 @@ export class SyncController {
 
   @Post('batch')
   processBatch(@CurrentUser() user: User, @Body() body: unknown) {
-    const dto = SyncBatchSchema.parse(body);
-    return this.syncService.processBatch(user.id, dto);
+    try {
+      const dto = SyncBatchSchema.parse(body);
+      return this.syncService.processBatch(user.id, dto);
+    } catch (err) {
+      if (err instanceof ZodError) {
+        throw new BadRequestException({ errors: err.errors });
+      }
+      throw err;
+    }
   }
 
   @Get('conflicts')
@@ -38,7 +46,14 @@ export class SyncController {
 
   @Post('conflicts/resolve')
   resolveConflict(@CurrentUser() user: User, @Body() body: unknown) {
-    const dto = ResolveConflictSchema.parse(body);
-    return this.syncService.resolveConflict(user.id, dto);
+    try {
+      const dto = ResolveConflictSchema.parse(body);
+      return this.syncService.resolveConflict(user.id, dto);
+    } catch (err) {
+      if (err instanceof ZodError) {
+        throw new BadRequestException({ errors: err.errors });
+      }
+      throw err;
+    }
   }
 }

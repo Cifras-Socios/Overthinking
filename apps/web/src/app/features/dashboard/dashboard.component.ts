@@ -70,18 +70,18 @@ import { db } from '../../data-access/local-db/db';
         <!-- Card 1: Loose thoughts -->
         <div class="stat-card" routerLink="/app/inbox">
           <div class="stat-bg-icon">
-            <mat-icon style="color: #f59e0b; font-size: 56px; width: 56px; height: 56px; opacity: 0.12;">lightbulb</mat-icon>
+            <mat-icon style="color: var(--ot-primary); font-size: 56px; width: 56px; height: 56px; opacity: 0.12;">lightbulb</mat-icon>
           </div>
-          <span class="stat-number" style="color: #f59e0b;">{{ looseNotesCount() }}</span>
+          <span class="stat-number" style="color: var(--ot-primary);">{{ looseNotesCount() }}</span>
           <span class="stat-label">Loose thoughts</span>
         </div>
 
         <!-- Card 2: Tasks in progress -->
         <div class="stat-card" routerLink="/app/tasks">
           <div class="stat-bg-icon">
-            <mat-icon style="color: #d0bcff; font-size: 56px; width: 56px; height: 56px; opacity: 0.12;">task_alt</mat-icon>
+            <mat-icon style="color: var(--ot-tertiary); font-size: 56px; width: 56px; height: 56px; opacity: 0.12;">task_alt</mat-icon>
           </div>
-          <span class="stat-number" style="color: #d0bcff;">{{ doingTasksCount() }}</span>
+          <span class="stat-number" style="color: var(--ot-tertiary);">{{ doingTasksCount() }}</span>
           <span class="stat-label">Tasks in progress</span>
         </div>
 
@@ -164,8 +164,8 @@ import { db } from '../../data-access/local-db/db';
             <div class="projects-list">
               @for (project of recentProjects(); track project.id) {
                 <div class="project-row" [routerLink]="['/app/projects', project.id]">
-                  <div class="project-folder-icon" [style.background]="'rgba(103,80,164,0.1)'">
-                    <mat-icon style="color: #d0bcff;">folder_open</mat-icon>
+                  <div class="project-folder-icon">
+                    <mat-icon style="color: var(--ot-primary);">folder_open</mat-icon>
                   </div>
                   <div class="project-info">
                     <span class="project-name">{{ project.name }}</span>
@@ -198,7 +198,7 @@ import { db } from '../../data-access/local-db/db';
                   </div>
                   <div class="canvas-footer">
                     <span class="canvas-name">{{ canvas.name }}</span>
-                    <mat-icon class="canvas-draw-icon" style="color: #d0bcff; font-size: 16px; width: 16px; height: 16px;">draw</mat-icon>
+                    <mat-icon class="canvas-draw-icon" style="color: var(--ot-primary); font-size: 16px; width: 16px; height: 16px;">draw</mat-icon>
                   </div>
                 </div>
               }
@@ -210,7 +210,12 @@ import { db } from '../../data-access/local-db/db';
   `,
   styles: [
     `
-    .dashboard-container { max-width: 1100px; margin: 0 auto; }
+    .dashboard-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      color: var(--ot-on-surface);
+      font-family: var(--ot-font);
+    }
 
     .sync-banner {
       display: flex;
@@ -233,7 +238,7 @@ import { db } from '../../data-access/local-db/db';
       font-weight: 700;
     }
 
-    .user-name { color: #d0bcff; }
+    .user-name { color: var(--ot-primary); }
 
     .welcome-sub {
       margin: 0;
@@ -257,8 +262,8 @@ import { db } from '../../data-access/local-db/db';
     .stat-card {
       position: relative;
       overflow: hidden;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.06);
+      background: var(--ot-surface-container);
+      border: 1px solid var(--ot-outline-variant);
       border-radius: 12px;
       padding: 20px;
       height: 128px;
@@ -269,7 +274,7 @@ import { db } from '../../data-access/local-db/db';
       transition: background 0.2s;
     }
 
-    .stat-card:hover { background: rgba(255,255,255,0.07); }
+    .stat-card:hover { background: var(--ot-surface-container-high); }
 
     .stat-bg-icon {
       position: absolute;
@@ -304,10 +309,10 @@ import { db } from '../../data-access/local-db/db';
     }
 
     .section {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.06);
+      background: transparent;
+      border: 0;
       border-radius: 12px;
-      padding: 20px;
+      padding: 0;
     }
 
     .section-header {
@@ -345,17 +350,19 @@ import { db } from '../../data-access/local-db/db';
       gap: 10px;
       padding: 8px;
       border-radius: 6px;
-      background: rgba(255,255,255,0.03);
+      background: var(--ot-surface-container-lowest);
+      border: 1px solid var(--ot-outline-variant);
     }
 
     .project-row { cursor: pointer; transition: background 0.2s; }
-    .project-row:hover { background: rgba(255,255,255,0.07); }
+    .project-row:hover { background: var(--ot-surface-container); }
     .project-row:hover .project-chevron { opacity: 1; }
 
     .project-folder-icon {
       width: 40px;
       height: 40px;
       border-radius: 8px;
+      background: rgba(167, 139, 250, 0.1);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -375,7 +382,7 @@ import { db } from '../../data-access/local-db/db';
     .project-chevron {
       opacity: 0;
       transition: opacity 0.2s;
-      color: rgba(255,255,255,0.4);
+      color: var(--ot-on-surface-variant);
     }
 
     .priority-dot {
@@ -443,8 +450,8 @@ import { db } from '../../data-access/local-db/db';
     }
 
     .canvas-thumb {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.06);
+      background: var(--ot-surface-container);
+      border: 1px solid var(--ot-outline-variant);
       border-radius: 8px;
       overflow: hidden;
       cursor: pointer;
@@ -456,7 +463,7 @@ import { db } from '../../data-access/local-db/db';
       position: relative;
     }
 
-    .canvas-thumb:hover { background: rgba(255,255,255,0.08); }
+    .canvas-thumb:hover { background: var(--ot-surface-container-high); }
 
     .canvas-preview {
       position: absolute;

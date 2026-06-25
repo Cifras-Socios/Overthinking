@@ -16,8 +16,8 @@ import type { User } from '@prisma/client';
 import {
   CreateNoteSchema,
   UpdateNoteSchema,
-  ConvertNoteToTaskSchema,
 } from '@overthinking/schemas';
+import { z } from 'zod';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { CurrentUser } from '../auth/current-user.decorator';
 import { NotesService } from './notes.service';
@@ -62,8 +62,13 @@ export class NotesController {
   }
 
   @Post(':id/convert-to-task')
-  convertToTask(@CurrentUser() user: User, @Param('id') _id: string, @Body() body: unknown) {
-    const dto = ConvertNoteToTaskSchema.parse(body);
-    return this.notesService.convertToTask(user.id, dto);
+  convertToTask(@CurrentUser() user: User, @Param('id') id: string, @Body() body: unknown) {
+    const dto = z.object({
+      taskTitle: z.string().min(1).max(200),
+      priority: z.enum(['low', 'medium', 'high', 'urgent']).default('medium'),
+      markNoteAsResolved: z.boolean().default(false),
+      projectIds: z.array(z.string().min(1)).optional(),
+    }).parse(body);
+    return this.notesService.convertToTask(user.id, { ...dto, noteId: id });
   }
 }

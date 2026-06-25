@@ -81,6 +81,33 @@ export class NotesRepository {
     await db.syncQueue.add(syncRecord);
   }
 
+  async assignToProjects(id: string, projectIds: string[]): Promise<void> {
+    const existing = await db.notes.get(id);
+    if (!existing) return;
+
+    const updated = {
+      status: 'classified' as const,
+      syncStatus: 'pending' as const,
+      updatedAt: new Date(),
+      version: existing.version + 1,
+    };
+
+    await db.notes.update(id, updated);
+
+    // Sync payload includes projectIds as a non-model field — the sync service handles it
+    const syncRecord: SyncOperationRecord = {
+      id: `sync_${Date.now()}_${Math.random().toString(36).slice(2)}`,
+      userId: existing.userId,
+      entityType: 'note',
+      entityId: id,
+      operation: 'update',
+      payload: { ...updated, projectIds } as unknown as object,
+      status: 'pending',
+      createdAt: new Date(),
+    };
+    await db.syncQueue.add(syncRecord);
+  }
+
   async delete(id: string): Promise<void> {
     const existing = await db.notes.get(id);
     if (!existing) return;

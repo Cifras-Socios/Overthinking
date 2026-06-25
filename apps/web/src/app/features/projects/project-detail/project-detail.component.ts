@@ -47,7 +47,7 @@ import { db } from '../../../data-access/local-db/db';
         </div>
       } @else if (project()) {
         <div class="project-header">
-          <div class="project-color-strip" [style.background]="project()!.color ?? '#6750a4'"></div>
+          <div class="project-color-strip" [style.background]="project()!.color ?? 'var(--ot-primary)'"></div>
           <div class="project-header-content">
             <div class="project-name-row">
               <h1 class="project-name">{{ project()!.name }}</h1>
@@ -282,7 +282,12 @@ import { db } from '../../../data-access/local-db/db';
   `,
   styles: [
     `
-    .project-detail-container { max-width: 900px; margin: 0 auto; }
+    .project-detail-container {
+      max-width: 900px;
+      margin: 0 auto;
+      color: var(--ot-on-surface);
+      font-family: var(--ot-font);
+    }
 
     .loading-state {
       display: flex;
@@ -315,8 +320,9 @@ import { db } from '../../../data-access/local-db/db';
 
     .project-name {
       margin: 0;
-      font-size: 28px;
+      font-size: 30px;
       font-weight: 700;
+      letter-spacing: 0;
     }
 
     .status-chip {
@@ -327,12 +333,12 @@ import { db } from '../../../data-access/local-db/db';
       border-radius: 99px;
       font-size: 12px;
       font-weight: 500;
-      border: 1px solid rgba(255,255,255,0.1);
+      border: 1px solid var(--ot-outline-variant);
     }
 
-    .status-active { background: rgba(52, 211, 153, 0.1); color: #34d399; border-color: rgba(52, 211, 153, 0.2); }
+    .status-active { background: rgba(52, 211, 153, 0.1); color: var(--ot-tertiary); border-color: rgba(52, 211, 153, 0.2); }
     .status-paused { background: rgba(245, 158, 11, 0.1); color: #f59e0b; border-color: rgba(245, 158, 11, 0.2); }
-    .status-completed { background: rgba(167, 139, 250, 0.1); color: #a78bfa; border-color: rgba(167, 139, 250, 0.2); }
+    .status-completed { background: rgba(167, 139, 250, 0.1); color: var(--ot-primary); border-color: rgba(167, 139, 250, 0.2); }
     .status-archived { background: rgba(107, 114, 128, 0.1); color: #9ca3af; border-color: rgba(107, 114, 128, 0.2); }
 
     .status-dot-sm {
@@ -343,7 +349,7 @@ import { db } from '../../../data-access/local-db/db';
 
     .project-desc {
       margin: 0 0 12px;
-      opacity: 0.7;
+      color: var(--ot-on-surface-variant);
       font-size: 14px;
     }
 
@@ -364,9 +370,9 @@ import { db } from '../../../data-access/local-db/db';
     }
 
     .bento-card {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 10px;
+      background: var(--ot-surface-container);
+      border: 1px solid var(--ot-outline-variant);
+      border-radius: 8px;
       padding: 16px;
       display: flex;
       flex-direction: column;
@@ -377,10 +383,13 @@ import { db } from '../../../data-access/local-db/db';
       transition: border-color 0.2s;
     }
 
-    .bento-card:hover { border-color: rgba(208, 188, 255, 0.3); }
+    .bento-card:hover {
+      background: var(--ot-surface-container-high);
+      border-color: rgba(167, 139, 250, 0.4);
+    }
 
     .bento-icon {
-      color: #d0bcff;
+      color: var(--ot-primary);
       font-size: 20px;
       width: 20px;
       height: 20px;
@@ -394,8 +403,8 @@ import { db } from '../../../data-access/local-db/db';
     .bento-label {
       font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
-      opacity: 0.5;
+      letter-spacing: 0;
+      color: var(--ot-on-surface-variant);
     }
 
     /* Quick actions */
@@ -422,8 +431,8 @@ import { db } from '../../../data-access/local-db/db';
       font-size: 12px;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
-      opacity: 0.6;
+      letter-spacing: 0;
+      color: var(--ot-on-surface-variant);
     }
 
     .active-tasks-list { display: flex; flex-direction: column; gap: 8px; }
@@ -432,21 +441,21 @@ import { db } from '../../../data-access/local-db/db';
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.06);
+      background: var(--ot-surface-container);
+      border: 1px solid var(--ot-outline-variant);
       border-radius: 8px;
       padding: 12px;
       cursor: pointer;
       transition: background 0.15s;
     }
 
-    .active-task-row:hover { background: rgba(255,255,255,0.06); }
+    .active-task-row:hover { background: var(--ot-surface-container-high); }
 
     .task-check {
       width: 18px;
       height: 18px;
       border-radius: 4px;
-      border: 2px solid rgba(255,255,255,0.2);
+      border: 2px solid var(--ot-outline-variant);
       flex-shrink: 0;
       margin-top: 2px;
     }
@@ -465,7 +474,7 @@ import { db } from '../../../data-access/local-db/db';
       align-items: center;
       gap: 3px;
       font-size: 12px;
-      color: rgba(255,255,255,0.5);
+      color: var(--ot-on-surface-variant);
     }
 
     .task-due mat-icon { font-size: 12px; width: 12px; height: 12px; }
@@ -486,8 +495,10 @@ import { db } from '../../../data-access/local-db/db';
 
     .canvas-thumb-img {
       height: 100px;
-      background: linear-gradient(135deg, rgba(30,30,60,1), rgba(45,45,90,1));
-      border: 1px solid rgba(255,255,255,0.08);
+      background-color: #050507;
+      background-image: radial-gradient(circle, var(--ot-outline-variant) 1px, transparent 1px);
+      background-size: 20px 20px;
+      border: 1px solid var(--ot-outline-variant);
       border-radius: 8px;
       display: flex;
       align-items: center;
@@ -509,7 +520,7 @@ import { db } from '../../../data-access/local-db/db';
     .canvas-thumb-date {
       display: block;
       font-size: 11px;
-      opacity: 0.4;
+      color: var(--ot-secondary);
     }
 
     /* Canvas grid (Canvas tab) */
@@ -520,9 +531,9 @@ import { db } from '../../../data-access/local-db/db';
     }
 
     .canvas-card {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 10px;
+      background: var(--ot-surface-container);
+      border: 1px solid var(--ot-outline-variant);
+      border-radius: 8px;
       overflow: hidden;
       cursor: pointer;
       transition: transform 0.2s;
@@ -532,7 +543,9 @@ import { db } from '../../../data-access/local-db/db';
 
     .canvas-card-thumb {
       height: 120px;
-      background: linear-gradient(135deg, #1e1e3e, #2d2d5e);
+      background-color: #050507;
+      background-image: radial-gradient(circle, var(--ot-outline-variant) 1px, transparent 1px);
+      background-size: 20px 20px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -548,7 +561,7 @@ import { db } from '../../../data-access/local-db/db';
     }
 
     .canvas-card-name { font-size: 13px; font-weight: 600; }
-    .canvas-card-date { font-size: 11px; opacity: 0.4; }
+    .canvas-card-date { font-size: 11px; color: var(--ot-secondary); }
 
     /* Kanban */
     .kanban-board {
@@ -561,9 +574,9 @@ import { db } from '../../../data-access/local-db/db';
     .kanban-col {
       min-width: 200px;
       flex-shrink: 0;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 10px;
+      background: var(--ot-surface-container-low);
+      border: 1px solid var(--ot-outline-variant);
+      border-radius: 8px;
       overflow: hidden;
     }
 
@@ -572,26 +585,26 @@ import { db } from '../../../data-access/local-db/db';
       align-items: center;
       justify-content: space-between;
       padding: 10px 12px;
-      background: rgba(255,255,255,0.04);
-      border-bottom: 1px solid rgba(255,255,255,0.06);
+      background: var(--ot-surface-container);
+      border-bottom: 1px solid var(--ot-outline-variant);
     }
 
-    .kanban-col-title { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.6; }
-    .kanban-col-count { font-size: 12px; background: rgba(255,255,255,0.1); padding: 1px 7px; border-radius: 99px; }
+    .kanban-col-title { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0; color: var(--ot-on-surface-variant); }
+    .kanban-col-count { font-size: 12px; background: var(--ot-surface-container-highest); padding: 1px 7px; border-radius: 99px; }
 
     .kanban-col-body { padding: 8px; display: flex; flex-direction: column; gap: 8px; min-height: 80px; }
 
     .kanban-card {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.08);
+      background: var(--ot-surface-container);
+      border: 1px solid var(--ot-outline-variant);
       border-radius: 6px;
       padding: 10px;
     }
 
     .kanban-card-title { font-size: 13px; font-weight: 500; margin-bottom: 6px; }
     .kanban-card-meta { display: flex; align-items: center; gap: 6px; }
-    .kanban-due { font-size: 10px; opacity: 0.5; }
-    .kanban-empty { font-size: 12px; opacity: 0.3; text-align: center; padding: 12px; }
+    .kanban-due { font-size: 10px; color: var(--ot-secondary); }
+    .kanban-empty { font-size: 12px; color: var(--ot-outline); text-align: center; padding: 12px; }
 
     /* Shared */
     .empty-tab {
@@ -600,7 +613,7 @@ import { db } from '../../../data-access/local-db/db';
       align-items: center;
       gap: 12px;
       padding: 48px;
-      opacity: 0.4;
+      color: var(--ot-on-surface-variant);
     }
 
     .empty-tab.small { padding: 24px; }
@@ -618,7 +631,7 @@ import { db } from '../../../data-access/local-db/db';
     }
 
     .item-card mat-card-content { padding: 12px 16px !important; }
-    .item-card p { margin: 4px 0 0; font-size: 13px; opacity: 0.7; }
+    .item-card p { margin: 4px 0 0; font-size: 13px; color: var(--ot-on-surface-variant); }
 
     .task-row {
       display: flex;
