@@ -100,6 +100,18 @@ services:
       api:
         condition: service_healthy
 
+  admin:
+    build:
+      context: .
+      dockerfile: docker/admin/Dockerfile
+    container_name: overthinking-admin
+    restart: unless-stopped
+    ports:
+      - "${ADMIN_PORT:-4201}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+
 volumes:
   postgres_data:
   redis_data:

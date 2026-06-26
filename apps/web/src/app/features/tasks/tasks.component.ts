@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   OnInit,
+  computed,
   inject,
   signal,
 } from '@angular/core';
@@ -10,6 +11,7 @@ import { MatDialog } from '@angular/material/dialog';
 import type { Task } from '@overthinking/domain';
 import { TasksApiService, type CreateTaskDto } from '../../data-access/api-clients/tasks-api.service';
 import { CreateTaskDialogComponent } from './create-task-dialog.component';
+import { PlanService } from '../../core/services/plan.service';
 
 @Component({
   selector: 'app-tasks',
@@ -24,7 +26,9 @@ import { CreateTaskDialogComponent } from './create-task-dialog.component';
           <div class="page-subtitle">{{ tasks().length }} tasks total</div>
         </div>
         <div class="page-actions">
-          <button class="btn btn-primary" (click)="openCreateDialog()">
+          <button class="btn btn-primary" (click)="openCreateDialog()"
+            [disabled]="!canAddTask()"
+            [title]="canAddTask() ? '' : 'Free plan: 25 active tasks max. Upgrade to Premium.'">
             <span class="material-symbols-outlined" style="font-size:16px">add</span>
             New Task
           </button>
@@ -39,7 +43,7 @@ import { CreateTaskDialogComponent } from './create-task-dialog.component';
         <div class="empty-state">
           <span class="material-symbols-outlined empty-icon">task_alt</span>
           <div class="empty-title">No tasks yet</div>
-          <div class="empty-text">Create your first task to start tracking work</div>
+          <div class="empty-text">What needs doing? Add it here.</div>
           <button class="btn btn-primary" style="margin-top:12px" (click)="openCreateDialog()">
             <span class="material-symbols-outlined" style="font-size:16px">add</span>
             Create Task
@@ -145,9 +149,14 @@ import { CreateTaskDialogComponent } from './create-task-dialog.component';
 export class TasksComponent implements OnInit {
   private readonly tasksApi = inject(TasksApiService);
   private readonly dialog = inject(MatDialog);
+  private readonly planService = inject(PlanService);
 
   readonly tasks = signal<Task[]>([]);
   readonly loading = signal(true);
+
+  readonly canAddTask = computed(() =>
+    this.planService.canAddTask(this.tasks().filter(t => t.status !== 'done').length)
+  );
 
   ngOnInit(): void {
     this.loadTasks();

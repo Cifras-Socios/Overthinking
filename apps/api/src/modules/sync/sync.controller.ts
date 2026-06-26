@@ -2,6 +2,7 @@ import {
   BadRequestException,
   Body,
   Controller,
+  ForbiddenException,
   Get,
   Post,
   UseGuards,
@@ -28,6 +29,9 @@ export class SyncController {
 
   @Post('batch')
   processBatch(@CurrentUser() user: User, @Body() body: unknown) {
+    if (user.plan === 'free') {
+      throw new ForbiddenException({ code: 'PLAN_LIMIT', resource: 'sync' });
+    }
     try {
       const dto = SyncBatchSchema.parse(body);
       return this.syncService.processBatch(user.id, dto);

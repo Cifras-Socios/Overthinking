@@ -12,6 +12,7 @@ import { MatDialog } from '@angular/material/dialog';
 import type { Task, TaskStatus } from '@overthinking/domain';
 import { TasksApiService, type CreateTaskDto } from '../../data-access/api-clients/tasks-api.service';
 import { CreateTaskDialogComponent } from '../tasks/create-task-dialog.component';
+import { PlanService } from '../../core/services/plan.service';
 
 interface ColumnConfig {
   id: TaskStatus;
@@ -32,97 +33,280 @@ const COLUMNS: ColumnConfig[] = [
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [DatePipe, DragDropModule],
   template: `
-    <!-- ── Filter tabs ── -->
-    <div class="tabs-bar">
+    <!-- ── Page header ── -->
+    <div class="page-header">
+      <div class="page-header-text">
+        <h1 class="page-title">Kanban</h1>
+        <p class="page-subtitle">{{ allTasks().length }} tasks total</p>
+      </div>
+      <button class="new-task-btn" (click)="openCreateDialog()"
+        [disabled]="!canAddTask()"
+        [title]="canAddTask() ? '' : 'Free plan: 25 active tasks max. Upgrade to Premium.'">
+        <span class="material-symbols-outlined" style="font-size:18px">add</span>
+        New Task
+      </button>
+    </div>
+
+    <!-- ── Desktop board (≥ 768px) ── -->
+    <div class="board-view">
       @for (col of COLUMNS; track col.id) {
-        <button
-          class="tab-pill"
-          [class.tab-pill--active]="activeTab() === col.id"
-          (click)="activeTab.set(col.id)"
-        >
-          {{ col.label }}
-          <span class="tab-count">{{ countFor(col.id) }}</span>
-        </button>
+        <div class="board-column">
+          <div class="col-header">
+            <span class="col-label">{{ col.label }}</span>
+            <span class="col-count">{{ countFor(col.id) }}</span>
+          </div>
+          <div class="col-list"
+               cdkDropList
+               [id]="col.id"
+               [cdkDropListConnectedTo]="connectedLists"
+               (cdkDropListDropped)="onBoardDrop($event, col.id)">
+            @if (loading()) {
+              <div class="col-empty">
+                <span class="material-symbols-outlined spin" style="font-size:20px">sync</span>
+              </div>
+            } @else {
+              @for (task of tasksFor(col.id); track task.id) {
+                <div class="task-card" cdkDrag [cdkDragData]="task">
+                  <div class="priority-bar" [style.background]="priorityColor(task.priority)"></div>
+                  <div class="task-body">
+                    <div class="task-top">
+                      <h3 class="task-title">{{ task.title }}</h3>
+                    </div>
+                    @if (task.description) {
+                      <p class="task-desc">{{ task.description }}</p>
+                    }
+                    <div class="task-meta">
+                      <span class="badge" [class]="'badge--' + task.priority">
+                        {{ priorityLabel(task.priority) }}
+                      </span>
+                      @if (task.dueDate) {
+                        <span class="badge badge--date">
+                          <span class="material-symbols-outlined">schedule</span>
+                          {{ task.dueDate | date:'MMM d' }}
+                        </span>
+                      }
+                    </div>
+                  </div>
+                </div>
+              }
+              @if (tasksFor(col.id).length === 0) {
+                <div class="col-empty">Nothing here yet</div>
+              }
+            }
+          </div>
+        </div>
       }
     </div>
 
-    <!-- ── Task list ── -->
-    <div class="task-list"
-      cdkDropList
-      [cdkDropListData]="activeTasks()"
-      (cdkDropListDropped)="onDrop($event)"
-    >
-      @if (loading()) {
-        <div class="empty-state">
-          <span class="material-symbols-outlined spin">sync</span>
-          Loading…
-        </div>
-      } @else if (activeTasks().length === 0) {
-        <div class="empty-state">
-          <span class="material-symbols-outlined">inbox</span>
-          No tasks here
-        </div>
-      } @else {
-        @for (task of activeTasks(); track task.id) {
-          <div class="task-card" cdkDrag>
-            <!-- Priority left border -->
-            <div class="priority-bar" [style.background]="priorityColor(task.priority)"></div>
+    <!-- ── Mobile view (< 768px) ── -->
+    <div class="mobile-view">
+      <div class="tabs-bar">
+        @for (col of COLUMNS; track col.id) {
+          <button
+            class="tab-pill"
+            [class.tab-pill--active]="activeTab() === col.id"
+            (click)="activeTab.set(col.id)"
+          >
+            {{ col.label }}
+            <span class="tab-count">{{ countFor(col.id) }}</span>
+          </button>
+        }
+      </div>
 
-            <div class="task-body">
-              <div class="task-top">
-                <h3 class="task-title">{{ task.title }}</h3>
-                <button class="more-btn" (click)="$event.stopPropagation()">
-                  <span class="material-symbols-outlined">more_horiz</span>
-                </button>
-              </div>
-
-              @if (task.description) {
-                <p class="task-desc">{{ task.description }}</p>
-              }
-
-              <div class="task-meta">
-                <!-- Priority badge -->
-                <span class="badge badge--priority" [class]="'badge--' + task.priority">
-                  {{ priorityLabel(task.priority) }}
-                </span>
-
-                <!-- Due date -->
-                @if (task.dueDate) {
-                  <span class="badge badge--date">
-                    <span class="material-symbols-outlined">schedule</span>
-                    {{ task.dueDate | date:'MMM d' }}
-                  </span>
+      <div class="task-list"
+        cdkDropList
+        [cdkDropListData]="activeTasks()"
+        (cdkDropListDropped)="onDrop($event)"
+      >
+        @if (loading()) {
+          <div class="empty-state">
+            <span class="material-symbols-outlined spin">sync</span>
+            Loading…
+          </div>
+        } @else if (activeTasks().length === 0) {
+          <div class="empty-state">
+            <span class="material-symbols-outlined">inbox</span>
+            Nothing here yet
+          </div>
+        } @else {
+          @for (task of activeTasks(); track task.id) {
+            <div class="task-card" cdkDrag>
+              <div class="priority-bar" [style.background]="priorityColor(task.priority)"></div>
+              <div class="task-body">
+                <div class="task-top">
+                  <h3 class="task-title">{{ task.title }}</h3>
+                  <button class="more-btn" (click)="$event.stopPropagation()">
+                    <span class="material-symbols-outlined">more_horiz</span>
+                  </button>
+                </div>
+                @if (task.description) {
+                  <p class="task-desc">{{ task.description }}</p>
                 }
-
-                <!-- Sync status -->
-                <div class="sync-badge" [class.sync-badge--synced]="task.syncStatus === 'synced'">
-                  <span class="material-symbols-outlined">
-                    {{ task.syncStatus === 'synced' ? 'cloud_done' : 'sync_problem' }}
+                <div class="task-meta">
+                  <span class="badge badge--priority" [class]="'badge--' + task.priority">
+                    {{ priorityLabel(task.priority) }}
                   </span>
-                  {{ task.syncStatus === 'synced' ? 'Synced' : 'Pending sync' }}
+                  @if (task.dueDate) {
+                    <span class="badge badge--date">
+                      <span class="material-symbols-outlined">schedule</span>
+                      {{ task.dueDate | date:'MMM d' }}
+                    </span>
+                  }
+                  <div class="sync-badge" [class.sync-badge--synced]="task.syncStatus === 'synced'">
+                    <span class="material-symbols-outlined">
+                      {{ task.syncStatus === 'synced' ? 'cloud_done' : 'sync_problem' }}
+                    </span>
+                    {{ task.syncStatus === 'synced' ? 'Synced' : 'Pending sync' }}
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
+          }
         }
-      }
-    </div>
+      </div>
 
-    <!-- ── FAB ── -->
-    <button class="fab" (click)="openCreateDialog()" aria-label="New task">
-      <span class="material-symbols-outlined">add</span>
-    </button>
+      <button class="fab" (click)="openCreateDialog()" aria-label="New task">
+        <span class="material-symbols-outlined">add</span>
+      </button>
+    </div>
   `,
   styles: [`
     :host {
-      display: block;
+      display: flex;
+      flex-direction: column;
       font-family: var(--ot-font);
       -webkit-font-smoothing: antialiased;
-      position: relative;
-      min-height: calc(100vh - 120px);
-      max-width: 448px;
-      margin: 0 auto;
       color: var(--ot-on-surface);
+      height: 100%;
+      overflow: hidden;
+    }
+
+    /* ── Page header ── */
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid var(--ot-outline-variant);
+      flex-shrink: 0;
+    }
+
+    .page-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin: 0 0 2px;
+      letter-spacing: -0.01em;
+    }
+
+    .page-subtitle {
+      font-size: 13px;
+      color: var(--ot-on-surface-variant);
+      margin: 0;
+    }
+
+    .new-task-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      background: var(--ot-primary);
+      color: var(--ot-on-primary);
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .new-task-btn:hover { background: var(--ot-primary-fixed-dim); }
+
+    /* ── Desktop board ── */
+    .board-view {
+      display: none;
+    }
+
+    /* ── Mobile view ── */
+    .mobile-view {
+      display: contents;
+      position: relative;
+    }
+
+    @media (min-width: 768px) {
+      .mobile-view { display: none; }
+
+      .board-view {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(220px, 1fr));
+        gap: 12px;
+        padding: 16px 24px 24px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        flex: 1;
+        min-height: 0;
+        align-items: start;
+      }
+
+      .board-column {
+        display: flex;
+        flex-direction: column;
+        background: var(--ot-surface-container);
+        border: 1px solid var(--ot-outline-variant);
+        border-radius: 10px;
+        overflow: hidden;
+        max-height: calc(100dvh - var(--topbar-h, 48px) - 73px);
+      }
+
+      .col-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--ot-outline-variant);
+        background: var(--ot-surface-container-high);
+        flex-shrink: 0;
+      }
+
+      .col-label {
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--ot-on-surface-variant);
+      }
+
+      .col-count {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--ot-on-surface-variant);
+        background: var(--ot-surface-container-highest);
+        border-radius: 9999px;
+        padding: 1px 7px;
+      }
+
+      .col-list {
+        flex: 1;
+        overflow-y: auto;
+        padding: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        min-height: 48px;
+      }
+
+      .col-empty {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px 0;
+        color: var(--ot-outline);
+        font-size: 12px;
+      }
+
+      /* Compact task card in board */
+      .board-view .task-card .task-body { padding: 10px 12px 10px; }
+      .board-view .task-card .task-title { font-size: 13px; }
+      .board-view .task-card .task-desc { font-size: 12px; margin-bottom: 8px; }
     }
 
     /* ── Tabs ── */
@@ -130,7 +314,7 @@ const COLUMNS: ColumnConfig[] = [
       position: sticky;
       top: 0;
       z-index: 10;
-      background: rgba(9, 9, 11, 0.9);
+      background: var(--ot-background);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--ot-outline-variant);
       display: flex;
@@ -138,7 +322,6 @@ const COLUMNS: ColumnConfig[] = [
       padding: 10px 16px;
       overflow-x: auto;
       scrollbar-width: none;
-      margin: -24px -16px 0;
     }
     .tabs-bar::-webkit-scrollbar { display: none; }
 
@@ -160,10 +343,10 @@ const COLUMNS: ColumnConfig[] = [
     }
     .tab-pill:hover { background: var(--ot-surface-container-high); color: var(--ot-on-surface); }
     .tab-pill--active {
-      background: rgba(124, 58, 237, 0.2);
+      background: var(--accent-s);
       color: var(--ot-primary);
-      border-color: rgba(167, 139, 250, 0.3);
-      box-shadow: 0 0 12px rgba(167, 139, 250, 0.1);
+      border-color: oklch(from var(--accent) l c h / 0.35);
+      box-shadow: 0 0 12px oklch(from var(--accent) l c h / 0.12);
     }
 
     .tab-count {
@@ -175,12 +358,12 @@ const COLUMNS: ColumnConfig[] = [
       text-align: center;
     }
     .tab-pill--active .tab-count {
-      background: rgba(167, 139, 250, 0.15);
+      background: oklch(from var(--accent) l c h / 0.15);
     }
 
     /* ── Task list ── */
     .task-list {
-      padding: 24px 0 120px;
+      padding: 16px 16px 120px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -375,16 +558,26 @@ const COLUMNS: ColumnConfig[] = [
 export class KanbanComponent implements OnInit {
   private readonly tasksApi = inject(TasksApiService);
   private readonly dialog = inject(MatDialog);
+  private readonly planService = inject(PlanService);
 
   readonly COLUMNS = COLUMNS;
+  readonly connectedLists = COLUMNS.map((c) => c.id);
 
-  private readonly allTasks = signal<Task[]>([]);
+  readonly allTasks = signal<Task[]>([]);
   readonly loading = signal(true);
   readonly activeTab = signal<TaskStatus>('doing');
 
   readonly activeTasks = computed(() =>
     this.allTasks().filter((t) => t.status === this.activeTab()),
   );
+
+  readonly canAddTask = computed(() =>
+    this.planService.canAddTask(this.allTasks().filter(t => t.status !== 'done').length)
+  );
+
+  tasksFor(status: TaskStatus): Task[] {
+    return this.allTasks().filter((t) => t.status === status);
+  }
 
   countFor(status: TaskStatus): number {
     return this.allTasks().filter((t) => t.status === status).length;
@@ -400,14 +593,16 @@ export class KanbanComponent implements OnInit {
   onDrop(event: CdkDragDrop<Task[]>): void {
     if (event.previousContainer === event.container) {
       moveItemInArray(event.container.data, event.previousIndex, event.currentIndex);
-    } else {
-      transferArrayItem(
-        event.previousContainer.data,
-        event.container.data,
-        event.previousIndex,
-        event.currentIndex,
-      );
     }
+  }
+
+  onBoardDrop(event: CdkDragDrop<Task[]>, targetStatus: TaskStatus): void {
+    if (event.previousContainer === event.container) return;
+    const task = event.item.data as Task;
+    this.allTasks.update((all) =>
+      all.map((t) => (t.id === task.id ? { ...t, status: targetStatus } : t)),
+    );
+    this.tasksApi.update(task.id, { status: targetStatus }).subscribe();
   }
 
   priorityColor(priority: string): string {

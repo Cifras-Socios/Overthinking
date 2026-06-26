@@ -11,6 +11,7 @@ import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/rou
 import { FormsModule } from '@angular/forms';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { AuthService } from '../auth/auth.service';
+import { PlanService } from '../services/plan.service';
 import { SyncStatusComponent } from '../../shared/components/sync-status/sync-status.component';
 import { PwaInstallComponent } from '../../shared/components/pwa-install/pwa-install.component';
 import { TimerWidgetComponent } from '../../shared/components/timer-widget/timer-widget.component';
@@ -62,21 +63,29 @@ interface NavItem {
 
         <div class="sidebar-footer">
           <!-- Audio usage widget -->
-          @if (audioUsage(); as usage) {
-            <div class="audio-usage" [class.warn]="usagePct() >= 75" [class.full]="usagePct() >= 100">
-              <div class="audio-usage-hd">
-                <span class="material-symbols-outlined" style="font-size:14px">transcribe</span>
-                <span class="audio-usage-title">Transcription</span>
-                <span class="audio-usage-val">{{ usedMin() }}m / 60m</span>
+          @if (planService.isPremium()) {
+            @if (audioUsage(); as usage) {
+              <div class="audio-usage" [class.warn]="usagePct() >= 75" [class.full]="usagePct() >= 100">
+                <div class="audio-usage-hd">
+                  <span class="material-symbols-outlined" style="font-size:14px">transcribe</span>
+                  <span class="audio-usage-title">Transcription</span>
+                  <span class="audio-usage-val">{{ usedMin() }}m / 60m</span>
+                </div>
+                <div class="audio-usage-track">
+                  <div class="audio-usage-fill" [style.width.%]="usagePct()"></div>
+                </div>
+                @if (usagePct() >= 100) {
+                  <p class="audio-usage-msg full">Limit reached</p>
+                } @else if (usagePct() >= 75) {
+                  <p class="audio-usage-msg warn">{{ remMin() }}min left</p>
+                }
               </div>
-              <div class="audio-usage-track">
-                <div class="audio-usage-fill" [style.width.%]="usagePct()"></div>
-              </div>
-              @if (usagePct() >= 100) {
-                <p class="audio-usage-msg full">Limit reached</p>
-              } @else if (usagePct() >= 75) {
-                <p class="audio-usage-msg warn">{{ remMin() }}min left</p>
-              }
+            }
+          } @else {
+            <div class="plan-upgrade-hint">
+              <span class="material-symbols-outlined" style="font-size:14px;color:var(--text-3)">workspace_premium</span>
+              <span>Free plan</span>
+              <a routerLink="/" class="upgrade-link">Upgrade</a>
             </div>
           }
 
@@ -327,6 +336,27 @@ interface NavItem {
       margin-top: 5px;
       &.warn { color: var(--orange); }
       &.full { color: var(--red); }
+    }
+
+    .plan-upgrade-hint {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: var(--text-3);
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border);
+      margin-bottom: 4px;
+    }
+
+    .upgrade-link {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      &:hover { text-decoration: underline; }
     }
 
     /* User menu */
@@ -584,6 +614,7 @@ export class ShellComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly audioApi = inject(AudioApiService);
   private readonly snackBar = inject(MatSnackBar);
+  readonly planService = inject(PlanService);
 
   readonly user = this.authService.currentUser;
   readonly sidebarOpen = signal(window.innerWidth >= 768);

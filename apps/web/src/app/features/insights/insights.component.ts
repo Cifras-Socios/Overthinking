@@ -68,7 +68,7 @@ interface Stats {
             <span class="material-symbols-outlined stat-bg">draw</span>
           </div>
           <div class="stat-card">
-            <span class="stat-num" style="color:var(--green)">{{ stats().notesThisWeek }}</span>
+            <span class="stat-num" style="color:var(--accent)">{{ stats().notesThisWeek }}</span>
             <span class="stat-lbl">Notes This Week</span>
             <span class="material-symbols-outlined stat-bg">trending_up</span>
           </div>

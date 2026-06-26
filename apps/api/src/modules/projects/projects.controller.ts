@@ -37,7 +37,7 @@ export class ProjectsController {
   @Post()
   create(@CurrentUser() user: User, @Body() body: unknown) {
     const dto = CreateProjectSchema.parse(body);
-    return this.projectsService.create(user.id, dto);
+    return this.projectsService.create(user.id, user.plan, dto);
   }
 
   @Patch(':id')

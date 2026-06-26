@@ -47,7 +47,7 @@ export class TasksController {
   @Post()
   create(@CurrentUser() user: User, @Body() body: unknown) {
     const dto = CreateTaskSchema.parse(body);
-    return this.tasksService.create(user.id, dto);
+    return this.tasksService.create(user.id, user.plan, dto);
   }
 
   @Patch(':id')

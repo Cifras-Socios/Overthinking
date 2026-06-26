@@ -215,7 +215,7 @@ import { AuthService } from '../../../core/auth/auth.service';
 
     .input-wrapper:focus-within {
       border-color: var(--ot-primary);
-      box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.25);
+      box-shadow: 0 0 0 2px oklch(from var(--accent) l c h / 0.25);
     }
 
     .input-icon {
@@ -289,7 +289,7 @@ import { AuthService } from '../../../core/auth/auth.service';
     }
 
     .submit-btn:disabled {
-      background: rgba(167, 139, 250, 0.45);
+      background: oklch(from var(--accent) l c h / 0.40);
       color: var(--ot-on-primary-container);
       cursor: not-allowed;
     }

@@ -40,7 +40,7 @@ export class CanvasController {
   @Post()
   create(@CurrentUser() user: User, @Body() body: unknown) {
     const dto = CreateCanvasSessionSchema.parse(body);
-    return this.canvasService.create(user.id, dto);
+    return this.canvasService.create(user.id, user.plan, dto);
   }
 
   @Patch(':id')

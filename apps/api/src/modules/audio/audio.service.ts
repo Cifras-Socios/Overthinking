@@ -1,8 +1,11 @@
-import { Injectable, Logger, NotFoundException, BadRequestException } from '@nestjs/common';
+import { Injectable, Logger, NotFoundException, BadRequestException, ForbiddenException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 
 const GROQ_MODEL = 'whisper-large-v3-turbo';
-const MAX_TRANSCRIPTION_SECONDS = 3600; // 1 hour
+
+function planTranscriptionLimit(plan: string): number {
+  return plan === 'premium' ? 3600 : 0;
+}
 
 @Injectable()
 export class AudioService {
@@ -20,7 +23,8 @@ export class AudioService {
     });
   }
 
-  async getTranscriptionUsage(userId: string): Promise<{ usedSeconds: number; remainingSeconds: number; limitSeconds: number }> {
+  async getTranscriptionUsage(userId: string, userPlan = 'free'): Promise<{ usedSeconds: number; remainingSeconds: number; limitSeconds: number }> {
+    const limitSeconds = planTranscriptionLimit(userPlan);
     const result = await this.prisma.note.aggregate({
       where: { userId, transcriptionStatus: 'completed' },
       _sum: { audioDurationSeconds: true },
@@ -28,8 +32,8 @@ export class AudioService {
     const usedSeconds = result._sum.audioDurationSeconds ?? 0;
     return {
       usedSeconds,
-      remainingSeconds: Math.max(0, MAX_TRANSCRIPTION_SECONDS - usedSeconds),
-      limitSeconds: MAX_TRANSCRIPTION_SECONDS,
+      remainingSeconds: Math.max(0, limitSeconds - usedSeconds),
+      limitSeconds,
     };
   }
 
@@ -39,13 +43,20 @@ export class AudioService {
     audioBase64: string,
     mimeType: string = 'audio/webm',
     durationSeconds: number = 0,
+    userPlan = 'free',
   ) {
     const note = await this.prisma.note.findFirst({ where: { id: noteId, userId } });
     if (!note) throw new NotFoundException(`Note ${noteId} not found`);
 
+    const limitSeconds = planTranscriptionLimit(userPlan);
+
+    if (limitSeconds === 0) {
+      throw new ForbiddenException({ code: 'PLAN_LIMIT', resource: 'audio' });
+    }
+
     // Check usage limit
-    const usage = await this.getTranscriptionUsage(userId);
-    if (usage.usedSeconds + durationSeconds > MAX_TRANSCRIPTION_SECONDS) {
+    const usage = await this.getTranscriptionUsage(userId, userPlan);
+    if (usage.usedSeconds + durationSeconds > limitSeconds) {
       const usedMin = Math.floor(usage.usedSeconds / 60);
       throw new BadRequestException(
         `Transcription limit reached: ${usedMin}/60 minutes used. Upgrade plan to transcribe more audio.`,

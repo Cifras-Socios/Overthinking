@@ -86,6 +86,112 @@ import { RouterModule } from '@angular/router';
         </div>
       </section>
 
+      <!-- Pricing Section -->
+      <section class="pricing-section">
+        <div class="pricing-inner">
+          <div class="pricing-header">
+            <div class="section-eyebrow">Pricing</div>
+            <h2 class="section-heading">Simple, honest pricing</h2>
+            <p class="section-sub">Start free. Upgrade when your brain needs more space.</p>
+          </div>
+
+          <div class="pricing-grid">
+            <!-- Free -->
+            <div class="plan-card">
+              <div class="plan-header">
+                <div class="plan-name">Free</div>
+                <div class="plan-price">
+                  <span class="plan-amount">R$0</span>
+                  <span class="plan-period">forever</span>
+                </div>
+                <div class="plan-tagline">Everything you need to get thinking — stored on your device.</div>
+              </div>
+              <ul class="plan-features">
+                <li class="feature-item feature-ok">
+                  <span class="material-symbols-outlined fi-icon">check</span>
+                  Inbox notes — unlimited, local
+                </li>
+                <li class="feature-item feature-ok">
+                  <span class="material-symbols-outlined fi-icon">check</span>
+                  Up to 25 active tasks
+                </li>
+                <li class="feature-item feature-ok">
+                  <span class="material-symbols-outlined fi-icon">check</span>
+                  1 project
+                </li>
+                <li class="feature-item feature-ok">
+                  <span class="material-symbols-outlined fi-icon">check</span>
+                  1 canvas board
+                </li>
+                <li class="feature-item feature-ok">
+                  <span class="material-symbols-outlined fi-icon">check</span>
+                  Full offline support
+                </li>
+                <li class="feature-item feature-off">
+                  <span class="material-symbols-outlined fi-icon">lock</span>
+                  Cloud sync
+                </li>
+                <li class="feature-item feature-off">
+                  <span class="material-symbols-outlined fi-icon">lock</span>
+                  Audio transcription
+                </li>
+                <li class="feature-item feature-off">
+                  <span class="material-symbols-outlined fi-icon">lock</span>
+                  Export
+                </li>
+              </ul>
+              <a routerLink="/auth/register" class="plan-cta plan-cta--ghost">Start for free</a>
+            </div>
+
+            <!-- Premium -->
+            <div class="plan-card plan-card--premium">
+              <div class="plan-badge">Most popular</div>
+              <div class="plan-header">
+                <div class="plan-name">Premium</div>
+                <div class="plan-price">
+                  <span class="plan-amount">R$9,90</span>
+                  <span class="plan-period">/mês</span>
+                </div>
+                <div class="plan-tagline">For when thinking gets serious — across all your devices.</div>
+              </div>
+              <ul class="plan-features">
+                <li class="feature-item feature-ok">
+                  <span class="material-symbols-outlined fi-icon">check</span>
+                  Everything in Free
+                </li>
+                <li class="feature-item feature-ok">
+                  <span class="material-symbols-outlined fi-icon">check</span>
+                  Cloud sync across devices
+                </li>
+                <li class="feature-item feature-ok">
+                  <span class="material-symbols-outlined fi-icon">check</span>
+                  Audio transcription — 60 min/mês
+                </li>
+                <li class="feature-item feature-ok">
+                  <span class="material-symbols-outlined fi-icon">check</span>
+                  Unlimited tasks, projects &amp; canvas
+                </li>
+                <li class="feature-item feature-ok">
+                  <span class="material-symbols-outlined fi-icon">check</span>
+                  Export to Markdown &amp; PDF
+                </li>
+                <li class="feature-item feature-ok">
+                  <span class="material-symbols-outlined fi-icon">check</span>
+                  Unlimited archive
+                </li>
+                <li class="feature-item feature-ok">
+                  <span class="material-symbols-outlined fi-icon">check</span>
+                  Priority support
+                </li>
+              </ul>
+              <a routerLink="/auth/register" class="plan-cta plan-cta--primary">Start 7-day free trial</a>
+            </div>
+          </div>
+
+          <p class="pricing-note">No credit card required for the free plan. Cancel Premium anytime.</p>
+        </div>
+      </section>
+
       <!-- Offline Section -->
       <section class="offline-section">
         <div class="offline-glow"></div>
@@ -404,6 +510,202 @@ import { RouterModule } from '@angular/router';
       color: var(--ot-secondary);
       margin: 0;
       line-height: 1.6;
+    }
+
+    /* ===== PRICING ===== */
+    .pricing-section {
+      padding: 96px 24px;
+      background-color: var(--ot-background);
+      border-top: 1px solid var(--ot-outline-variant);
+    }
+
+    .pricing-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 56px;
+    }
+
+    .pricing-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      text-align: center;
+    }
+
+    .section-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ot-primary);
+    }
+
+    .section-heading {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700;
+      letter-spacing: 0;
+      color: var(--ot-on-background);
+      margin: 0;
+    }
+
+    .section-sub {
+      font-size: 17px;
+      color: var(--ot-secondary);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      width: 100%;
+    }
+
+    .plan-card {
+      position: relative;
+      background-color: var(--ot-surface-container);
+      border: 1px solid var(--ot-outline-variant);
+      border-radius: 16px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .plan-card--premium {
+      border-color: var(--ot-primary);
+      box-shadow:
+        0 0 0 1px oklch(from var(--accent) l c h / 0.15),
+        0 8px 40px oklch(from var(--accent) l c h / 0.08);
+      background-color: var(--ot-surface-container-high);
+    }
+
+    .plan-badge {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 4px 18px;
+      background: var(--ot-primary);
+      color: var(--ot-on-primary);
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+
+    .plan-header {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .plan-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ot-on-background);
+    }
+
+    .plan-price {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .plan-amount {
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--ot-on-background);
+      letter-spacing: -0.02em;
+    }
+
+    .plan-period {
+      font-size: 14px;
+      color: var(--ot-secondary);
+    }
+
+    .plan-tagline {
+      font-size: 13px;
+      color: var(--ot-secondary);
+      line-height: 1.5;
+    }
+
+    .plan-features {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .feature-ok { color: var(--ot-on-background); }
+
+    .feature-off {
+      color: var(--ot-secondary);
+      opacity: 0.5;
+    }
+
+    .fi-icon {
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .feature-ok .fi-icon { color: var(--ot-primary); }
+    .feature-off .fi-icon { color: var(--ot-secondary); }
+
+    .plan-cta {
+      display: block;
+      text-align: center;
+      padding: 14px 24px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .plan-cta--primary {
+      background: var(--ot-primary);
+      color: var(--ot-on-primary);
+      &:hover { background: var(--ot-primary-fixed-dim); }
+    }
+
+    .plan-cta--ghost {
+      border: 1px solid var(--ot-outline-variant);
+      color: var(--ot-on-background);
+      background: transparent;
+      &:hover { background: var(--ot-surface-container-high); border-color: var(--ot-outline); }
+    }
+
+    .pricing-note {
+      font-size: 13px;
+      color: var(--ot-secondary);
+      opacity: 0.7;
+      text-align: center;
+      margin: -24px 0 0;
+    }
+
+    @media (max-width: 640px) {
+      .pricing-section { padding: 64px 24px; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .plan-card--premium { margin-top: 16px; }
     }
 
     /* ===== OFFLINE ===== */

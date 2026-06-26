@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { APP_FILTER, APP_INTERCEPTOR } from '@nestjs/core';
 import { ConfigModule } from '@nestjs/config';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
@@ -12,6 +13,10 @@ import { TasksModule } from './modules/tasks/tasks.module';
 import { CanvasModule } from './modules/canvas/canvas.module';
 import { SyncModule } from './modules/sync/sync.module';
 import { AudioModule } from './modules/audio/audio.module';
+import { AdminModule } from './modules/admin/admin.module';
+import { TicketsModule } from './modules/tickets/tickets.module';
+import { AllExceptionsFilter } from './common/all-exceptions.filter';
+import { LoggingInterceptor } from './common/logging.interceptor';
 
 @Module({
   imports: [
@@ -26,8 +31,14 @@ import { AudioModule } from './modules/audio/audio.module';
     CanvasModule,
     SyncModule,
     AudioModule,
+    AdminModule,
+    TicketsModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [
+    AppService,
+    { provide: APP_FILTER, useClass: AllExceptionsFilter },
+    { provide: APP_INTERCEPTOR, useClass: LoggingInterceptor },
+  ],
 })
 export class AppModule {}

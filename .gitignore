@@ -35,6 +35,10 @@ Thumbs.db
 
 # Angular
 apps/web/.angular
+apps/admin/.angular
+
+# Playwright MCP (temporary screenshots/snapshots)
+.playwright-mcp/
 
 # Test
 coverage

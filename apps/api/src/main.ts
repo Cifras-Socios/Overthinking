@@ -12,16 +12,19 @@ async function bootstrap() {
   app.use(require('express').urlencoded({ extended: true, limit: '20mb' }));
 
   // CORS
+  const allowedOrigins = [
+    process.env.FRONTEND_URL ?? 'http://localhost:4200',
+    process.env.ADMIN_URL    ?? 'http://localhost:4201',
+  ];
   app.enableCors({
-    origin: process.env.FRONTEND_URL ?? 'http://localhost:4200',
+    origin: allowedOrigins,
     credentials: true,
   });
 
   // Global prefix
   app.setGlobalPrefix('api');
 
-  // Global exception filter
-  app.useGlobalFilters(new AllExceptionsFilter());
+  // Global exception filter (registered via AppModule for DI support)
 
   // Global validation pipe
   app.useGlobalPipes(

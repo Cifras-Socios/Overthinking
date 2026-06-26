@@ -45,6 +45,7 @@ function passwordMatchValidator(): ValidatorFn {
 
       <div class="auth-scroll">
         <div class="auth-inner">
+          <div class="auth-card">
           <div class="page-title">
             <h1>Create your account</h1>
             <p>Join us and start organizing your thoughts.</p>
@@ -150,6 +151,8 @@ function passwordMatchValidator(): ValidatorFn {
             </button>
           </form>
 
+          </div><!-- /.auth-card -->
+
           <p class="login-link">
             Already have an account?
             <a routerLink="/auth/login">Login</a>
@@ -225,6 +228,14 @@ function passwordMatchValidator(): ValidatorFn {
       max-width: 448px;
     }
 
+    .auth-card {
+      background: var(--ot-surface-container);
+      border: 1px solid var(--ot-outline-variant);
+      border-radius: 12px;
+      padding: 32px;
+      margin-bottom: 16px;
+    }
+
     .page-title {
       text-align: center;
       margin-bottom: 32px;
@@ -275,7 +286,7 @@ function passwordMatchValidator(): ValidatorFn {
 
     .input-wrapper:focus-within {
       border-color: var(--ot-primary);
-      box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.25);
+      box-shadow: 0 0 0 2px oklch(from var(--accent) l c h / 0.25);
     }
 
     .input-icon {
@@ -351,7 +362,7 @@ function passwordMatchValidator(): ValidatorFn {
 
     .submit-btn:disabled {
       cursor: not-allowed;
-      background: rgba(167, 139, 250, 0.45);
+      background: oklch(from var(--accent) l c h / 0.40);
       color: var(--ot-on-primary-container);
     }
 

@@ -70,7 +70,7 @@ type FilterOption = 'all' | 'notes' | 'tasks' | 'audio';
         <div class="empty-state">
           <span class="material-symbols-outlined empty-icon">note_add</span>
           <div class="empty-title">Your inbox is empty</div>
-          <div class="empty-text">Capture your first thought</div>
+          <div class="empty-text">Nothing loose yet — capture a thought to start.</div>
         </div>
       } @else {
         <div class="notes-grid">

@@ -32,4 +32,12 @@ export class UsersService {
       },
     });
   }
+
+  async updatePlan(id: string, plan: 'free' | 'premium'): Promise<Omit<User, 'passwordHash'>> {
+    const { passwordHash: _pw, ...rest } = await this.prisma.user.update({
+      where: { id },
+      data: { plan },
+    });
+    return rest;
+  }
 }

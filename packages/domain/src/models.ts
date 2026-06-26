@@ -20,8 +20,51 @@ export interface User {
   id: string;
   name: string;
   email: string;
+  plan: 'free' | 'premium';
+  role: 'user' | 'admin';
+  isDisabled: boolean;
   createdAt: Date;
   updatedAt: Date;
+}
+
+export interface SupportTicket {
+  id: string;
+  userId: string;
+  title: string;
+  description: string;
+  status: 'open' | 'in_progress' | 'resolved' | 'closed';
+  priority: 'low' | 'medium' | 'high' | 'urgent';
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface TicketResponse {
+  id: string;
+  ticketId: string;
+  authorId: string;
+  content: string;
+  isAdminResponse: boolean;
+  createdAt: Date;
+}
+
+export interface AppError {
+  id: string;
+  message: string;
+  stack?: string;
+  context?: object;
+  level: 'error' | 'warn';
+  resolved: boolean;
+  createdAt: Date;
+}
+
+export interface RequestLog {
+  id: string;
+  method: string;
+  path: string;
+  statusCode: number;
+  duration: number;
+  userId?: string;
+  createdAt: Date;
 }
 
 export interface Project {

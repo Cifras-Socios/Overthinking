@@ -18,6 +18,7 @@ import { AudioRecordingModalComponent } from '../audio-notes/audio-recording-mod
 import type { AudioRecordingResult } from '../audio-notes/audio-recording-modal/audio-recording-modal.component';
 import { AudioApiService, TranscriptionUsage } from '../../data-access/api-clients/audio-api.service';
 import { SyncEngineService } from '../../data-access/sync-engine/sync-engine.service';
+import { PlanService } from '../../core/services/plan.service';
 
 @Component({
   selector: 'app-capture',
@@ -39,7 +40,7 @@ import { SyncEngineService } from '../../data-access/sync-engine/sync-engine.ser
       <div class="capture-actions">
         <button
           class="cap-btn"
-          [class.disabled]="transcriptionUsage()?.remainingSeconds === 0"
+          [class.disabled]="!planService.canUseAudio || transcriptionUsage()?.remainingSeconds === 0"
           [title]="micTooltip()"
           (click)="openAudioModal()"
           type="button"
@@ -170,6 +171,7 @@ export class CaptureComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly audioApi = inject(AudioApiService);
   private readonly syncEngine = inject(SyncEngineService);
+  readonly planService = inject(PlanService);
 
   @Input() showCancel = false;
   @Output() readonly cancel = new EventEmitter<void>();
@@ -188,6 +190,7 @@ export class CaptureComponent implements OnInit {
   });
 
   readonly micTooltip = computed(() => {
+    if (!this.planService.canUseAudio) return 'Audio transcription is a Premium feature';
     const u = this.transcriptionUsage();
     if (!u) return 'Audio note';
     if (u.remainingSeconds === 0) return 'Transcription limit reached (60 min)';

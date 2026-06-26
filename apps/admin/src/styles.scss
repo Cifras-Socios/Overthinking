@@ -1,0 +1,246 @@
+/* ── Reset & Base ────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #0a0a0f;
+  --surface:   #111118;
+  --surface-2: #18181f;
+  --surface-3: #22222c;
+  --border:    rgba(255,255,255,0.07);
+  --border-2:  rgba(255,255,255,0.12);
+
+  --text:      #e8e8f0;
+  --text-2:    #a0a0b8;
+  --text-3:    #60607a;
+
+  --accent:    oklch(0.65 0.18 255);
+  --accent-s:  oklch(0.65 0.18 255 / 0.12);
+  --accent-2:  oklch(0.72 0.16 255);
+
+  --green:     oklch(0.72 0.18 145);
+  --green-s:   oklch(0.72 0.18 145 / 0.12);
+  --orange:    oklch(0.75 0.16 55);
+  --orange-s:  oklch(0.75 0.16 55 / 0.12);
+  --red:       oklch(0.65 0.22 25);
+  --red-s:     oklch(0.65 0.22 25 / 0.12);
+  --purple:    oklch(0.65 0.18 285);
+  --purple-s:  oklch(0.65 0.18 285 / 0.12);
+
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --t:    0.15s ease;
+  --sh:   0 2px 12px rgba(0,0,0,0.5);
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Typography ─────────────────────────────────────────────────────────── */
+h1 { font-size: 22px; font-weight: 700; }
+h2 { font-size: 17px; font-weight: 600; }
+h3 { font-size: 14px; font-weight: 600; }
+
+/* ── Material Symbols ───────────────────────────────────────────────────── */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+  vertical-align: middle;
+  user-select: none;
+}
+
+/* ── Buttons ────────────────────────────────────────────────────────────── */
+button { font-family: inherit; cursor: pointer; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--r-sm);
+  border: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background var(--t), opacity var(--t);
+  text-decoration: none;
+
+  &:disabled { opacity: 0.4; cursor: not-allowed; }
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  &:hover:not(:disabled) { background: var(--accent-2); }
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-2);
+  &:hover:not(:disabled) { background: var(--surface-3); color: var(--text); }
+}
+
+.btn-danger {
+  background: var(--red-s);
+  color: var(--red);
+  &:hover:not(:disabled) { background: oklch(0.65 0.22 25 / 0.2); }
+}
+
+.btn-sm { padding: 4px 10px; font-size: 12px; }
+.btn-icon { padding: 7px; }
+
+/* ── Cards ──────────────────────────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+
+/* ── Tables ─────────────────────────────────────────────────────────────── */
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th {
+    padding: 9px 14px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-bottom: 1px solid var(--border);
+  }
+
+  td {
+    padding: 11px 14px;
+    font-size: 13px;
+    color: var(--text-2);
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+
+  tbody tr {
+    transition: background var(--t);
+    &:hover { background: var(--surface-2); }
+    &:last-child td { border-bottom: none; }
+  }
+}
+
+/* ── Badges ─────────────────────────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge-blue   { background: var(--accent-s);  color: var(--accent); }
+.badge-green  { background: var(--green-s);   color: var(--green); }
+.badge-orange { background: var(--orange-s);  color: var(--orange); }
+.badge-red    { background: var(--red-s);     color: var(--red); }
+.badge-purple { background: var(--purple-s);  color: var(--purple); }
+.badge-gray   { background: var(--surface-3); color: var(--text-3); }
+
+/* ── Form inputs ────────────────────────────────────────────────────────── */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  label { font-size: 12px; font-weight: 500; color: var(--text-3); }
+}
+
+.input {
+  background: var(--surface-2);
+  border: 1px solid var(--border-2);
+  border-radius: var(--r-sm);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  padding: 8px 12px;
+  width: 100%;
+  transition: border-color var(--t), box-shadow var(--t);
+  outline: none;
+
+  &:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-s);
+  }
+
+  &::placeholder { color: var(--text-3); }
+}
+
+select.input { cursor: pointer; }
+
+/* ── Pagination ─────────────────────────────────────────────────────────── */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-3);
+
+  .page-controls { display: flex; align-items: center; gap: 6px; }
+}
+
+/* ── Stat cards ─────────────────────────────────────────────────────────── */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 18px 20px;
+
+  .stat-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+
+  .stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .stat-sub {
+    font-size: 11px;
+    color: var(--text-3);
+    margin-top: 4px;
+  }
+}
+
+/* ── Utils ──────────────────────────────────────────────────────────────── */
+.text-muted { color: var(--text-3); }
+.text-accent { color: var(--accent); }
+.monospace { font-family: 'Fira Code', 'Cascadia Code', monospace; font-size: 12px; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-spinner {
+  animation: spin 0.7s linear infinite;
+}

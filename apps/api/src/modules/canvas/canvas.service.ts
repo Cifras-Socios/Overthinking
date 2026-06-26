@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { VersioningService } from '../versioning/versioning.service';
 import type { CreateCanvasSessionDto, UpdateCanvasSessionDto } from '@overthinking/schemas';
@@ -51,7 +51,14 @@ export class CanvasService {
     return session;
   }
 
-  async create(userId: string, dto: CreateCanvasSessionDto) {
+  async create(userId: string, userPlan: string, dto: CreateCanvasSessionDto) {
+    if (userPlan === 'free') {
+      const count = await this.prisma.canvasSession.count({ where: { userId } });
+      if (count >= 1) {
+        throw new ForbiddenException({ code: 'PLAN_LIMIT', resource: 'canvas', limit: 1 });
+      }
+    }
+
     const { projectIds, ...sessionData } = dto;
 
     const session = await this.prisma.canvasSession.create({

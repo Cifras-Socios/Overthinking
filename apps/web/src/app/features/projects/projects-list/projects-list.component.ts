@@ -12,6 +12,7 @@ import { MatDialog } from '@angular/material/dialog';
 import type { Project } from '@overthinking/domain';
 import { ProjectsApiService, type CreateProjectDto } from '../../../data-access/api-clients/projects-api.service';
 import { CreateProjectDialogComponent } from './create-project-dialog.component';
+import { PlanService } from '../../../core/services/plan.service';
 
 type FilterStatus = 'active' | 'paused' | 'archived';
 
@@ -31,7 +32,9 @@ type FilterStatus = 'active' | 'paused' | 'archived';
           <button class="btn btn-icon btn-ghost" (click)="toggleSearch()" title="Search">
             <span class="material-symbols-outlined" style="font-size:18px">search</span>
           </button>
-          <button class="btn btn-primary" (click)="openCreateDialog()">
+          <button class="btn btn-primary" (click)="openCreateDialog()"
+            [disabled]="!canAddProject()"
+            [title]="canAddProject() ? '' : 'Free plan: 1 project max. Upgrade to Premium.'">
             <span class="material-symbols-outlined" style="font-size:16px">add</span>
             New Project
           </button>
@@ -64,7 +67,7 @@ type FilterStatus = 'active' | 'paused' | 'archived';
         <div class="empty-state">
           <span class="material-symbols-outlined empty-icon">folder_off</span>
           <div class="empty-title">No projects</div>
-          <div class="empty-text">Create your first project to organize notes and tasks</div>
+          <div class="empty-text">Group notes and tasks into a project.</div>
           <button class="btn btn-primary" style="margin-top:12px" (click)="openCreateDialog()">
             <span class="material-symbols-outlined" style="font-size:16px">add</span>
             New Project
@@ -184,12 +187,17 @@ export class ProjectsListComponent implements OnInit {
   private readonly projectsApi = inject(ProjectsApiService);
   private readonly dialog = inject(MatDialog);
   private readonly router = inject(Router);
+  private readonly planService = inject(PlanService);
 
   readonly allProjects = signal<Project[]>([]);
   readonly loading = signal(true);
   readonly activeFilter = signal<FilterStatus>('active');
   readonly showSearch = signal(false);
   searchQuery = '';
+
+  readonly canAddProject = computed(() =>
+    this.planService.canAddProject(this.allProjects().length)
+  );
 
   readonly filteredProjects = computed(() => {
     const filter = this.activeFilter();

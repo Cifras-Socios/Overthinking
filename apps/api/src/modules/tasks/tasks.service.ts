@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { VersioningService } from '../versioning/versioning.service';
 import type { CreateTaskDto, UpdateTaskDto, MoveTaskDto } from '@overthinking/schemas';
@@ -53,7 +53,16 @@ export class TasksService {
     return task;
   }
 
-  async create(userId: string, dto: CreateTaskDto) {
+  async create(userId: string, userPlan: string, dto: CreateTaskDto) {
+    if (userPlan === 'free') {
+      const count = await this.prisma.task.count({
+        where: { userId, status: { not: 'done' } },
+      });
+      if (count >= 25) {
+        throw new ForbiddenException({ code: 'PLAN_LIMIT', resource: 'tasks', limit: 25 });
+      }
+    }
+
     const { projectIds, ...taskData } = dto;
 
     const task = await this.prisma.task.create({

@@ -21,7 +21,7 @@ export class AudioController {
 
   @Get('usage')
   getUsage(@CurrentUser() user: User) {
-    return this.audioService.getTranscriptionUsage(user.id);
+    return this.audioService.getTranscriptionUsage(user.id, user.plan);
   }
 
   @Post(':noteId/upload')
@@ -45,6 +45,7 @@ export class AudioController {
       body.audioBase64,
       body.mimeType ?? 'audio/webm',
       body.durationSeconds ?? 0,
+      user.plan,
     );
   }
 }
