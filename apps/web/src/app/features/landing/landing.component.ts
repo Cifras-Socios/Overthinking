@@ -184,7 +184,7 @@ import { RouterModule } from '@angular/router';
                   Priority support
                 </li>
               </ul>
-              <a routerLink="/auth/register" class="plan-cta plan-cta--primary">Start 7-day free trial</a>
+              <a routerLink="/checkout" [queryParams]="{ plan: 'premium' }" class="plan-cta plan-cta--primary">Start 7-day free trial</a>
             </div>
           </div>
 

@@ -20,9 +20,34 @@ export interface User {
   id: string;
   name: string;
   email: string;
+  cpf?: string | null;
   plan: 'free' | 'premium';
   role: 'user' | 'admin';
   isDisabled: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export type SubscriptionStatus =
+  | 'trialing'
+  | 'active'
+  | 'past_due'
+  | 'canceled'
+  | 'incomplete';
+
+export interface Subscription {
+  id: string;
+  userId: string;
+  plan: string;
+  status: SubscriptionStatus;
+  trialEndsAt?: Date | null;
+  currentPeriodStart?: Date | null;
+  currentPeriodEnd?: Date | null;
+  amountCents: number;
+  currency: string;
+  provider: string;
+  providerSubscriptionId?: string | null;
+  canceledAt?: Date | null;
   createdAt: Date;
   updatedAt: Date;
 }

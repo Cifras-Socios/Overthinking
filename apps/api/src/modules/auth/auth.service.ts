@@ -50,6 +50,11 @@ export class AuthService {
 
   async register(dto: RegisterDto): Promise<AuthResponse> {
     const user = await this.usersService.create(dto);
+    return this.createSession(user);
+  }
+
+  /** Issues tokens and the sanitized user for an already-persisted user. */
+  async createSession(user: User): Promise<AuthResponse> {
     const tokens = await this.generateTokens(user);
     return { ...tokens, user: this.sanitizeUser(user) };
   }

@@ -24,6 +24,13 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'checkout',
+    loadComponent: () =>
+      import('./features/checkout/checkout.component').then(
+        (m) => m.CheckoutComponent,
+      ),
+  },
+  {
     path: 'app',
     loadComponent: () =>
       import('./core/layout/shell.component').then((m) => m.ShellComponent),

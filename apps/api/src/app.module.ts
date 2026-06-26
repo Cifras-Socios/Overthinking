@@ -15,6 +15,7 @@ import { SyncModule } from './modules/sync/sync.module';
 import { AudioModule } from './modules/audio/audio.module';
 import { AdminModule } from './modules/admin/admin.module';
 import { TicketsModule } from './modules/tickets/tickets.module';
+import { BillingModule } from './modules/billing/billing.module';
 import { AllExceptionsFilter } from './common/all-exceptions.filter';
 import { LoggingInterceptor } from './common/logging.interceptor';
 
@@ -33,6 +34,7 @@ import { LoggingInterceptor } from './common/logging.interceptor';
     AudioModule,
     AdminModule,
     TicketsModule,
+    BillingModule,
   ],
   controllers: [AppController],
   providers: [
