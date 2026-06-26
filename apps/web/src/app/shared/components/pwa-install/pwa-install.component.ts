@@ -2,25 +2,22 @@ import {
   ChangeDetectionStrategy,
   Component,
   OnInit,
-  inject,
   signal,
 } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-pwa-install',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [MatButtonModule, MatIconModule],
+  imports: [],
   template: `
     @if (showBanner()) {
       <div class="pwa-banner">
-        <mat-icon>install_mobile</mat-icon>
-        <span>Install Overthinking to use it offline</span>
-        <button mat-flat-button class="install-btn" (click)="install()">Install</button>
-        <button mat-icon-button class="dismiss-btn" aria-label="Dismiss install prompt" (click)="dismiss()">
-          <mat-icon>close</mat-icon>
+        <span class="material-symbols-outlined" style="font-size:18px;color:var(--accent);flex-shrink:0">install_mobile</span>
+        <span style="flex:1;font-size:13px">Install Overthinking to use it offline</span>
+        <button class="btn btn-primary btn-sm" (click)="install()">Install</button>
+        <button class="btn btn-ghost btn-icon btn-xs" aria-label="Dismiss" (click)="dismiss()">
+          <span class="material-symbols-outlined" style="font-size:16px">close</span>
         </button>
       </div>
     }
@@ -29,29 +26,10 @@ import { MatIconModule } from '@angular/material/icon';
     .pwa-banner {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 10px 16px;
-      background: var(--ot-surface-container);
-      color: var(--ot-on-surface);
-      border-bottom: 1px solid var(--ot-outline-variant);
-      font-size: 14px;
-    }
-
-    .pwa-banner mat-icon {
-      color: var(--ot-primary);
-    }
-
-    .pwa-banner span { flex: 1; }
-
-    .install-btn {
-      --mdc-filled-button-container-color: var(--ot-primary);
-      --mdc-filled-button-label-text-color: var(--ot-on-primary);
-      min-height: 32px;
-      height: 32px;
-    }
-
-    .dismiss-btn {
-      color: var(--ot-on-surface-variant);
+      gap: 10px;
+      padding: 8px 14px;
+      background: color-mix(in oklch, var(--accent) 6%, var(--surface));
+      border-bottom: 1px solid color-mix(in oklch, var(--accent) 20%, transparent);
     }
   `],
 })

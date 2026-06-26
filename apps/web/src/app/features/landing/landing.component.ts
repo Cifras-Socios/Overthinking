@@ -1,19 +1,16 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-landing',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, RouterModule, MatButtonModule, MatIconModule],
+  imports: [RouterModule],
   template: `
     <!-- Top Navigation Bar -->
     <header class="landing-nav">
       <div class="nav-brand">
-        <mat-icon>psychology</mat-icon>
+        <span class="material-symbols-outlined" style="font-size:22px">psychology</span>
         <span class="brand-text">Overthinking</span>
       </div>
       <div class="nav-actions">
@@ -45,10 +42,8 @@ import { MatIconModule } from '@angular/material/icon';
 
           <!-- CTA Buttons -->
           <div class="hero-ctas">
-            <a mat-flat-button routerLink="/auth/register" color="primary" class="cta-primary">
-              Create account
-            </a>
-            <a mat-stroked-button routerLink="/auth/login" class="cta-secondary">Login</a>
+            <a routerLink="/auth/register" class="cta-primary">Create account</a>
+            <a routerLink="/auth/login" class="cta-secondary">Login</a>
           </div>
         </div>
       </section>
@@ -59,7 +54,7 @@ import { MatIconModule } from '@angular/material/icon';
           <!-- Card 1: Quick capture -->
           <div class="feature-card">
             <div class="feature-icon feature-icon--amber">
-              <mat-icon>mic</mat-icon>
+              <span class="material-symbols-outlined" style="font-size:22px">mic</span>
             </div>
             <div>
               <h3 class="feature-title">Quick capture</h3>
@@ -70,7 +65,7 @@ import { MatIconModule } from '@angular/material/icon';
           <!-- Card 2: Global Kanban -->
           <div class="feature-card">
             <div class="feature-icon feature-icon--primary">
-              <mat-icon>view_kanban</mat-icon>
+              <span class="material-symbols-outlined" style="font-size:22px">view_kanban</span>
             </div>
             <div>
               <h3 class="feature-title">Global Kanban</h3>
@@ -81,7 +76,7 @@ import { MatIconModule } from '@angular/material/icon';
           <!-- Card 3: Visual canvas -->
           <div class="feature-card">
             <div class="feature-icon feature-icon--teal">
-              <mat-icon>brush</mat-icon>
+              <span class="material-symbols-outlined" style="font-size:22px">brush</span>
             </div>
             <div>
               <h3 class="feature-title">Visual canvas</h3>
@@ -95,14 +90,14 @@ import { MatIconModule } from '@angular/material/icon';
       <section class="offline-section">
         <div class="offline-glow"></div>
         <div class="offline-content">
-          <mat-icon class="offline-icon">wifi_off</mat-icon>
+          <span class="material-symbols-outlined offline-icon">wifi_off</span>
           <h2 class="offline-heading">Use it even without internet.</h2>
           <p class="offline-text">
             Your thoughts are saved locally and synced when possible.
           </p>
           <div class="offline-stats">
             <div class="stat-badge">
-              <mat-icon>sync</mat-icon>
+              <span class="material-symbols-outlined" style="font-size:16px;color:var(--ot-tertiary)">sync</span>
               Local-first architecture
             </div>
           </div>
@@ -160,12 +155,6 @@ import { MatIconModule } from '@angular/material/icon';
       align-items: center;
       gap: 8px;
       color: var(--ot-primary);
-    }
-
-    .nav-brand mat-icon {
-      font-size: 22px;
-      width: 22px;
-      height: 22px;
     }
 
     .brand-text {
@@ -300,21 +289,33 @@ import { MatIconModule } from '@angular/material/icon';
     }
 
     .cta-primary {
-      font-size: 16px !important;
-      font-weight: 700 !important;
-      padding: 12px 32px !important;
-      height: auto !important;
-      line-height: 1.4 !important;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 12px 32px;
+      background: var(--ot-primary);
+      color: var(--ot-on-primary);
+      border-radius: 8px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      transition: background 0.2s;
+
+      &:hover { background: var(--ot-primary-fixed-dim); }
     }
 
     .cta-secondary {
-      font-size: 16px !important;
-      font-weight: 500 !important;
-      padding: 12px 32px !important;
-      height: auto !important;
-      line-height: 1.4 !important;
-      border-color: rgba(255, 255, 255, 0.15) !important;
-      color: var(--ot-on-background) !important;
+      font-size: 16px;
+      font-weight: 500;
+      padding: 12px 32px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--ot-on-background);
+      border-radius: 8px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      transition: background 0.2s, border-color 0.2s;
+
+      &:hover { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.3); }
     }
 
     /* ===== FEATURES ===== */
@@ -381,12 +382,6 @@ import { MatIconModule } from '@angular/material/icon';
       transform: scale(1.1);
     }
 
-    .feature-icon mat-icon {
-      font-size: 22px;
-      width: 22px;
-      height: 22px;
-    }
-
     .feature-icon--amber,
     .feature-icon--primary,
     .feature-icon--teal {
@@ -445,9 +440,7 @@ import { MatIconModule } from '@angular/material/icon';
     }
 
     .offline-icon {
-      font-size: 48px !important;
-      width: 48px !important;
-      height: 48px !important;
+      font-size: 48px;
       color: var(--ot-secondary);
     }
 
@@ -489,13 +482,6 @@ import { MatIconModule } from '@angular/material/icon';
       font-weight: 500;
       color: var(--ot-secondary);
       font-family: monospace;
-    }
-
-    .stat-badge mat-icon {
-      font-size: 16px;
-      width: 16px;
-      height: 16px;
-      color: var(--ot-tertiary);
     }
 
     /* ===== FOOTER ===== */

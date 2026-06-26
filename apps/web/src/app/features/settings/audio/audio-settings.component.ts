@@ -4,12 +4,8 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
-import { MatSelectModule } from '@angular/material/select';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { AUDIO_DEFAULTS, DEFAULT_AUDIO_RETENTION_POLICY, AudioRetentionPolicy } from '@overthinking/audio';
 
@@ -27,19 +23,13 @@ const DURATION_OPTIONS = [
   selector: 'app-audio-settings',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    CommonModule,
-    FormsModule,
-    MatButtonModule,
-    MatIconModule,
-    MatSelectModule,
-  ],
+  imports: [FormsModule],
   template: `
     <!-- Page Header -->
     <header class="page-header">
       <div class="header-left">
         <button class="back-btn" (click)="goBack()" aria-label="Go back">
-          <mat-icon>arrow_back</mat-icon>
+          <span class="material-symbols-outlined" style="font-size:20px">arrow_back</span>
         </button>
         <h1 class="page-title">Audio Settings</h1>
       </div>
@@ -64,7 +54,7 @@ const DURATION_OPTIONS = [
             <div class="radio-indicator" [class.radio-indicator--selected]="retentionPolicy() === 'keep'">
               <div class="radio-dot" [class.radio-dot--visible]="retentionPolicy() === 'keep'"></div>
             </div>
-            <mat-icon class="radio-icon">keep</mat-icon>
+            <span class="material-symbols-outlined radio-icon">keep</span>
             <span class="radio-label">Keep original audio</span>
           </label>
 
@@ -77,7 +67,7 @@ const DURATION_OPTIONS = [
             <div class="radio-indicator" [class.radio-indicator--selected]="retentionPolicy() === 'delete_after_transcription'">
               <div class="radio-dot" [class.radio-dot--visible]="retentionPolicy() === 'delete_after_transcription'"></div>
             </div>
-            <mat-icon class="radio-icon radio-icon--warn">delete_forever</mat-icon>
+            <span class="material-symbols-outlined radio-icon radio-icon--warn">delete_forever</span>
             <span class="radio-label">Delete after transcription</span>
           </label>
 
@@ -90,7 +80,7 @@ const DURATION_OPTIONS = [
             <div class="radio-indicator" [class.radio-indicator--selected]="retentionPolicy() === 'ask'">
               <div class="radio-dot" [class.radio-dot--visible]="retentionPolicy() === 'ask'"></div>
             </div>
-            <mat-icon class="radio-icon">help_outline</mat-icon>
+            <span class="material-symbols-outlined radio-icon">help_outline</span>
             <span class="radio-label">Ask me every time</span>
           </label>
 
@@ -104,15 +94,11 @@ const DURATION_OPTIONS = [
           <p class="card-subtitle">Set a maximum duration for new recordings.</p>
         </div>
         <div class="select-wrapper">
-          <mat-select
-            [(ngModel)]="maxDuration"
-            class="duration-select"
-            panelClass="dark-panel"
-          >
+          <select [(ngModel)]="maxDuration" class="input select duration-select">
             @for (option of durationOptions; track option.value) {
-              <mat-option [value]="option.value">{{ option.label }}</mat-option>
+              <option [value]="option.value">{{ option.label }}</option>
             }
-          </mat-select>
+          </select>
         </div>
       </section>
 
@@ -133,7 +119,7 @@ const DURATION_OPTIONS = [
             <div class="radio-indicator" [class.radio-indicator--selected]="audioQuality() === 'better'">
               <div class="radio-dot" [class.radio-dot--visible]="audioQuality() === 'better'"></div>
             </div>
-            <mat-icon class="radio-icon">hd</mat-icon>
+            <span class="material-symbols-outlined radio-icon">hd</span>
             <div class="radio-text">
               <span class="radio-label">Better quality</span>
               <span class="radio-desc">Largest files, best for raw analysis.</span>
@@ -149,7 +135,7 @@ const DURATION_OPTIONS = [
             <div class="radio-indicator" [class.radio-indicator--selected]="audioQuality() === 'standard'">
               <div class="radio-dot" [class.radio-dot--visible]="audioQuality() === 'standard'"></div>
             </div>
-            <mat-icon class="radio-icon">tune</mat-icon>
+            <span class="material-symbols-outlined radio-icon">tune</span>
             <div class="radio-text">
               <span class="radio-label">Standard</span>
               <span class="radio-desc">Balanced quality and file size.</span>
@@ -165,7 +151,7 @@ const DURATION_OPTIONS = [
             <div class="radio-indicator" [class.radio-indicator--selected]="audioQuality() === 'higher-compression'">
               <div class="radio-dot" [class.radio-dot--visible]="audioQuality() === 'higher-compression'"></div>
             </div>
-            <mat-icon class="radio-icon">compress</mat-icon>
+            <span class="material-symbols-outlined radio-icon">compress</span>
             <div class="radio-text">
               <span class="radio-label">Higher compression</span>
               <span class="radio-desc">Smaller files, slightly lower audio clarity.</span>
@@ -177,8 +163,8 @@ const DURATION_OPTIONS = [
 
       <!-- Save Button -->
       <div class="save-area">
-        <button mat-flat-button color="primary" class="save-btn" (click)="saveSettings()">
-          <mat-icon>save</mat-icon>
+        <button class="btn btn-primary save-btn" (click)="saveSettings()">
+          <span class="material-symbols-outlined" style="font-size:18px">save</span>
           Save settings
         </button>
       </div>
@@ -231,12 +217,6 @@ const DURATION_OPTIONS = [
     .back-btn:hover {
       background-color: var(--ot-surface-container-high);
       color: var(--ot-on-surface);
-    }
-
-    .back-btn mat-icon {
-      font-size: 20px;
-      width: 20px;
-      height: 20px;
     }
 
     .page-title {
@@ -359,9 +339,7 @@ const DURATION_OPTIONS = [
     .radio-dot--visible { opacity: 1; }
 
     .radio-icon {
-      font-size: 20px !important;
-      width: 20px !important;
-      height: 20px !important;
+      font-size: 20px;
       color: var(--ot-on-surface-variant);
       flex-shrink: 0;
     }
@@ -404,16 +382,9 @@ const DURATION_OPTIONS = [
     }
 
     .save-btn {
-      font-weight: 600 !important;
       display: flex;
       align-items: center;
       gap: 8px;
-    }
-
-    .save-btn mat-icon {
-      font-size: 18px !important;
-      width: 18px !important;
-      height: 18px !important;
     }
   `],
 })

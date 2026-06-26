@@ -4,7 +4,6 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import {
   AbstractControl,
   FormBuilder,
@@ -15,8 +14,6 @@ import {
   Validators,
 } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { MatIconModule } from '@angular/material/icon';
 import { AuthService } from '../../../core/auth/auth.service';
 import { switchMap } from 'rxjs/operators';
 
@@ -33,17 +30,14 @@ function passwordMatchValidator(): ValidatorFn {
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    CommonModule,
     ReactiveFormsModule,
     RouterLink,
-    MatProgressSpinnerModule,
-    MatIconModule,
   ],
   template: `
     <div class="auth-container">
       <header class="register-top-bar">
         <button type="button" routerLink="/auth/login" class="back-btn" aria-label="Go back">
-          <mat-icon>arrow_back</mat-icon>
+          <span class="material-symbols-outlined" style="font-size:20px">arrow_back</span>
         </button>
         <span class="top-bar-title">Overthinking</span>
         <span class="top-bar-spacer"></span>
@@ -60,7 +54,7 @@ function passwordMatchValidator(): ValidatorFn {
             <div class="field-group">
               <label class="field-label">Full Name</label>
               <div class="input-wrapper">
-                <mat-icon class="input-icon">person</mat-icon>
+                <span class="material-symbols-outlined input-icon">person</span>
               <input
                 class="field-input"
                 formControlName="name"
@@ -76,7 +70,7 @@ function passwordMatchValidator(): ValidatorFn {
             <div class="field-group">
               <label class="field-label">Email Address</label>
               <div class="input-wrapper">
-                <mat-icon class="input-icon">mail</mat-icon>
+                <span class="material-symbols-outlined input-icon">mail</span>
               <input
                 class="field-input"
                 type="email"
@@ -96,7 +90,7 @@ function passwordMatchValidator(): ValidatorFn {
             <div class="field-group">
               <label class="field-label">Password</label>
               <div class="input-wrapper">
-                <mat-icon class="input-icon">lock</mat-icon>
+                <span class="material-symbols-outlined input-icon">lock</span>
               <input
                 class="field-input"
                 [type]="showPassword() ? 'text' : 'password'"
@@ -109,7 +103,7 @@ function passwordMatchValidator(): ValidatorFn {
                 aria-label="Toggle password visibility"
                 (click)="showPassword.set(!showPassword())"
               >
-                <mat-icon>{{ showPassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+                <span class="material-symbols-outlined" style="font-size:18px">{{ showPassword() ? 'visibility_off' : 'visibility' }}</span>
               </button>
               </div>
               @if (form.get('password')?.hasError('required') && form.get('password')?.touched) {
@@ -123,7 +117,7 @@ function passwordMatchValidator(): ValidatorFn {
             <div class="field-group">
               <label class="field-label">Confirm Password</label>
               <div class="input-wrapper">
-                <mat-icon class="input-icon">lock_reset</mat-icon>
+                <span class="material-symbols-outlined input-icon">lock_reset</span>
               <input
                 class="field-input"
                 [type]="showPassword() ? 'text' : 'password'"
@@ -138,7 +132,7 @@ function passwordMatchValidator(): ValidatorFn {
 
             @if (errorMessage()) {
               <div class="error-banner">
-                <mat-icon>error</mat-icon>
+                <span class="material-symbols-outlined" style="font-size:18px;flex-shrink:0">error</span>
                 <span>{{ errorMessage() }}</span>
               </div>
             }
@@ -149,7 +143,7 @@ function passwordMatchValidator(): ValidatorFn {
               [disabled]="loading() || form.invalid"
             >
               @if (loading()) {
-                <mat-progress-spinner diameter="20" mode="indeterminate" />
+                <span class="material-symbols-outlined" style="animation:spin 0.6s linear infinite;font-size:20px">progress_activity</span>
               } @else {
                 Create account
               }
@@ -287,8 +281,6 @@ function passwordMatchValidator(): ValidatorFn {
     .input-icon {
       color: var(--ot-on-surface-variant);
       font-size: 18px;
-      width: 18px;
-      height: 18px;
       flex-shrink: 0;
     }
 
@@ -316,12 +308,6 @@ function passwordMatchValidator(): ValidatorFn {
       color: var(--ot-on-surface-variant);
       cursor: pointer;
       padding: 0;
-    }
-
-    .toggle-visibility mat-icon {
-      font-size: 18px;
-      width: 18px;
-      height: 18px;
     }
 
     .field-error {

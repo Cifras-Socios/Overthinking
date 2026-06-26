@@ -6,13 +6,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { MatSelectModule } from '@angular/material/select';
 import { MatDialogRef } from '@angular/material/dialog';
 
 export interface AudioRecordingResult {
@@ -28,114 +22,82 @@ type RecordingState = 'recording' | 'review';
   selector: 'app-audio-recording-modal',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    CommonModule,
-    FormsModule,
-    MatButtonModule,
-    MatIconModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatSelectModule,
-  ],
+  imports: [FormsModule],
   template: `
-    <div class="modal-container">
-      <!-- State 1: Recording -->
+    <div class="dialog-wrap">
       @if (state() === 'recording') {
         <div class="state-panel">
-          <div class="modal-header">
-            <h2 class="modal-title">Record Note</h2>
-            <button mat-icon-button (click)="cancel()">
-              <mat-icon>close</mat-icon>
+          <div class="dialog-head">
+            <span class="dialog-title">Record Note</span>
+            <button class="btn btn-ghost btn-icon btn-sm" (click)="cancel()">
+              <span class="material-symbols-outlined" style="font-size:18px">close</span>
             </button>
           </div>
 
           <div class="recording-body">
-            <!-- Timer -->
-            <div class="timer-display">{{ elapsedDisplay() }}</div>
+            <div class="timer-big">{{ elapsedDisplay() }}</div>
 
-            <!-- Waveform -->
-            <div class="waveform-container">
+            <div class="waveform">
               @for (bar of waveformBars; track bar.delay) {
-                <div
-                  class="waveform-bar"
-                  [style.animation-delay]="bar.delay"
-                  [style.height.px]="bar.baseHeight"
-                ></div>
+                <div class="wave-bar" [style.animation-delay]="bar.delay" [style.--base]="bar.baseHeight + 'px'"></div>
               }
             </div>
 
-            <!-- Status -->
             <div class="status-row">
-              <mat-icon class="status-icon">cloud_done</mat-icon>
-              <span class="status-text">Saved locally while recording</span>
+              <span class="material-symbols-outlined" style="font-size:16px;color:var(--green)">cloud_done</span>
+              <span>Saved locally while recording</span>
             </div>
           </div>
 
           <div class="recording-actions">
-            <button mat-button class="cancel-btn" (click)="cancel()">Cancel</button>
-            <button mat-button class="stop-btn" (click)="stopRecording()">
-              <mat-icon>stop_circle</mat-icon>
+            <button class="btn btn-ghost" style="flex:1" (click)="cancel()">Cancel</button>
+            <button class="btn stop-btn" style="flex:1" (click)="stopRecording()">
+              <span class="material-symbols-outlined" style="font-size:18px">stop_circle</span>
               Stop
             </button>
           </div>
         </div>
       }
 
-      <!-- State 2: Review -->
       @if (state() === 'review') {
         <div class="state-panel">
-          <div class="modal-header">
-            <h2 class="modal-title">Review Note</h2>
-            <button mat-icon-button (click)="cancel()">
-              <mat-icon>close</mat-icon>
+          <div class="dialog-head">
+            <span class="dialog-title">Review Note</span>
+            <button class="btn btn-ghost btn-icon btn-sm" (click)="cancel()">
+              <span class="material-symbols-outlined" style="font-size:18px">close</span>
             </button>
           </div>
 
           <div class="review-body">
-            <!-- Audio Player -->
             <div class="audio-player">
-              <button mat-icon-button class="play-btn" (click)="togglePlayback()">
-                <mat-icon>{{ isPlaying() ? 'pause' : 'play_arrow' }}</mat-icon>
+              <button class="btn btn-icon play-btn" (click)="togglePlayback()">
+                <span class="material-symbols-outlined" style="font-size:20px">{{ isPlaying() ? 'pause' : 'play_arrow' }}</span>
               </button>
-              <div class="progress-area">
-                <div class="progress-track" (click)="seekAudio($event)">
-                  <div class="progress-fill" [style.width.%]="playbackProgress()"></div>
-                </div>
+              <div class="progress-track" (click)="seekAudio($event)">
+                <div class="progress-fill" [style.width.%]="playbackProgress()"></div>
               </div>
-              <span class="duration-text">{{ currentTimeDisplay() }} / {{ durationDisplay() }}</span>
+              <span class="duration-txt">{{ currentTimeDisplay() }} / {{ durationDisplay() }}</span>
             </div>
 
-            <!-- Info notice -->
             <div class="info-notice">
-              <mat-icon class="info-icon">info</mat-icon>
-              <p>This audio will be transcribed when online.</p>
+              <span class="material-symbols-outlined" style="font-size:18px;color:var(--accent);flex-shrink:0">info</span>
+              <span>This audio will be transcribed when online.</span>
             </div>
 
-            <!-- Title input -->
-            <mat-form-field appearance="outline" class="full-width">
-              <mat-label>Title <span class="optional-label">(Optional)</span></mat-label>
-              <input matInput [(ngModel)]="noteTitle" placeholder="e.g., Morning thoughts..." />
-            </mat-form-field>
-
-            <!-- Add to project -->
-            <div class="project-row">
-              <button mat-button color="primary" class="add-project-btn">
-                <mat-icon>add</mat-icon>
-                Add project
-              </button>
+            <div class="field">
+              <label class="field-label">Title <span style="opacity:0.5;font-weight:400">(optional)</span></label>
+              <input class="input" [(ngModel)]="noteTitle" placeholder="e.g., Morning thoughts…" />
             </div>
           </div>
 
           <div class="review-actions">
-            <button mat-stroked-button class="record-again-btn" (click)="recordAgain()">
-              <mat-icon>mic</mat-icon>
+            <button class="btn btn-secondary" style="width:100%" (click)="recordAgain()">
+              <span class="material-symbols-outlined" style="font-size:16px">mic</span>
               Record again
             </button>
-            <div class="review-bottom-row">
-              <button mat-button class="cancel-btn" (click)="cancel()">Cancel</button>
-              <button mat-raised-button color="primary" class="save-btn" (click)="saveNote()">
-                Save as note
-              </button>
+            <div class="review-row">
+              <button class="btn btn-ghost" style="flex:1" (click)="cancel()">Cancel</button>
+              <button class="btn btn-primary" style="flex:2" (click)="saveNote()">Save note</button>
             </div>
           </div>
         </div>
@@ -143,180 +105,156 @@ type RecordingState = 'recording' | 'review';
     </div>
   `,
   styles: [`
-    .modal-container {
+    .dialog-wrap {
       width: 100%;
       max-width: 480px;
-      min-height: 520px;
-      background: var(--ot-surface-container-lowest);
-      color: var(--ot-on-surface);
+      min-height: 480px;
+      background: var(--surface);
+      color: var(--text);
       display: flex;
       flex-direction: column;
-      position: relative;
-      border-radius: 12px;
+      border-radius: var(--r-lg);
       overflow: hidden;
-      font-family: var(--ot-font);
     }
 
     .state-panel {
       display: flex;
       flex-direction: column;
-      height: 100%;
-      padding: 24px;
       flex: 1;
+      padding: 20px;
+      gap: 20px;
     }
 
-    .modal-header {
+    .dialog-head {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 32px;
+      justify-content: space-between;
     }
 
-    .modal-title {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 600;
-      color: var(--ot-on-surface);
-      letter-spacing: 0;
+    .dialog-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
     }
 
-    /* Recording state */
     .recording-body {
       flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 48px;
+      gap: 36px;
     }
 
-    .timer-display {
-      font-size: 64px;
-      font-weight: 500;
-      color: var(--ot-on-surface);
-      letter-spacing: 0;
+    .timer-big {
+      font-size: 60px;
+      font-weight: 600;
       font-variant-numeric: tabular-nums;
+      color: var(--text);
+      letter-spacing: -2px;
     }
 
-    .waveform-container {
+    .waveform {
       display: flex;
       align-items: center;
       gap: 4px;
       height: 48px;
-      width: 100%;
-      justify-content: center;
     }
 
-    .waveform-bar {
+    .wave-bar {
       width: 4px;
-      background: var(--ot-primary);
-      border-radius: 9999px;
-      animation: waveform-pulse 1s infinite alternate ease-in-out;
+      background: var(--accent);
+      border-radius: 999px;
+      animation: wave 1s infinite alternate ease-in-out;
+      height: var(--base, 20px);
     }
 
-    @keyframes waveform-pulse {
-      0% { height: 10px; }
-      100% { height: 40px; }
+    @keyframes wave {
+      0%   { height: 6px; }
+      100% { height: var(--base, 40px); }
     }
 
     .status-row {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 14px;
-      color: var(--ot-on-surface-variant);
-    }
-
-    .status-icon {
-      font-size: 18px;
-      width: 18px;
-      height: 18px;
-      color: var(--ot-tertiary);
-    }
-
-    .status-text {
-      color: var(--ot-on-surface-variant);
+      gap: 7px;
+      font-size: 13px;
+      color: var(--text-3);
     }
 
     .recording-actions {
       display: flex;
-      gap: 16px;
-      margin-top: 24px;
-    }
-
-    .cancel-btn {
-      flex: 1;
-      color: var(--ot-on-surface-variant) !important;
+      gap: 12px;
     }
 
     .stop-btn {
-      flex: 1;
-      background: rgba(239, 68, 68, 0.1) !important;
-      color: var(--ot-error) !important;
-      border: 1px solid rgba(239, 68, 68, 0.2) !important;
-      border-radius: 8px !important;
+      background: color-mix(in oklch, var(--red) 10%, transparent);
+      color: var(--red);
+      border: 1px solid color-mix(in oklch, var(--red) 25%, transparent);
+      border-radius: var(--r-sm);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
+      padding: 8px 16px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background var(--t);
+
+      &:hover { background: color-mix(in oklch, var(--red) 16%, transparent); }
     }
 
-    /* Review state */
     .review-body {
       flex: 1;
-      overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 24px;
-      padding-bottom: 16px;
+      gap: 16px;
+      overflow-y: auto;
     }
 
     .audio-player {
-      background: var(--ot-surface-container);
-      border: 1px solid var(--ot-outline-variant);
-      border-radius: 12px;
-      padding: 16px;
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 12px 14px;
     }
 
     .play-btn {
-      width: 40px !important;
-      height: 40px !important;
+      background: var(--accent) !important;
+      color: var(--text-inv) !important;
+      width: 38px !important;
+      height: 38px !important;
       border-radius: 50% !important;
-      background: var(--ot-primary) !important;
-      color: var(--ot-on-primary) !important;
       flex-shrink: 0;
     }
 
-    .progress-area {
-      flex: 1;
-    }
-
     .progress-track {
-      height: 6px;
-      width: 100%;
-      background: var(--ot-surface-variant);
-      border-radius: 9999px;
-      overflow: hidden;
+      flex: 1;
+      height: 5px;
+      background: var(--border-2);
+      border-radius: 3px;
       cursor: pointer;
       position: relative;
+      overflow: hidden;
     }
 
     .progress-fill {
       position: absolute;
-      top: 0;
-      left: 0;
+      top: 0; left: 0;
       height: 100%;
-      background: var(--ot-primary);
-      border-radius: 9999px;
+      background: var(--accent);
+      border-radius: 3px;
       transition: width 0.1s linear;
     }
 
-    .duration-text {
-      font-size: 12px;
-      color: var(--ot-on-surface-variant);
+    .duration-txt {
+      font-size: 11.5px;
+      color: var(--text-3);
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
     }
@@ -324,74 +262,27 @@ type RecordingState = 'recording' | 'review';
     .info-notice {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
-      background: var(--ot-surface-container-low);
-      border: 1px solid rgba(39, 39, 42, 0.5);
-      border-radius: 8px;
-      padding: 12px;
-    }
-
-    .info-icon {
-      color: var(--ot-primary);
-      font-size: 20px;
-      width: 20px;
-      height: 20px;
-      margin-top: 2px;
-      flex-shrink: 0;
-    }
-
-    .info-notice p {
-      margin: 0;
-      font-size: 14px;
-      color: var(--ot-on-surface-variant);
+      gap: 10px;
+      background: color-mix(in oklch, var(--accent) 6%, transparent);
+      border: 1px solid color-mix(in oklch, var(--accent) 18%, transparent);
+      border-radius: var(--r-sm);
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-3);
       line-height: 1.5;
-    }
-
-    .full-width {
-      width: 100%;
-    }
-
-    .optional-label {
-      font-weight: 400;
-      opacity: 0.7;
-    }
-
-    .project-row {
-      display: flex;
-      align-items: center;
-    }
-
-    .add-project-btn {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 14px;
     }
 
     .review-actions {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin-top: 16px;
-      border-top: 1px solid var(--ot-outline-variant);
+      gap: 10px;
+      border-top: 1px solid var(--border);
       padding-top: 16px;
     }
 
-    .record-again-btn {
-      width: 100%;
-      border: 1px solid var(--ot-outline-variant) !important;
-      color: var(--ot-on-surface) !important;
-      border-radius: 8px !important;
-    }
-
-    .review-bottom-row {
+    .review-row {
       display: flex;
-      gap: 12px;
-    }
-
-    .save-btn {
-      flex: 2;
-      border-radius: 8px !important;
+      gap: 10px;
     }
   `],
 })
@@ -414,55 +305,38 @@ export class AudioRecordingModalComponent implements OnInit, OnDestroy {
   private audioUrl: string | null = null;
   private audioElement: HTMLAudioElement | null = null;
   private timerInterval: ReturnType<typeof setInterval> | null = null;
-  private progressInterval: ReturnType<typeof setInterval> | null = null;
   private stream: MediaStream | null = null;
 
   readonly waveformBars = [
-    { delay: '0.1s', baseHeight: 20 },
-    { delay: '0.3s', baseHeight: 35 },
-    { delay: '0.2s', baseHeight: 15 },
-    { delay: '0.5s', baseHeight: 40 },
-    { delay: '0.1s', baseHeight: 25 },
-    { delay: '0.4s', baseHeight: 10 },
-    { delay: '0.2s', baseHeight: 30 },
-    { delay: '0.6s', baseHeight: 15 },
-    { delay: '0.3s', baseHeight: 35 },
-    { delay: '0.1s', baseHeight: 20 },
+    { delay: '0.1s', baseHeight: 20 }, { delay: '0.3s', baseHeight: 35 },
+    { delay: '0.2s', baseHeight: 15 }, { delay: '0.5s', baseHeight: 40 },
+    { delay: '0.1s', baseHeight: 25 }, { delay: '0.4s', baseHeight: 10 },
+    { delay: '0.2s', baseHeight: 30 }, { delay: '0.6s', baseHeight: 15 },
+    { delay: '0.3s', baseHeight: 35 }, { delay: '0.1s', baseHeight: 20 },
   ];
 
   elapsedDisplay(): string {
-    const secs = this.elapsedSeconds();
-    const m = Math.floor(secs / 60).toString().padStart(2, '0');
-    const s = (secs % 60).toString().padStart(2, '0');
-    return `${m}:${s}`;
+    const s = this.elapsedSeconds();
+    return `${Math.floor(s / 60).toString().padStart(2, '0')}:${(s % 60).toString().padStart(2, '0')}`;
   }
 
   currentTimeDisplay(): string {
-    const secs = Math.floor(this.currentTimeSecs());
-    const m = Math.floor(secs / 60).toString().padStart(2, '0');
-    const s = (secs % 60).toString().padStart(2, '0');
-    return `${m}:${s}`;
+    const s = Math.floor(this.currentTimeSecs());
+    return `${Math.floor(s / 60).toString().padStart(2, '0')}:${(s % 60).toString().padStart(2, '0')}`;
   }
 
   durationDisplay(): string {
     const raw = this.audioDurationSecs();
-    // webm from MediaRecorder often reports Infinity — fall back to elapsed recording time
-    const secs = Math.floor(isFinite(raw) && raw > 0 ? raw : this.elapsedSeconds());
-    const m = Math.floor(secs / 60).toString().padStart(2, '0');
-    const s = (secs % 60).toString().padStart(2, '0');
-    return `${m}:${s}`;
+    const s = Math.floor(isFinite(raw) && raw > 0 ? raw : this.elapsedSeconds());
+    return `${Math.floor(s / 60).toString().padStart(2, '0')}:${(s % 60).toString().padStart(2, '0')}`;
   }
 
-  async ngOnInit(): Promise<void> {
-    await this.startRecording();
-  }
+  async ngOnInit(): Promise<void> { await this.startRecording(); }
 
   ngOnDestroy(): void {
     this.cleanupRecording();
     this.cleanupAudio();
-    if (this.audioUrl) {
-      URL.revokeObjectURL(this.audioUrl);
-    }
+    if (this.audioUrl) URL.revokeObjectURL(this.audioUrl);
   }
 
   private async startRecording(): Promise<void> {
@@ -470,35 +344,23 @@ export class AudioRecordingModalComponent implements OnInit, OnDestroy {
       this.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       this.mediaRecorder = new MediaRecorder(this.stream);
       this.audioChunks = [];
-
-      this.mediaRecorder.ondataavailable = (event) => {
-        if (event.data.size > 0) {
-          this.audioChunks.push(event.data);
-        }
-      };
-
+      this.mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) this.audioChunks.push(e.data); };
       this.mediaRecorder.start(100);
-
       this.elapsedSeconds.set(0);
-      this.timerInterval = setInterval(() => {
-        this.elapsedSeconds.update((s) => s + 1);
-      }, 1000);
-    } catch (err) {
-      console.error('[AudioRecording] Microphone access denied:', err);
+      this.timerInterval = setInterval(() => this.elapsedSeconds.update(s => s + 1), 1000);
+    } catch {
       this.dialogRef.close(null);
     }
   }
 
   stopRecording(): void {
     if (!this.mediaRecorder) return;
-
     this.mediaRecorder.onstop = () => {
       this.audioBlob = new Blob(this.audioChunks, { type: 'audio/webm' });
       this.audioUrl = URL.createObjectURL(this.audioBlob);
       this.setupAudioElement();
       this.state.set('review');
     };
-
     this.mediaRecorder.stop();
     this.cleanupRecording();
   }
@@ -526,29 +388,19 @@ export class AudioRecordingModalComponent implements OnInit, OnDestroy {
 
   togglePlayback(): void {
     if (!this.audioElement) return;
-    if (this.isPlaying()) {
-      this.audioElement.pause();
-      this.isPlaying.set(false);
-    } else {
-      this.audioElement.play();
-      this.isPlaying.set(true);
-    }
+    if (this.isPlaying()) { this.audioElement.pause(); this.isPlaying.set(false); }
+    else { this.audioElement.play(); this.isPlaying.set(true); }
   }
 
   seekAudio(event: MouseEvent): void {
     if (!this.audioElement) return;
-    const target = event.currentTarget as HTMLElement;
-    const rect = target.getBoundingClientRect();
-    const ratio = (event.clientX - rect.left) / rect.width;
-    this.audioElement.currentTime = ratio * (this.audioElement.duration || 0);
+    const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
+    this.audioElement.currentTime = ((event.clientX - rect.left) / rect.width) * (this.audioElement.duration || 0);
   }
 
   recordAgain(): void {
     this.cleanupAudio();
-    if (this.audioUrl) {
-      URL.revokeObjectURL(this.audioUrl);
-      this.audioUrl = null;
-    }
+    if (this.audioUrl) { URL.revokeObjectURL(this.audioUrl); this.audioUrl = null; }
     this.audioBlob = null;
     this.noteTitle = '';
     this.elapsedSeconds.set(0);
@@ -558,39 +410,23 @@ export class AudioRecordingModalComponent implements OnInit, OnDestroy {
 
   saveNote(): void {
     if (!this.audioBlob) return;
-    const result: AudioRecordingResult = {
+    this.dialogRef.close({
       title: this.noteTitle.trim() || undefined,
       audioBlob: this.audioBlob,
       projectId: this.selectedProjectId || undefined,
       durationSeconds: this.elapsedSeconds(),
-    };
-    this.dialogRef.close(result);
+    } satisfies AudioRecordingResult);
   }
 
-  cancel(): void {
-    this.dialogRef.close(null);
-  }
+  cancel(): void { this.dialogRef.close(null); }
 
   private cleanupRecording(): void {
-    if (this.timerInterval) {
-      clearInterval(this.timerInterval);
-      this.timerInterval = null;
-    }
-    if (this.stream) {
-      this.stream.getTracks().forEach((t) => t.stop());
-      this.stream = null;
-    }
+    if (this.timerInterval) { clearInterval(this.timerInterval); this.timerInterval = null; }
+    if (this.stream) { this.stream.getTracks().forEach(t => t.stop()); this.stream = null; }
   }
 
   private cleanupAudio(): void {
-    if (this.audioElement) {
-      this.audioElement.pause();
-      this.audioElement = null;
-    }
-    if (this.progressInterval) {
-      clearInterval(this.progressInterval);
-      this.progressInterval = null;
-    }
+    if (this.audioElement) { this.audioElement.pause(); this.audioElement = null; }
     this.isPlaying.set(false);
     this.playbackProgress.set(0);
     this.currentTimeSecs.set(0);

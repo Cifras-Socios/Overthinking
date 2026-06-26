@@ -6,7 +6,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { DatePipe } from '@angular/common';
 import { CdkDragDrop, DragDropModule, moveItemInArray, transferArrayItem } from '@angular/cdk/drag-drop';
 import { MatDialog } from '@angular/material/dialog';
 import type { Task, TaskStatus } from '@overthinking/domain';
@@ -30,7 +30,7 @@ const COLUMNS: ColumnConfig[] = [
   selector: 'app-kanban',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, DragDropModule],
+  imports: [DatePipe, DragDropModule],
   template: `
     <!-- ── Filter tabs ── -->
     <div class="tabs-bar">

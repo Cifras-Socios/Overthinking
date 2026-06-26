@@ -3,10 +3,7 @@ import {
   Component,
   inject,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
-import { MatDialogModule, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 
 interface ConflictDialogData {
   id: string;
@@ -20,91 +17,95 @@ interface ConflictDialogData {
   selector: 'app-conflict-resolution-dialog',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    CommonModule,
-    MatButtonModule,
-    MatIconModule,
-    MatDialogModule,
-  ],
+  imports: [],
   template: `
-    <div class="dialog-container">
-      <div class="dialog-header">
-        <mat-icon class="conflict-icon">sync_problem</mat-icon>
-        <h2 class="dialog-title">Conflict found for {{ data.label }}</h2>
+    <div class="dialog-wrap">
+      <div class="dialog-head">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="material-symbols-outlined" style="font-size:22px;color:var(--red)">sync_problem</span>
+          <span class="dialog-title">Sync Conflict</span>
+        </div>
+        <button class="btn btn-ghost btn-icon btn-sm" (click)="dialogRef.close(null)">
+          <span class="material-symbols-outlined" style="font-size:18px">close</span>
+        </button>
       </div>
 
       <div class="dialog-body">
+        <div class="conflict-label">{{ data.label }}</div>
+
         <div class="version-grid">
-          <div class="version-card local-version">
-            <div class="version-label">
-              <mat-icon>phone_android</mat-icon>
-              Local version
+          <div class="version-card local-card">
+            <div class="version-head">
+              <span class="material-symbols-outlined" style="font-size:16px;color:var(--accent)">phone_android</span>
+              <span class="version-name">Local version</span>
             </div>
             <p class="version-desc">Your local changes that haven't been synced yet.</p>
-            <p class="version-meta">Entity: {{ data.entityType }}</p>
+            <span class="badge badge-neutral" style="font-size:10px">{{ data.entityType }}</span>
           </div>
-          <div class="version-card server-version">
-            <div class="version-label">
-              <mat-icon>cloud</mat-icon>
-              Server version
+          <div class="version-card server-card">
+            <div class="version-head">
+              <span class="material-symbols-outlined" style="font-size:16px;color:var(--green)">cloud</span>
+              <span class="version-name">Server version</span>
             </div>
-            <p class="version-desc">The version stored on the server (from another device or session).</p>
-            <p class="version-meta">Entity: {{ data.entityType }}</p>
+            <p class="version-desc">The version stored on the server from another device or session.</p>
+            <span class="badge badge-neutral" style="font-size:10px">{{ data.entityType }}</span>
           </div>
         </div>
 
         <p class="conflict-hint">Choose how to resolve this conflict:</p>
       </div>
 
-      <div class="dialog-actions">
-        <button mat-stroked-button (click)="resolve('keep_local')">
-          <mat-icon>phone_android</mat-icon>
+      <div class="dialog-footer">
+        <button class="btn btn-secondary btn-sm" (click)="resolve('keep_local')">
+          <span class="material-symbols-outlined" style="font-size:14px">phone_android</span>
           Keep local
         </button>
-        <button mat-stroked-button (click)="resolve('keep_server')">
-          <mat-icon>cloud</mat-icon>
+        <button class="btn btn-secondary btn-sm" (click)="resolve('keep_server')">
+          <span class="material-symbols-outlined" style="font-size:14px">cloud</span>
           Keep server
         </button>
-        <button mat-raised-button color="primary" (click)="resolve('save_both')">
-          <mat-icon>merge</mat-icon>
+        <button class="btn btn-primary btn-sm" (click)="resolve('save_both')">
+          <span class="material-symbols-outlined" style="font-size:14px">merge</span>
           Save both
         </button>
       </div>
     </div>
   `,
   styles: [`
-    .dialog-container {
-      padding: 24px;
+    .dialog-wrap {
       display: flex;
       flex-direction: column;
-      gap: 20px;
-      background: #121215;
-      color: #fafafa;
-      border-radius: 12px;
+      background: var(--surface);
+      border-radius: var(--r-lg);
+      min-width: 440px;
+      max-width: 95vw;
     }
 
-    .dialog-header {
+    .dialog-head {
       display: flex;
       align-items: center;
-      gap: 12px;
-    }
-
-    .conflict-icon {
-      color: #ef4444;
-      font-size: 24px;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
     }
 
     .dialog-title {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 600;
-      color: #fafafa;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
     }
 
     .dialog-body {
+      padding: 20px;
       display: flex;
       flex-direction: column;
       gap: 16px;
+    }
+
+    .conflict-label {
+      font-size: 13px;
+      color: var(--text-3);
+      font-family: monospace;
     }
 
     .version-grid {
@@ -114,69 +115,54 @@ interface ConflictDialogData {
     }
 
     .version-card {
-      border: 1px solid #27272a;
-      border-radius: 10px;
-      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 13px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
-    .local-version {
-      background: rgba(167, 139, 250, 0.05);
-      border-color: rgba(167, 139, 250, 0.2);
-    }
+    .local-card  { border-color: color-mix(in oklch, var(--accent) 25%, var(--border)); background: color-mix(in oklch, var(--accent) 4%, transparent); }
+    .server-card { border-color: color-mix(in oklch, var(--green) 25%, var(--border)); background: color-mix(in oklch, var(--green) 4%, transparent); }
 
-    .server-version {
-      background: rgba(52, 211, 153, 0.05);
-      border-color: rgba(52, 211, 153, 0.2);
-    }
-
-    .version-label {
+    .version-head {
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #fafafa;
     }
 
-    .version-label mat-icon {
-      font-size: 16px;
-      width: 16px;
-      height: 16px;
+    .version-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
     }
 
     .version-desc {
-      margin: 0;
       font-size: 12px;
-      color: #a1a1aa;
+      color: var(--text-3);
       line-height: 1.4;
-    }
-
-    .version-meta {
       margin: 0;
-      font-size: 11px;
-      color: #71717a;
-      font-style: italic;
     }
 
     .conflict-hint {
-      margin: 0;
       font-size: 13px;
-      color: #a1a1aa;
+      color: var(--text-3);
+      margin: 0;
     }
 
-    .dialog-actions {
+    .dialog-footer {
       display: flex;
-      gap: 8px;
       justify-content: flex-end;
+      gap: 8px;
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
     }
   `],
 })
 export class ConflictResolutionDialogComponent {
   readonly data = inject<ConflictDialogData>(MAT_DIALOG_DATA);
-  private readonly dialogRef = inject(MatDialogRef<ConflictResolutionDialogComponent>);
+  readonly dialogRef = inject(MatDialogRef<ConflictResolutionDialogComponent>);
 
   resolve(action: string): void {
     this.dialogRef.close(action);

@@ -4,292 +4,229 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { Router, RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { MatCardModule } from '@angular/material/card';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
-import { MatSelectModule } from '@angular/material/select';
-import { MatDialogModule, MatDialog } from '@angular/material/dialog';
-import { MatDividerModule } from '@angular/material/divider';
-import { MatSlideToggleModule } from '@angular/material/slide-toggle';
-import { MatListModule } from '@angular/material/list';
+import { Router, RouterLink } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { AuthService } from '../../core/auth/auth.service';
 import { db } from '../../data-access/local-db/db';
 
 type AudioRetentionPolicy = 'keep' | 'delete_after_transcription' | 'ask';
-type Theme = 'dark' | 'light';
 
 @Component({
   selector: 'app-settings',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    CommonModule,
-    RouterModule,
-    FormsModule,
-    MatCardModule,
-    MatButtonModule,
-    MatIconModule,
-    MatSelectModule,
-    MatDialogModule,
-    MatDividerModule,
-    MatSlideToggleModule,
-    MatListModule,
-  ],
+  imports: [FormsModule, RouterLink],
   template: `
-    <div class="settings-container">
+    <div class="page">
       <div class="page-header">
-        <mat-icon>settings</mat-icon>
-        <h1>Settings</h1>
+        <div>
+          <div class="page-title">Settings</div>
+          <div class="page-subtitle">App preferences and account</div>
+        </div>
       </div>
 
-      <!-- Navigation Links -->
-      <mat-nav-list class="settings-nav-list">
-        <a mat-list-item routerLink="/app/settings/appearance" class="settings-nav-item">
-          <mat-icon matListItemIcon>palette</mat-icon>
-          <span matListItemTitle>Appearance</span>
-          <mat-icon matListItemMeta>chevron_right</mat-icon>
+      <!-- Navigation links -->
+      <div class="settings-nav card" style="margin-bottom:20px">
+        <a class="settings-nav-item" routerLink="/app/settings/appearance">
+          <span class="material-symbols-outlined" style="font-size:18px;color:var(--accent)">palette</span>
+          <div class="settings-nav-info">
+            <span class="settings-nav-title">Appearance</span>
+            <span class="settings-nav-desc">Themes, colors, density</span>
+          </div>
+          <span class="material-symbols-outlined" style="font-size:16px;color:var(--text-3)">chevron_right</span>
         </a>
-        <mat-divider></mat-divider>
-        <a mat-list-item routerLink="/app/settings/audio" class="settings-nav-item">
-          <mat-icon matListItemIcon>mic</mat-icon>
-          <span matListItemTitle>Audio</span>
-          <mat-icon matListItemMeta>chevron_right</mat-icon>
+        <div class="settings-nav-sep"></div>
+        <a class="settings-nav-item" routerLink="/app/settings/audio">
+          <span class="material-symbols-outlined" style="font-size:18px;color:var(--accent)">mic</span>
+          <div class="settings-nav-info">
+            <span class="settings-nav-title">Audio</span>
+            <span class="settings-nav-desc">Recording & transcription</span>
+          </div>
+          <span class="material-symbols-outlined" style="font-size:16px;color:var(--text-3)">chevron_right</span>
         </a>
-      </mat-nav-list>
+      </div>
 
-      <!-- Account Section -->
-      <mat-card appearance="outlined" class="settings-card">
-        <mat-card-header>
-          <mat-icon mat-card-avatar>person</mat-icon>
-          <mat-card-title>Account</mat-card-title>
-          <mat-card-subtitle>Your profile information</mat-card-subtitle>
-        </mat-card-header>
-        <mat-card-content>
-          @if (user()) {
-            <div class="user-profile">
-              <div class="user-avatar-lg">
-                {{ user()!.name.charAt(0).toUpperCase() }}
-              </div>
-              <div class="user-info">
-                <strong>{{ user()!.name }}</strong>
-                <span>{{ user()!.email }}</span>
+      <!-- Account -->
+      <div class="settings-section">
+        <div class="section-label">Account</div>
+        <div class="card card-pad">
+          @if (user(); as u) {
+            <div class="account-row">
+              <div class="account-avatar">{{ u.name.charAt(0).toUpperCase() }}</div>
+              <div class="account-info">
+                <strong class="account-name">{{ u.name }}</strong>
+                <span class="account-email">{{ u.email }}</span>
               </div>
             </div>
           }
-        </mat-card-content>
-        <mat-card-actions>
-          <button mat-stroked-button color="warn" (click)="logout()">
-            <mat-icon>logout</mat-icon>
-            Sign Out
-          </button>
-        </mat-card-actions>
-      </mat-card>
-
-      <!-- Theme Section -->
-      <mat-card appearance="outlined" class="settings-card">
-        <mat-card-header>
-          <mat-icon mat-card-avatar>palette</mat-icon>
-          <mat-card-title>Appearance</mat-card-title>
-          <mat-card-subtitle>Customize the app look</mat-card-subtitle>
-        </mat-card-header>
-        <mat-card-content>
-          <div class="setting-row">
-            <div class="setting-info">
-              <strong>Theme</strong>
-              <span>Choose between light and dark mode</span>
-            </div>
-            <mat-select [(ngModel)]="selectedTheme" (ngModelChange)="applyTheme($event)" class="setting-select">
-              <mat-option value="dark">Dark</mat-option>
-              <mat-option value="light">Light</mat-option>
-            </mat-select>
-          </div>
-        </mat-card-content>
-      </mat-card>
-
-      <!-- Audio Section -->
-      <mat-card appearance="outlined" class="settings-card">
-        <mat-card-header>
-          <mat-icon mat-card-avatar>mic</mat-icon>
-          <mat-card-title>Audio</mat-card-title>
-          <mat-card-subtitle>Manage audio note storage</mat-card-subtitle>
-        </mat-card-header>
-        <mat-card-content>
-          <div class="setting-row">
-            <div class="setting-info">
-              <strong>Audio Retention</strong>
-              <span>What to do with audio files after transcription</span>
-            </div>
-            <mat-select
-              [(ngModel)]="audioRetentionPolicy"
-              (ngModelChange)="saveAudioPolicy($event)"
-              class="setting-select"
-            >
-              <mat-option value="keep">Keep audio files</mat-option>
-              <mat-option value="delete_after_transcription">Delete after transcription</mat-option>
-              <mat-option value="ask">Ask every time</mat-option>
-            </mat-select>
-          </div>
-        </mat-card-content>
-      </mat-card>
-
-      <!-- Data Section -->
-      <mat-card appearance="outlined" class="settings-card danger-card">
-        <mat-card-header>
-          <mat-icon mat-card-avatar class="danger-icon">warning</mat-icon>
-          <mat-card-title>Data Management</mat-card-title>
-          <mat-card-subtitle>Manage your local data</mat-card-subtitle>
-        </mat-card-header>
-        <mat-card-content>
-          <p class="warning-text">
-            Clearing local data will remove all notes, tasks, projects, and canvas sessions
-            stored on this device. This cannot be undone.
-          </p>
-        </mat-card-content>
-        <mat-card-actions>
-          @if (!confirmClear()) {
-            <button mat-stroked-button color="warn" (click)="confirmClear.set(true)">
-              <mat-icon>delete_forever</mat-icon>
-              Clear Local Data
+          <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">
+            <button class="btn btn-danger btn-sm" (click)="logout()">
+              <span class="material-symbols-outlined" style="font-size:15px">logout</span>
+              Sign Out
             </button>
-          } @else {
-            <div class="confirm-actions">
-              <span class="confirm-text">Are you sure? This cannot be undone.</span>
-              <button mat-stroked-button (click)="confirmClear.set(false)">Cancel</button>
-              <button mat-raised-button color="warn" (click)="clearLocalData()">
-                Yes, Delete Everything
-              </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Audio -->
+      <div class="settings-section">
+        <div class="section-label">Audio</div>
+        <div class="card card-pad">
+          <div class="settings-row">
+            <div class="settings-row-label">
+              <span class="settings-row-title">Audio Retention</span>
+              <span class="settings-row-desc">What to do with audio after transcription</span>
             </div>
-          }
-        </mat-card-actions>
-      </mat-card>
+            <select class="input select" [(ngModel)]="audioRetentionPolicy" (ngModelChange)="saveAudioPolicy($event)" style="min-width:200px">
+              <option value="keep">Keep audio files</option>
+              <option value="delete_after_transcription">Delete after transcription</option>
+              <option value="ask">Ask every time</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Data Management -->
+      <div class="settings-section">
+        <div class="section-label">Data Management</div>
+        <div class="card card-pad danger-zone">
+          <div class="settings-row" style="align-items:flex-start">
+            <div class="settings-row-label">
+              <span class="settings-row-title">Export Data</span>
+              <span class="settings-row-desc">Download all notes, tasks and projects as JSON</span>
+            </div>
+            <button class="btn btn-secondary btn-sm" (click)="exportData()">
+              <span class="material-symbols-outlined" style="font-size:15px">download</span>
+              Export JSON
+            </button>
+          </div>
+          <div style="height:1px;background:var(--border);margin:12px 0"></div>
+          <div class="settings-row" style="align-items:flex-start">
+            <div class="settings-row-label">
+              <span class="settings-row-title" style="color:var(--red)">Clear Local Data</span>
+              <span class="settings-row-desc">Removes all data stored on this device. Cannot be undone.</span>
+            </div>
+            @if (!confirmClear()) {
+              <button class="btn btn-danger btn-sm" (click)="confirmClear.set(true)">
+                <span class="material-symbols-outlined" style="font-size:15px">delete_forever</span>
+                Clear Data
+              </button>
+            } @else {
+              <div class="confirm-row">
+                <span style="font-size:12.5px;color:var(--red)">Are you sure?</span>
+                <button class="btn btn-ghost btn-sm" (click)="confirmClear.set(false)">Cancel</button>
+                <button class="btn btn-danger btn-sm" (click)="clearLocalData()">Yes, Delete</button>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
     </div>
   `,
-  styles: [
-    `
-    .settings-container {
-      max-width: 448px;
-      margin: 0 auto;
-      color: var(--ot-on-surface);
-      font-family: var(--ot-font);
+  styles: [`
+    .settings-section {
+      margin-bottom: 20px;
     }
 
-    .settings-nav-list {
-      margin-bottom: 24px;
-      border-radius: 8px;
+    .settings-nav {
       overflow: hidden;
-      border: 1px solid var(--ot-outline-variant);
-      background: var(--ot-surface-container);
     }
 
     .settings-nav-item {
-      color: var(--ot-on-surface) !important;
-      --mdc-list-list-item-label-text-color: var(--ot-on-surface);
-      --mdc-list-list-item-leading-icon-color: var(--ot-on-surface-variant);
-      --mdc-list-list-item-trailing-icon-color: var(--ot-on-surface-variant);
-    }
-
-    .page-header {
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 24px;
+      padding: 13px 16px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background var(--t);
+
+      &:hover { background: var(--surface-2); }
     }
 
-    .page-header h1 { margin: 0; font-size: 24px; font-weight: 700; }
-    .page-header mat-icon { font-size: 28px; width: 28px; height: 28px; color: var(--ot-primary); }
-
-    .settings-card {
-      margin-bottom: 16px;
-      border-radius: 8px !important;
-      background: var(--ot-surface-container) !important;
-      border-color: var(--ot-outline-variant) !important;
+    .settings-nav-sep {
+      height: 1px;
+      background: var(--border);
+      margin: 0 16px;
     }
 
-    mat-card-content { padding: 16px !important; }
-    mat-card-actions { padding: 8px 16px 16px !important; }
+    .settings-nav-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      flex: 1;
+    }
 
-    .user-profile {
+    .settings-nav-title {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .settings-nav-desc {
+      font-size: 12px;
+      color: var(--text-3);
+    }
+
+    .account-row {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
     }
 
-    .user-avatar-lg {
-      width: 56px;
-      height: 56px;
+    .account-avatar {
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
-      background: var(--ot-primary);
-      color: var(--ot-on-primary);
+      background: var(--accent);
+      color: var(--text-inv);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
+      font-size: 18px;
       font-weight: 700;
       flex-shrink: 0;
     }
 
-    .user-info {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
+    .account-info { display: flex; flex-direction: column; gap: 2px; }
+    .account-name { font-size: 14px; }
+    .account-email { font-size: 12.5px; color: var(--text-3); }
 
-    .user-info span {
-      font-size: 13px;
-      opacity: 0.6;
-    }
-
-    .setting-row {
+    .settings-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
     }
 
-    .setting-info {
+    .settings-row-label {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 3px;
     }
 
-    .setting-info span {
+    .settings-row-title {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .settings-row-desc {
       font-size: 12px;
-      opacity: 0.6;
+      color: var(--text-3);
     }
 
-    .setting-select {
-      min-width: 220px;
+    .danger-zone {
+      border-color: oklch(from var(--red) l c h / 0.3);
     }
 
-    .danger-card {
-      border-color: rgba(239, 68, 68, 0.35) !important;
-    }
-
-    .danger-icon { color: var(--ot-error); }
-
-    .warning-text {
-      font-size: 13px;
-      line-height: 1.6;
-      color: var(--ot-on-surface-variant);
-      margin: 0;
-    }
-
-    .confirm-actions {
+    .confirm-row {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
     }
-
-    .confirm-text {
-      font-size: 13px;
-      color: var(--ot-error);
-    }
-  `,
-  ],
+  `],
 })
 export class SettingsComponent {
   private readonly authService = inject(AuthService);
@@ -299,19 +236,28 @@ export class SettingsComponent {
   readonly user = this.authService.currentUser;
   readonly confirmClear = signal(false);
 
-  selectedTheme: Theme =
-    (localStorage.getItem('overthinking_theme') as Theme) ?? 'dark';
   audioRetentionPolicy: AudioRetentionPolicy =
-    (localStorage.getItem('overthinking_audio_policy') as AudioRetentionPolicy) ??
-    'keep';
-
-  applyTheme(theme: Theme): void {
-    localStorage.setItem('overthinking_theme', theme);
-    document.body.classList.toggle('light-theme', theme === 'light');
-  }
+    (localStorage.getItem('overthinking_audio_policy') as AudioRetentionPolicy) ?? 'keep';
 
   saveAudioPolicy(policy: AudioRetentionPolicy): void {
     localStorage.setItem('overthinking_audio_policy', policy);
+  }
+
+  async exportData(): Promise<void> {
+    const [notes, tasks, projects, canvasSessions] = await Promise.all([
+      db.notes.toArray(),
+      db.tasks.toArray(),
+      db.projects.toArray(),
+      db.canvasSessions.toArray(),
+    ]);
+    const payload = { exportedAt: new Date().toISOString(), version: '1.0', data: { notes, tasks, projects, canvasSessions } };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `overthinking-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
   }
 
   async clearLocalData(): Promise<void> {
@@ -320,9 +266,8 @@ export class SettingsComponent {
     await db.projects.clear();
     await db.canvasSessions.clear();
     await db.syncQueue.clear();
-
     this.confirmClear.set(false);
-    this.snackBar.open('Local data cleared', 'Dismiss', { duration: 3000 });
+    this.snackBar.open('Local data cleared', 'OK', { duration: 3000 });
   }
 
   logout(): void {

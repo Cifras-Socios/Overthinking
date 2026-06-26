@@ -9,15 +9,9 @@ import {
   signal,
   computed,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatDialog } from '@angular/material/dialog';
 import { NotesRepository } from '../../data-access/repositories/notes.repository';
 import { AuthService } from '../../core/auth/auth.service';
 import { AudioRecordingModalComponent } from '../audio-notes/audio-recording-modal/audio-recording-modal.component';
@@ -29,170 +23,145 @@ import { SyncEngineService } from '../../data-access/sync-engine/sync-engine.ser
   selector: 'app-capture',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    CommonModule,
-    FormsModule,
-    MatButtonModule,
-    MatIconModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatDialogModule,
-    MatTooltipModule,
-  ],
+  imports: [FormsModule],
   template: `
-    <div class="capture-bar">
-      <div class="capture-input-wrap">
-        <input
-          class="capture-input"
-          type="text"
-          [(ngModel)]="content"
-          placeholder="Capture a thought..."
-          (keydown.ctrl.enter)="saveNote()"
-          (keydown.enter)="saveNote()"
-        />
-      </div>
+    <div class="capture-bar" [class.focused]="focused">
+      <input
+        class="capture-input"
+        type="text"
+        [(ngModel)]="content"
+        placeholder="Capture a thought…"
+        (focus)="focused = true"
+        (blur)="focused = false"
+        (keydown.enter)="saveNote()"
+        (keydown.ctrl.enter)="saveNote()"
+      />
       <div class="capture-actions">
         <button
-          mat-icon-button
-          class="action-btn"
-          aria-label="Record audio note"
+          class="cap-btn"
+          [class.disabled]="transcriptionUsage()?.remainingSeconds === 0"
+          [title]="micTooltip()"
           (click)="openAudioModal()"
-          [matTooltip]="micTooltip()"
-          [disabled]="transcriptionUsage()?.remainingSeconds === 0"
+          type="button"
         >
-          <mat-icon>mic</mat-icon>
+          <span class="material-symbols-outlined">mic</span>
+        </button>
+        <button class="cap-btn" title="Save as task" (click)="saveTodo()" type="button">
+          <span class="material-symbols-outlined">check_box</span>
+        </button>
+        <button class="cap-btn" title="New canvas" (click)="openCanvas()" type="button">
+          <span class="material-symbols-outlined">draw</span>
         </button>
         <button
-          mat-icon-button
-          class="action-btn"
-          aria-label="Save as task"
-          (click)="saveTodo()"
-          matTooltip="Save as task"
-        >
-          <mat-icon>check_box</mat-icon>
-        </button>
-        <button
-          mat-icon-button
-          class="action-btn"
-          aria-label="Open canvas"
-          (click)="openCanvas()"
-          matTooltip="New canvas"
-        >
-          <mat-icon>draw</mat-icon>
-        </button>
-        <button
-          mat-icon-button
-          class="action-btn send-btn"
-          aria-label="Save note"
+          class="cap-send"
+          title="Save note"
           (click)="saveNote()"
           [disabled]="!content.trim() || saving()"
-          matTooltip="Save note"
+          type="button"
         >
-          <mat-icon>send</mat-icon>
+          @if (saving()) {
+            <span class="material-symbols-outlined" style="animation:spin 0.6s linear infinite;font-size:16px">progress_activity</span>
+          } @else {
+            <span class="material-symbols-outlined" style="font-size:16px">send</span>
+          }
         </button>
       </div>
     </div>
+
     @if (savedMessage()) {
       <div class="saved-toast">
-        <mat-icon>check_circle</mat-icon>
+        <span class="material-symbols-outlined" style="font-size:14px;color:var(--green)">check_circle</span>
         Saved!
       </div>
     }
   `,
-  styles: [
-    `
-    :host {
-      display: block;
-      width: 100%;
-    }
+  styles: [`
+    :host { display: block; width: 100%; }
 
     .capture-bar {
-      background: #121215;
-      border: 1px solid #27272a;
-      border-radius: 12px;
-      padding: 4px 4px 4px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 4px 4px 4px 14px;
       display: flex;
       align-items: center;
       gap: 4px;
-      transition: box-shadow 0.2s;
-    }
+      transition: border-color var(--t), box-shadow var(--t);
 
-    .capture-bar:focus-within {
-      box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.4);
-    }
-
-    .capture-input-wrap {
-      flex: 1;
-      min-width: 0;
+      &.focused {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px var(--accent-s);
+      }
     }
 
     .capture-input {
-      width: 100%;
+      flex: 1;
       background: transparent;
       border: none;
       outline: none;
-      font-size: 16px;
-      color: #fafafa;
+      font-size: 15px;
+      color: var(--text);
       padding: 8px 0;
       font-family: inherit;
-    }
 
-    .capture-input::placeholder {
-      color: #71717a;
+      &::placeholder { color: var(--text-3); }
     }
 
     .capture-actions {
       display: flex;
       align-items: center;
-      gap: 2px;
+      gap: 1px;
       flex-shrink: 0;
     }
 
-    .action-btn {
-      color: #a1a1aa !important;
-      transition: color 0.15s !important;
+    .cap-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--r-sm);
+      background: none;
+      border: none;
+      color: var(--text-3);
+      cursor: pointer;
+      transition: color var(--t), background var(--t);
+
+      .material-symbols-outlined { font-size: 18px; }
+
+      &:hover { color: var(--accent); background: color-mix(in oklch, var(--accent) 8%, transparent); }
+      &.disabled { opacity: 0.4; cursor: not-allowed; }
     }
 
-    .action-btn:hover {
-      color: #a78bfa !important;
-    }
+    .cap-send {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--r-sm);
+      background: var(--accent);
+      border: none;
+      color: var(--text-inv);
+      cursor: pointer;
+      margin-left: 3px;
+      transition: background var(--t), opacity var(--t);
 
-    .send-btn {
-      background: #a78bfa !important;
-      color: #0a0012 !important;
-      border-radius: 8px !important;
-      width: 36px !important;
-      height: 36px !important;
-      line-height: 36px !important;
-      margin-left: 4px;
-    }
-
-    .send-btn:hover {
-      background: #c4b5fd !important;
-      color: #0a0012 !important;
-    }
-
-    .send-btn:disabled {
-      background: rgba(167, 139, 250, 0.3) !important;
+      &:hover { background: var(--accent-2); }
+      &:disabled { opacity: 0.4; cursor: not-allowed; }
     }
 
     .saved-toast {
       display: flex;
       align-items: center;
-      gap: 6px;
-      color: #34d399;
-      font-size: 13px;
-      margin-top: 8px;
+      gap: 5px;
+      font-size: 12.5px;
+      color: var(--green);
+      margin-top: 6px;
       padding-left: 4px;
+      animation: fade-up 0.2s ease;
     }
-
-    .saved-toast mat-icon {
-      font-size: 16px;
-      width: 16px;
-      height: 16px;
-    }
-  `,
-  ],
+  `],
 })
 export class CaptureComponent implements OnInit {
   private readonly notesRepo = inject(NotesRepository);
@@ -207,6 +176,7 @@ export class CaptureComponent implements OnInit {
   @Output() readonly saved = new EventEmitter<void>();
 
   content = '';
+  focused = false;
   readonly saving = signal(false);
   readonly savedMessage = signal(false);
   readonly transcriptionUsage = signal<TranscriptionUsage | null>(null);
@@ -214,17 +184,14 @@ export class CaptureComponent implements OnInit {
   readonly usageLabel = computed(() => {
     const u = this.transcriptionUsage();
     if (!u) return 'Audio transcription';
-    const used = Math.floor(u.usedSeconds / 60);
-    const limit = Math.floor(u.limitSeconds / 60);
-    return `${used}m / ${limit}m transcribed`;
+    return `${Math.floor(u.usedSeconds / 60)}m / ${Math.floor(u.limitSeconds / 60)}m transcribed`;
   });
 
   readonly micTooltip = computed(() => {
     const u = this.transcriptionUsage();
     if (!u) return 'Audio note';
     if (u.remainingSeconds === 0) return 'Transcription limit reached (60 min)';
-    const rem = Math.floor(u.remainingSeconds / 60);
-    return `Audio note — ${rem}m remaining`;
+    return `Audio note — ${Math.floor(u.remainingSeconds / 60)}m remaining`;
   });
 
   ngOnInit(): void {
@@ -244,7 +211,6 @@ export class CaptureComponent implements OnInit {
   private async saveContent(type: 'note' | 'todo'): Promise<void> {
     this.saving.set(true);
     const userId = this.authService.currentUser()?.id ?? 'local';
-
     await this.notesRepo.create({
       id: `note_${Date.now()}_${Math.random().toString(36).slice(2)}`,
       userId,
@@ -253,80 +219,54 @@ export class CaptureComponent implements OnInit {
       source: 'text',
       type,
     });
-
     this.content = '';
     this.saving.set(false);
     this.savedMessage.set(true);
     this.saved.emit();
-
     setTimeout(() => this.savedMessage.set(false), 2000);
   }
 
   openAudioModal(): void {
-    this.dialog
-      .open(AudioRecordingModalComponent, {
-        width: '480px',
-        maxWidth: '95vw',
-        panelClass: 'audio-recording-dialog',
-        disableClose: false,
-      })
-      .afterClosed()
-      .subscribe(async (result: AudioRecordingResult | null) => {
-        if (!result) return;
-
-        const userId = this.authService.currentUser()?.id ?? 'local';
-        const audioUrl = URL.createObjectURL(result.audioBlob);
-        const noteId = `note_${Date.now()}_${Math.random().toString(36).slice(2)}`;
-
-        const note = await this.notesRepo.create({
-          id: noteId,
-          userId,
-          title: result.title,
-          content: result.title ?? 'Audio note',
-          status: 'loose',
-          source: 'audio',
-          type: 'note',
-          localAudioPath: audioUrl,
-          audioStatus: 'saved',
-          transcriptionStatus: 'pending',
-        });
-
-        this.savedMessage.set(true);
-        this.saved.emit();
-        setTimeout(() => this.savedMessage.set(false), 2000);
-
-        // Sync note to server first, then transcribe with Groq
-        this.transcribeAfterSync(note.id, result.audioBlob, result.durationSeconds);
+    this.dialog.open(AudioRecordingModalComponent, {
+      width: '480px',
+      maxWidth: '95vw',
+      panelClass: 'audio-recording-dialog',
+      disableClose: false,
+    }).afterClosed().subscribe(async (result: AudioRecordingResult | null) => {
+      if (!result) return;
+      const userId = this.authService.currentUser()?.id ?? 'local';
+      const audioUrl = URL.createObjectURL(result.audioBlob);
+      const noteId = `note_${Date.now()}_${Math.random().toString(36).slice(2)}`;
+      const note = await this.notesRepo.create({
+        id: noteId, userId, title: result.title,
+        content: result.title ?? 'Audio note', status: 'loose',
+        source: 'audio', type: 'note', localAudioPath: audioUrl,
+        audioStatus: 'saved', transcriptionStatus: 'pending',
       });
+      this.savedMessage.set(true);
+      this.saved.emit();
+      setTimeout(() => this.savedMessage.set(false), 2000);
+      this.transcribeAfterSync(note.id, result.audioBlob, result.durationSeconds);
+    });
   }
 
   private async transcribeAfterSync(noteId: string, audioBlob: Blob, durationSeconds: number): Promise<void> {
     try {
       await this.syncEngine.startSync();
-
       this.audioApi.transcribe(noteId, audioBlob, durationSeconds).subscribe({
         next: (transcribed) => {
           this.notesRepo.update(noteId, {
-            content: transcribed.transcriptionText,
-            transcriptionStatus: 'completed',
-            transcriptionText: transcribed.transcriptionText,
-            audioDurationSeconds: durationSeconds,
+            content: transcribed.transcriptionText, transcriptionStatus: 'completed',
+            transcriptionText: transcribed.transcriptionText, audioDurationSeconds: durationSeconds,
           });
-          // Refresh usage counter
           this.audioApi.getUsage().subscribe((u) => this.transcriptionUsage.set(u));
         },
-        error: (err) => {
-          console.warn('[AudioCapture] Groq transcription failed:', err);
-          this.notesRepo.update(noteId, { transcriptionStatus: 'failed' });
-        },
+        error: () => this.notesRepo.update(noteId, { transcriptionStatus: 'failed' }),
       });
-    } catch (err) {
-      console.warn('[AudioCapture] Sync before transcription failed:', err);
+    } catch {
       this.notesRepo.update(noteId, { transcriptionStatus: 'failed' });
     }
   }
 
-  openCanvas(): void {
-    this.router.navigate(['/app/canvas']);
-  }
+  openCanvas(): void { this.router.navigate(['/app/canvas']); }
 }

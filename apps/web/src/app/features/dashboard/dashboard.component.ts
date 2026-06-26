@@ -5,15 +5,9 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { MatCardModule } from '@angular/material/card';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
-import { MatDividerModule } from '@angular/material/divider';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { from } from 'rxjs';
 import type { Note, Task, Project, CanvasSession } from '@overthinking/domain';
 import { NotesRepository } from '../../data-access/repositories/notes.repository';
 import { TasksApiService } from '../../data-access/api-clients/tasks-api.service';
@@ -28,179 +22,143 @@ import { db } from '../../data-access/local-db/db';
   selector: 'app-dashboard',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    CommonModule,
-    RouterLink,
-    MatCardModule,
-    MatButtonModule,
-    MatIconModule,
-    MatDividerModule,
-    MatProgressSpinnerModule,
-    CaptureComponent,
-  ],
+  imports: [DatePipe, RouterLink, CaptureComponent],
   template: `
-    <div class="dashboard-container">
-      <!-- Offline/Sync Banner -->
+    <div class="page">
       @if (!isOnline()) {
-        <div class="sync-banner offline">
-          <mat-icon>cloud_off</mat-icon>
-          <span>You're offline — all changes are saved locally</span>
+        <div class="banner banner-offline">
+          <span class="material-symbols-outlined" style="font-size:16px">cloud_off</span>
+          You're offline — all changes are saved locally
         </div>
       } @else if (syncStatus() === 'error') {
-        <div class="sync-banner error">
-          <mat-icon>warning</mat-icon>
-          <span>Sync error — some changes may not be saved to the cloud</span>
+        <div class="banner banner-error">
+          <span class="material-symbols-outlined" style="font-size:16px">warning</span>
+          Sync error — some changes may not be saved to the cloud
         </div>
       }
 
-      <!-- Welcome -->
-      <div class="welcome-section">
-        <h1 class="welcome-title">
-          Good {{ greeting() }},
-          <span class="user-name">{{ (user()?.name ?? 'there').split(' ')[0] }}</span>
-        </h1>
-        <p class="welcome-sub">Here's what's happening today</p>
+      <div class="welcome-block">
+        <div class="welcome-title">Good {{ greeting() }}, <span style="color:var(--accent)">{{ (user()?.name ?? 'there').split(' ')[0] }}</span></div>
+        <div class="welcome-sub">Here's what's happening today</div>
       </div>
 
-      <!-- Quick Capture (full-width inline bar, first element) -->
       <app-capture (saved)="refreshAll()" />
 
-      <!-- Summary Cards -->
-      <div class="summary-cards">
-        <!-- Card 1: Loose thoughts -->
+      <div class="stat-grid">
         <div class="stat-card" routerLink="/app/inbox">
-          <div class="stat-bg-icon">
-            <mat-icon style="color: var(--ot-primary); font-size: 56px; width: 56px; height: 56px; opacity: 0.12;">lightbulb</mat-icon>
-          </div>
-          <span class="stat-number" style="color: var(--ot-primary);">{{ looseNotesCount() }}</span>
+          <span class="stat-number" style="color:var(--accent)">{{ looseNotesCount() }}</span>
           <span class="stat-label">Loose thoughts</span>
+          <span class="material-symbols-outlined stat-bg-icon">lightbulb</span>
         </div>
-
-        <!-- Card 2: Tasks in progress -->
         <div class="stat-card" routerLink="/app/tasks">
-          <div class="stat-bg-icon">
-            <mat-icon style="color: var(--ot-tertiary); font-size: 56px; width: 56px; height: 56px; opacity: 0.12;">task_alt</mat-icon>
-          </div>
-          <span class="stat-number" style="color: var(--ot-tertiary);">{{ doingTasksCount() }}</span>
+          <span class="stat-number" style="color:var(--green)">{{ doingTasksCount() }}</span>
           <span class="stat-label">Tasks in progress</span>
+          <span class="material-symbols-outlined stat-bg-icon">task_alt</span>
         </div>
-
-        <!-- Card 3: Pending audio -->
         <div class="stat-card" routerLink="/app/inbox">
-          <div class="stat-bg-icon">
-            <mat-icon style="color: #cba6f7; font-size: 56px; width: 56px; height: 56px; opacity: 0.12;">graphic_eq</mat-icon>
-          </div>
-          <span class="stat-number">{{ pendingAudioCount() }}</span>
+          <span class="stat-number" style="color:var(--purple)">{{ pendingAudioCount() }}</span>
           <span class="stat-label">Pending audio</span>
+          <span class="material-symbols-outlined stat-bg-icon">graphic_eq</span>
         </div>
       </div>
 
       <div class="content-grid">
-        <!-- Today's Tasks -->
-        <section class="section">
-          <div class="section-header">
-            <h2>Today's Tasks</h2>
-            <a mat-button routerLink="/app/tasks">View All</a>
+        <section class="dash-section">
+          <div class="section-head">
+            <span class="section-title">Today's Tasks</span>
+            <a class="btn btn-ghost btn-xs" routerLink="/app/tasks">View all</a>
           </div>
           @if (todayTasks().length === 0) {
-            <div class="empty-section">
-              <mat-icon>celebration</mat-icon>
-              <p>No tasks due today</p>
+            <div class="empty-state" style="padding:20px">
+              <span class="material-symbols-outlined empty-icon" style="font-size:28px">celebration</span>
+              <span class="empty-text">No tasks due today</span>
             </div>
           } @else {
-            <div class="task-list">
+            <div class="item-list">
               @for (task of todayTasks(); track task.id) {
-                <div class="task-row">
-                  <span class="priority-dot priority-{{ task.priority }}"></span>
-                  <span class="task-name">{{ task.title }}</span>
-                  <span class="status-badge status-{{ task.status }}">{{ task.status }}</span>
+                <div class="list-row">
+                  <span class="priority-dot pd-{{ task.priority }}"></span>
+                  <span class="list-name">{{ task.title }}</span>
+                  <span class="badge badge-xs status-{{ task.status }}">{{ task.status }}</span>
                 </div>
               }
             </div>
           }
         </section>
 
-        <!-- Loose Thoughts -->
-        <section class="section">
-          <div class="section-header">
-            <h2>Loose Thoughts</h2>
-            <a mat-button routerLink="/app/inbox">View All</a>
+        <section class="dash-section">
+          <div class="section-head">
+            <span class="section-title">Loose Thoughts</span>
+            <a class="btn btn-ghost btn-xs" routerLink="/app/inbox">View all</a>
           </div>
           @if (recentNotes().length === 0) {
-            <div class="empty-section">
-              <mat-icon>notes</mat-icon>
-              <p>No loose notes</p>
+            <div class="empty-state" style="padding:20px">
+              <span class="material-symbols-outlined empty-icon" style="font-size:28px">notes</span>
+              <span class="empty-text">No loose notes</span>
             </div>
           } @else {
-            <div class="notes-list">
+            <div class="item-list">
               @for (note of recentNotes(); track note.id) {
-                <div class="note-row">
-                  <span class="type-dot type-{{ note.type }}"></span>
-                  <div class="note-content">
-                    @if (note.title) {
-                      <strong>{{ note.title }}</strong>
-                    }
-                    <span>{{ note.content.slice(0, 80) }}{{ note.content.length > 80 ? '...' : '' }}</span>
+                <div class="list-row">
+                  <span class="type-dot td-{{ note.type }}"></span>
+                  <div class="note-preview">
+                    @if (note.title) { <strong>{{ note.title }}</strong> }
+                    <span>{{ note.content.slice(0, 70) }}{{ note.content.length > 70 ? '…' : '' }}</span>
                   </div>
-                  <span class="note-date">{{ note.createdAt | date:'h:mm a' }}</span>
+                  <span class="list-time">{{ note.createdAt | date:'h:mm a' }}</span>
                 </div>
               }
             </div>
           }
         </section>
 
-        <!-- Recent Projects -->
-        <section class="section">
-          <div class="section-header">
-            <h2>Recent Projects</h2>
-            <a mat-button routerLink="/app/projects">View all</a>
+        <section class="dash-section">
+          <div class="section-head">
+            <span class="section-title">Recent Projects</span>
+            <a class="btn btn-ghost btn-xs" routerLink="/app/projects">View all</a>
           </div>
           @if (recentProjects().length === 0) {
-            <div class="empty-section">
-              <mat-icon>folder_open</mat-icon>
-              <p>No projects yet</p>
+            <div class="empty-state" style="padding:20px">
+              <span class="material-symbols-outlined empty-icon" style="font-size:28px">folder_open</span>
+              <span class="empty-text">No projects yet</span>
             </div>
           } @else {
-            <div class="projects-list">
+            <div class="item-list">
               @for (project of recentProjects(); track project.id) {
-                <div class="project-row" [routerLink]="['/app/projects', project.id]">
-                  <div class="project-folder-icon">
-                    <mat-icon style="color: var(--ot-primary);">folder_open</mat-icon>
+                <a class="list-row list-row-link" [routerLink]="['/app/projects', project.id]">
+                  <div class="project-icon-wrap">
+                    <span class="material-symbols-outlined" style="font-size:16px;color:var(--accent)">folder_open</span>
                   </div>
-                  <div class="project-info">
-                    <span class="project-name">{{ project.name }}</span>
-                    <span class="project-updated">Updated recently</span>
+                  <div class="project-meta-col">
+                    <span class="list-name">{{ project.name }}</span>
+                    <span class="list-sub">Updated recently</span>
                   </div>
-                  <mat-icon class="project-chevron">chevron_right</mat-icon>
-                </div>
+                  <span class="material-symbols-outlined proj-chevron">chevron_right</span>
+                </a>
               }
             </div>
           }
         </section>
 
-        <!-- Active Canvases -->
-        <section class="section">
-          <div class="section-header">
-            <h2>Active canvases</h2>
-            <a mat-button routerLink="/app/canvas">View all</a>
+        <section class="dash-section">
+          <div class="section-head">
+            <span class="section-title">Active Canvases</span>
+            <a class="btn btn-ghost btn-xs" routerLink="/app/canvas">View all</a>
           </div>
           @if (recentCanvases().length === 0) {
-            <div class="empty-section">
-              <mat-icon>draw</mat-icon>
-              <p>No canvas sessions</p>
+            <div class="empty-state" style="padding:20px">
+              <span class="material-symbols-outlined empty-icon" style="font-size:28px">draw</span>
+              <span class="empty-text">No canvas sessions</span>
             </div>
           } @else {
-            <div class="canvas-grid">
+            <div class="canvas-mini-grid">
               @for (canvas of recentCanvases(); track canvas.id) {
-                <div class="canvas-thumb" [routerLink]="['/app/canvas', canvas.id]">
-                  <div class="canvas-preview">
-                    <mat-icon>draw</mat-icon>
+                <a class="canvas-mini-card card card-hover" [routerLink]="['/app/canvas', canvas.id]">
+                  <div class="canvas-mini-thumb">
+                    <span class="material-symbols-outlined" style="font-size:20px;opacity:0.18;color:var(--text-2)">draw</span>
                   </div>
-                  <div class="canvas-footer">
-                    <span class="canvas-name">{{ canvas.name }}</span>
-                    <mat-icon class="canvas-draw-icon" style="color: var(--ot-primary); font-size: 16px; width: 16px; height: 16px;">draw</mat-icon>
-                  </div>
-                </div>
+                  <span class="canvas-mini-name">{{ canvas.name }}</span>
+                </a>
               }
             </div>
           }
@@ -208,83 +166,66 @@ import { db } from '../../data-access/local-db/db';
       </div>
     </div>
   `,
-  styles: [
-    `
-    .dashboard-container {
-      max-width: 1100px;
-      margin: 0 auto;
-      color: var(--ot-on-surface);
-      font-family: var(--ot-font);
-    }
-
-    .sync-banner {
+  styles: [`
+    .banner {
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 10px 16px;
-      border-radius: 8px;
-      margin-bottom: 20px;
+      padding: 10px 14px;
+      border-radius: var(--r-sm);
+      margin-bottom: 16px;
       font-size: 13px;
     }
 
-    .sync-banner.offline { background: rgba(107, 114, 128, 0.2); color: #9ca3af; }
-    .sync-banner.error { background: rgba(239, 68, 68, 0.1); color: #f87171; }
+    .banner-offline { background: color-mix(in oklch, var(--text-3) 12%, transparent); color: var(--text-3); }
+    .banner-error   { background: color-mix(in oklch, var(--red) 12%, transparent); color: var(--red); }
 
-    .welcome-section { margin-bottom: 24px; }
-
-    .welcome-title {
-      margin: 0 0 4px;
-      font-size: 30px;
-      font-weight: 700;
+    .welcome-block {
+      margin-bottom: 20px;
     }
 
-    .user-name { color: var(--ot-primary); }
+    .welcome-title {
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
 
     .welcome-sub {
-      margin: 0;
-      opacity: 0.6;
-      font-size: 14px;
+      font-size: 13.5px;
+      color: var(--text-3);
+      margin-top: 4px;
     }
 
     app-capture {
       display: block;
-      margin-bottom: 32px;
+      margin-bottom: 24px;
     }
 
-    /* Stat cards */
-    .summary-cards {
+    .stat-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 16px;
-      margin-bottom: 32px;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
     }
 
     .stat-card {
       position: relative;
       overflow: hidden;
-      background: var(--ot-surface-container);
-      border: 1px solid var(--ot-outline-variant);
-      border-radius: 12px;
-      padding: 20px;
-      height: 128px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 18px 16px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      gap: 6px;
       cursor: pointer;
-      transition: background 0.2s;
-    }
+      transition: background var(--t), box-shadow var(--t);
 
-    .stat-card:hover { background: var(--ot-surface-container-high); }
-
-    .stat-bg-icon {
-      position: absolute;
-      top: 0;
-      right: 0;
-      padding: 12px;
+      &:hover { background: var(--surface-2); box-shadow: var(--sh-sm); }
     }
 
     .stat-number {
-      font-size: 36px;
+      font-size: 34px;
       font-weight: 700;
       line-height: 1;
       position: relative;
@@ -292,213 +233,207 @@ import { db } from '../../data-access/local-db/db';
     }
 
     .stat-label {
-      font-size: 13px;
-      opacity: 0.6;
+      font-size: 12px;
+      color: var(--text-3);
       position: relative;
       z-index: 1;
+    }
+
+    .stat-bg-icon {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      font-size: 48px;
+      opacity: 0.07;
+      color: var(--text);
     }
 
     .content-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 24px;
+      gap: 20px;
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 640px) {
       .content-grid { grid-template-columns: 1fr; }
     }
 
-    .section {
-      background: transparent;
-      border: 0;
-      border-radius: 12px;
-      padding: 0;
+    .dash-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      overflow: hidden;
     }
 
-    .section-header {
+    .section-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .section-header h2 {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 600;
-    }
-
-    .empty-section {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 24px;
-      opacity: 0.3;
-      gap: 8px;
+    .section-title {
       font-size: 13px;
+      font-weight: 600;
+      color: var(--text-2);
     }
 
-    .task-list, .notes-list, .projects-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .item-list { display: flex; flex-direction: column; }
 
-    .task-row, .note-row, .project-row {
+    .list-row {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 8px;
-      border-radius: 6px;
-      background: var(--ot-surface-container-lowest);
-      border: 1px solid var(--ot-outline-variant);
+      gap: 9px;
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border);
+      transition: background var(--t);
+
+      &:last-child { border-bottom: none; }
+      &:hover { background: var(--surface-2); }
     }
 
-    .project-row { cursor: pointer; transition: background 0.2s; }
-    .project-row:hover { background: var(--ot-surface-container); }
-    .project-row:hover .project-chevron { opacity: 1; }
+    .list-row-link {
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
 
-    .project-folder-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 8px;
-      background: rgba(167, 139, 250, 0.1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .project-info {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .project-name { font-size: 13px; font-weight: 500; }
-    .project-updated { font-size: 11px; opacity: 0.5; }
-
-    .project-chevron {
-      opacity: 0;
-      transition: opacity 0.2s;
-      color: var(--ot-on-surface-variant);
+      &:hover .proj-chevron { opacity: 1; }
     }
 
     .priority-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       flex-shrink: 0;
     }
 
-    .priority-dot.priority-urgent { background: #ef4444; }
-    .priority-dot.priority-high { background: #f97316; }
-    .priority-dot.priority-medium { background: #eab308; }
-    .priority-dot.priority-low { background: #6b7280; }
-
-    .task-name { flex: 1; font-size: 13px; }
+    .pd-urgent { background: var(--red); }
+    .pd-high   { background: var(--orange); }
+    .pd-medium { background: oklch(0.75 0.13 85); }
+    .pd-low    { background: var(--border-2); }
 
     .type-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       flex-shrink: 0;
     }
 
-    .type-dot.type-note { background: #818cf8; }
-    .type-dot.type-idea { background: #fbbf24; }
-    .type-dot.type-todo { background: #4ade80; }
+    .td-note  { background: var(--accent); }
+    .td-idea  { background: var(--orange); }
+    .td-todo  { background: var(--green); }
 
-    .note-content {
+    .list-name {
+      flex: 1;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .list-sub { font-size: 11.5px; color: var(--text-3); }
+    .list-time { font-size: 11px; color: var(--text-3); white-space: nowrap; }
+
+    .badge-xs {
+      font-size: 10px !important;
+      padding: 2px 6px !important;
+    }
+
+    .status-todo    { background: color-mix(in oklch, var(--accent) 15%, transparent); color: var(--accent); }
+    .status-doing   { background: color-mix(in oklch, var(--green) 15%, transparent); color: var(--green); }
+    .status-done    { background: color-mix(in oklch, var(--text-3) 12%, transparent); color: var(--text-3); }
+    .status-backlog { background: color-mix(in oklch, var(--text-3) 10%, transparent); color: var(--text-3); }
+    .status-review  { background: color-mix(in oklch, var(--orange) 15%, transparent); color: var(--orange); }
+
+    .note-preview {
       flex: 1;
       display: flex;
       flex-direction: column;
       gap: 1px;
       font-size: 12px;
+      min-width: 0;
       overflow: hidden;
+
+      strong {
+        font-size: 12.5px;
+        font-weight: 600;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      span {
+        color: var(--text-3);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
     }
 
-    .note-date {
-      font-size: 10px;
-      opacity: 0.4;
-      white-space: nowrap;
-    }
-
-    .status-badge {
-      font-size: 10px;
-      font-weight: 600;
-      padding: 2px 6px;
-      border-radius: 8px;
-      text-transform: uppercase;
-    }
-
-    .status-todo { background: rgba(99, 102, 241, 0.2); color: #818cf8; }
-    .status-doing { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
-    .status-done { background: rgba(107, 114, 128, 0.15); color: #9ca3af; }
-    .status-backlog { background: rgba(107, 114, 128, 0.2); color: #9ca3af; }
-    .status-review { background: rgba(249, 115, 22, 0.2); color: #fb923c; }
-    .status-active { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
-    .status-paused { background: rgba(234, 179, 8, 0.2); color: #fbbf24; }
-    .status-completed { background: rgba(99, 102, 241, 0.2); color: #818cf8; }
-
-    /* Canvas grid */
-    .canvas-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .canvas-thumb {
-      background: var(--ot-surface-container);
-      border: 1px solid var(--ot-outline-variant);
-      border-radius: 8px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: background 0.2s;
-      aspect-ratio: 4/3;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      position: relative;
-    }
-
-    .canvas-thumb:hover { background: var(--ot-surface-container-high); }
-
-    .canvas-preview {
-      position: absolute;
-      inset: 0;
+    .project-icon-wrap {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--r-sm);
+      background: color-mix(in oklch, var(--accent) 10%, transparent);
       display: flex;
       align-items: center;
       justify-content: center;
-      opacity: 0.08;
+      flex-shrink: 0;
     }
 
-    .canvas-preview mat-icon {
-      font-size: 48px;
-      width: 48px;
-      height: 48px;
+    .project-meta-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
     }
 
-    .canvas-footer {
-      position: relative;
-      z-index: 1;
-      padding: 8px 10px;
+    .proj-chevron {
+      font-size: 14px;
+      color: var(--text-3);
+      flex-shrink: 0;
+      opacity: 0;
+      transition: opacity var(--t);
+    }
+
+    .canvas-mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 10px 12px;
+    }
+
+    .canvas-mini-card {
+      overflow: hidden;
+      padding: 0;
+      text-decoration: none;
+    }
+
+    .canvas-mini-thumb {
+      height: 56px;
+      background: var(--surface-3);
+      background-image: radial-gradient(circle, var(--border) 1px, transparent 1px);
+      background-size: 14px 14px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      background: linear-gradient(to top, rgba(0,0,0,0.4), transparent);
+      justify-content: center;
     }
 
-    .canvas-name {
-      font-size: 12px;
+    .canvas-mini-name {
+      display: block;
+      padding: 5px 8px;
+      font-size: 11.5px;
       font-weight: 500;
-      white-space: nowrap;
+      color: var(--text);
       overflow: hidden;
       text-overflow: ellipsis;
+      white-space: nowrap;
     }
-  `,
-  ],
+  `],
 })
 export class DashboardComponent implements OnInit {
   private readonly notesRepo = inject(NotesRepository);
@@ -517,7 +452,6 @@ export class DashboardComponent implements OnInit {
   readonly allProjects = signal<Project[]>([]);
   readonly recentCanvases = signal<CanvasSession[]>([]);
 
-  // Stat card counts from Dexie
   readonly looseNotesCount = signal(0);
   readonly doingTasksCount = signal(0);
   readonly pendingAudioCount = signal(0);
@@ -551,14 +485,11 @@ export class DashboardComponent implements OnInit {
     return 'evening';
   }
 
-  ngOnInit(): void {
-    this.refreshAll();
-  }
+  ngOnInit(): void { this.refreshAll(); }
 
   async refreshAll(): Promise<void> {
     const userId = this.authService.currentUser()?.id ?? 'local';
 
-    // Stat card counts from Dexie
     const [looseCount, doingCount, pendingAudio] = await Promise.all([
       db.notes.where('status').equals('loose').count(),
       db.tasks.where('status').equals('doing').count(),
@@ -568,42 +499,23 @@ export class DashboardComponent implements OnInit {
     this.doingTasksCount.set(doingCount);
     this.pendingAudioCount.set(pendingAudio);
 
-    // Load loose notes for the section list
     const notes = await this.notesRepo.getByStatus(userId, 'loose');
-    this.looseNotes.set(
-      notes.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()),
-    );
+    this.looseNotes.set(notes.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()));
 
-    // Load canvas sessions from Dexie, fallback to API
-    const canvasSessions = await db.canvasSessions
-      .where('userId')
-      .equals(userId)
-      .toArray();
-
+    const canvasSessions = await db.canvasSessions.where('userId').equals(userId).toArray();
     if (canvasSessions.length > 0) {
-      const sorted = canvasSessions
-        .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime())
-        .slice(0, 4);
-      this.recentCanvases.set(sorted);
+      this.recentCanvases.set(
+        canvasSessions.sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()).slice(0, 4)
+      );
     } else {
-      // Fallback to API
       this.canvasApi.getAll().subscribe({
-        next: (sessions) => {
-          const sorted = sessions
-            .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime())
-            .slice(0, 4);
-          this.recentCanvases.set(sorted);
-        },
+        next: (sessions) => this.recentCanvases.set(
+          sessions.sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()).slice(0, 4)
+        ),
       });
     }
 
-    // Load from API (graceful fallback)
-    this.tasksApi.getAll().subscribe({
-      next: (tasks) => this.allTasks.set(tasks),
-    });
-
-    this.projectsApi.getAll().subscribe({
-      next: (projects) => this.allProjects.set(projects),
-    });
+    this.tasksApi.getAll().subscribe({ next: (tasks) => this.allTasks.set(tasks) });
+    this.projectsApi.getAll().subscribe({ next: (projects) => this.allProjects.set(projects) });
   }
 }

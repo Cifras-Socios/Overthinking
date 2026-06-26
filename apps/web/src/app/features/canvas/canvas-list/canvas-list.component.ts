@@ -5,12 +5,8 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { DatePipe } from '@angular/common';
 import { Router } from '@angular/router';
-import { MatCardModule } from '@angular/material/card';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import type { CanvasSession } from '@overthinking/domain';
 import { db } from '../../../data-access/local-db/db';
 import { AuthService } from '../../../core/auth/auth.service';
@@ -19,145 +15,108 @@ import { AuthService } from '../../../core/auth/auth.service';
   selector: 'app-canvas-list',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    CommonModule,
-    MatCardModule,
-    MatButtonModule,
-    MatIconModule,
-    MatProgressSpinnerModule,
-  ],
+  imports: [DatePipe],
   template: `
-    <div class="canvas-list-container">
+    <div class="page">
       <div class="page-header">
-        <div class="page-title">
-          <mat-icon>draw</mat-icon>
-          <h1>Canvas</h1>
+        <div>
+          <div class="page-title">Canvas</div>
+          <div class="page-subtitle">{{ sessions().length }} sessions</div>
         </div>
-        <button mat-raised-button color="primary" (click)="createSession()">
-          <mat-icon>add</mat-icon>
-          New Canvas
-        </button>
+        <div class="page-actions">
+          <button class="btn btn-primary" (click)="createSession()">
+            <span class="material-symbols-outlined" style="font-size:16px">add</span>
+            New Canvas
+          </button>
+        </div>
       </div>
 
       @if (loading()) {
-        <div class="loading-state">
-          <mat-progress-spinner diameter="48" mode="indeterminate" />
+        <div class="empty-state">
+          <span class="material-symbols-outlined empty-icon" style="animation:spin 0.7s linear infinite">progress_activity</span>
         </div>
       } @else if (sessions().length === 0) {
         <div class="empty-state">
-          <mat-icon class="empty-icon">draw</mat-icon>
-          <h3>No canvas sessions</h3>
-          <p>Start drawing by creating a new canvas</p>
-          <button mat-raised-button color="primary" (click)="createSession()">
-            <mat-icon>add</mat-icon>
+          <span class="material-symbols-outlined empty-icon">draw</span>
+          <div class="empty-title">No canvas sessions</div>
+          <div class="empty-text">Start drawing by creating a new canvas</div>
+          <button class="btn btn-primary" style="margin-top:12px" (click)="createSession()">
+            <span class="material-symbols-outlined" style="font-size:16px">add</span>
             Create Canvas
           </button>
         </div>
       } @else {
-        <div class="sessions-grid">
+        <div class="canvas-grid">
           @for (session of sessions(); track session.id) {
-            <mat-card
-              appearance="outlined"
-              class="session-card"
-              (click)="openSession(session)"
-              style="cursor: pointer;"
-            >
-              <div class="session-thumbnail">
-                <mat-icon>draw</mat-icon>
+            <div class="canvas-card card card-hover" (click)="openSession(session)">
+              <div class="canvas-thumb">
+                <span class="material-symbols-outlined" style="font-size:32px;opacity:0.18;color:var(--text-2)">draw</span>
               </div>
-              <mat-card-content>
-                <h3 class="session-name">{{ session.name }}</h3>
+              <div class="canvas-info">
+                <span class="canvas-name">{{ session.name }}</span>
                 @if (session.description) {
-                  <p class="session-desc">{{ session.description }}</p>
+                  <span class="canvas-desc">{{ session.description }}</span>
                 }
-                <p class="session-date">Updated {{ session.updatedAt | date:'MMM d, yyyy' }}</p>
-              </mat-card-content>
-            </mat-card>
+                <span class="canvas-date">{{ session.updatedAt | date:'MMM d, yyyy' }}</span>
+              </div>
+            </div>
           }
         </div>
       }
     </div>
   `,
-  styles: [
-    `
-    .canvas-list-container {
-      max-width: 1024px;
-      margin: 0 auto;
-      color: var(--ot-on-surface);
-      font-family: var(--ot-font);
-    }
-
-    .page-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 32px;
-    }
-
-    .page-title {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .page-title h1 { margin: 0; font-size: 24px; font-weight: 700; }
-    .page-title mat-icon { font-size: 28px; width: 28px; height: 28px; color: var(--ot-primary); }
-
-    .loading-state, .empty-state {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 64px;
-      gap: 16px;
-      text-align: center;
-      color: var(--ot-on-surface-variant);
-    }
-
-    .empty-icon { font-size: 64px; width: 64px; height: 64px; opacity: 0.3; }
-
-    .sessions-grid {
+  styles: [`
+    .canvas-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 16px;
+      gap: 14px;
     }
 
-    .session-card {
-      border-radius: 8px !important;
+    .canvas-card {
       overflow: hidden;
-      background: var(--ot-surface-container) !important;
-      border-color: var(--ot-outline-variant) !important;
-      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+      padding: 0;
     }
 
-    .session-card:hover {
-      transform: translateY(-3px);
-      background: var(--ot-surface-container-high) !important;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3) !important;
-    }
-
-    .session-thumbnail {
-      height: 140px;
-      background-color: #050507;
-      background-image: radial-gradient(circle, var(--ot-outline-variant) 1px, transparent 1px);
-      background-size: 22px 22px;
+    .canvas-thumb {
+      height: 130px;
+      background: var(--surface-3);
+      background-image: radial-gradient(circle, var(--border) 1px, transparent 1px);
+      background-size: 20px 20px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .session-thumbnail mat-icon {
-      font-size: 48px;
-      width: 48px;
-      height: 48px;
-      opacity: 0.2;
+    .canvas-info {
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
     }
 
-    mat-card-content { padding: 12px 16px 16px !important; }
-    .session-name { margin: 0 0 4px; font-size: 15px; font-weight: 600; }
-    .session-desc { margin: 0 0 4px; font-size: 12px; color: var(--ot-on-surface-variant); }
-    .session-date { margin: 0; font-size: 11px; color: var(--ot-secondary); }
-  `,
-  ],
+    .canvas-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .canvas-desc {
+      font-size: 12px;
+      color: var(--text-3);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .canvas-date {
+      font-size: 11.5px;
+      color: var(--text-3);
+      margin-top: 2px;
+    }
+  `],
 })
 export class CanvasListComponent implements OnInit {
   private readonly router = inject(Router);
@@ -168,16 +127,8 @@ export class CanvasListComponent implements OnInit {
 
   async ngOnInit(): Promise<void> {
     const userId = this.authService.currentUser()?.id ?? 'local';
-    const sessions = await db.canvasSessions
-      .where('userId')
-      .equals(userId)
-      .toArray();
-    this.sessions.set(
-      sessions.sort(
-        (a, b) =>
-          new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime(),
-      ),
-    );
+    const sessions = await db.canvasSessions.where('userId').equals(userId).toArray();
+    this.sessions.set(sessions.sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()));
     this.loading.set(false);
   }
 
@@ -196,7 +147,6 @@ export class CanvasListComponent implements OnInit {
       createdAt: now,
       updatedAt: now,
     };
-
     await db.canvasSessions.add(session);
     this.router.navigate(['/app/canvas', session.id]);
   }

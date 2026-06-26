@@ -4,7 +4,6 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import {
   FormBuilder,
   FormGroup,
@@ -12,8 +11,6 @@ import {
   Validators,
 } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { MatIconModule } from '@angular/material/icon';
 import { AuthService } from '../../../core/auth/auth.service';
 
 @Component({
@@ -21,18 +18,15 @@ import { AuthService } from '../../../core/auth/auth.service';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    CommonModule,
     ReactiveFormsModule,
     RouterLink,
-    MatProgressSpinnerModule,
-    MatIconModule,
   ],
   template: `
     <div class="auth-container">
       <div class="auth-card">
         <!-- Brand -->
         <div class="brand">
-          <mat-icon class="brand-icon">cloud_sync</mat-icon>
+          <span class="material-symbols-outlined brand-icon">cloud_sync</span>
           <span class="brand-name">Overthinking</span>
         </div>
         <p class="brand-tagline">Precision in Darkness</p>
@@ -43,7 +37,7 @@ import { AuthService } from '../../../core/auth/auth.service';
           <div class="field-group">
             <label class="field-label">Email</label>
             <div class="input-wrapper">
-              <mat-icon class="input-icon">email</mat-icon>
+              <span class="material-symbols-outlined input-icon">email</span>
               <input
                 class="field-input"
                 type="email"
@@ -64,7 +58,7 @@ import { AuthService } from '../../../core/auth/auth.service';
               <a class="forgot-link" href="#" (click)="$event.preventDefault()">Forgot password?</a>
             </div>
             <div class="input-wrapper">
-              <mat-icon class="input-icon">lock</mat-icon>
+              <span class="material-symbols-outlined input-icon">lock</span>
               <input
                 class="field-input"
                 [type]="showPassword() ? 'text' : 'password'"
@@ -76,14 +70,14 @@ import { AuthService } from '../../../core/auth/auth.service';
                 class="toggle-visibility"
                 (click)="showPassword.set(!showPassword())"
               >
-                <mat-icon>{{ showPassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+                <span class="material-symbols-outlined" style="font-size:18px">{{ showPassword() ? 'visibility_off' : 'visibility' }}</span>
               </button>
             </div>
           </div>
 
           @if (errorMessage()) {
             <div class="error-banner">
-              <mat-icon>error_outline</mat-icon>
+              <span class="material-symbols-outlined" style="font-size:18px;flex-shrink:0">error_outline</span>
               <span>{{ errorMessage() }}</span>
             </div>
           }
@@ -94,7 +88,7 @@ import { AuthService } from '../../../core/auth/auth.service';
             [disabled]="loading() || form.invalid"
           >
             @if (loading()) {
-              <mat-progress-spinner diameter="20" mode="indeterminate" />
+              <span class="material-symbols-outlined" style="animation:spin 0.6s linear infinite;font-size:20px">progress_activity</span>
             } @else {
               Login
             }
@@ -109,7 +103,7 @@ import { AuthService } from '../../../core/auth/auth.service';
 
       <div class="offline-notice">
         <div class="notice-icon-wrap">
-          <mat-icon class="notice-icon">info</mat-icon>
+          <span class="material-symbols-outlined notice-icon">info</span>
         </div>
         <span>You need internet connection to login for the first time.</span>
       </div>
@@ -155,9 +149,6 @@ import { AuthService } from '../../../core/auth/auth.service';
 
     .brand-icon {
       font-size: 32px;
-      width: 32px;
-      height: 32px;
-      line-height: 1;
       color: var(--ot-primary);
     }
 
@@ -229,9 +220,6 @@ import { AuthService } from '../../../core/auth/auth.service';
 
     .input-icon {
       font-size: 18px;
-      width: 18px;
-      height: 18px;
-      line-height: 1;
       color: var(--ot-outline);
       flex-shrink: 0;
     }
@@ -261,12 +249,6 @@ import { AuthService } from '../../../core/auth/auth.service';
       flex-shrink: 0;
     }
 
-    .toggle-visibility mat-icon {
-      font-size: 18px;
-      width: 18px;
-      height: 18px;
-    }
-
     .field-error {
       font-size: 11px;
       color: var(--ot-error);
@@ -282,13 +264,6 @@ import { AuthService } from '../../../core/auth/auth.service';
       border-radius: 8px;
       color: var(--ot-error);
       font-size: 13px;
-    }
-
-    .error-banner mat-icon {
-      font-size: 18px;
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
     }
 
     /* Submit button */
@@ -366,8 +341,6 @@ import { AuthService } from '../../../core/auth/auth.service';
 
     .notice-icon {
       font-size: 16px;
-      width: 16px;
-      height: 16px;
       color: var(--ot-tertiary-fixed);
     }
   `,

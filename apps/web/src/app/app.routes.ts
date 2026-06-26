@@ -121,6 +121,30 @@ export const routes: Routes = [
           ),
         canActivate: [authGuard],
       },
+      {
+        path: 'archive',
+        loadComponent: () =>
+          import('./features/archive/archive.component').then(
+            (m) => m.ArchiveComponent,
+          ),
+        canActivate: [authGuard],
+      },
+      {
+        path: 'search',
+        loadComponent: () =>
+          import('./features/search/search.component').then(
+            (m) => m.SearchComponent,
+          ),
+        canActivate: [authGuard],
+      },
+      {
+        path: 'insights',
+        loadComponent: () =>
+          import('./features/insights/insights.component').then(
+            (m) => m.InsightsComponent,
+          ),
+        canActivate: [authGuard],
+      },
     ],
   },
 ];
