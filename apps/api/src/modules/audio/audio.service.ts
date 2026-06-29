@@ -4,7 +4,13 @@ import { PrismaService } from '../prisma/prisma.service';
 const GROQ_MODEL = 'whisper-large-v3-turbo';
 
 function planTranscriptionLimit(plan: string): number {
-  return plan === 'premium' ? 3600 : 0;
+  switch (plan) {
+    case 'premium':
+      return 3600; // 60 horas para premium
+    case 'free':
+    default:
+      return 60; // 60 minutos para free
+  }
 }
 
 @Injectable()
