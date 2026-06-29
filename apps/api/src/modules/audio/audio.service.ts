@@ -1,8 +1,9 @@
 import { Injectable, Logger, NotFoundException, BadRequestException, ForbiddenException } from '@nestjs/common';
+import { InjectQueue } from '@nestjs/bull';
+import { Queue } from 'bull';
 import { PrismaService } from '../prisma/prisma.service';
 import { fileTypeFromBuffer } from 'file-type';
 
-const GROQ_MODEL = 'whisper-large-v3-turbo';
 const MAX_AUDIO_SIZE_MB = 20; // 20MB max size
 const MAX_AUDIO_DURATION_SECONDS = 60 * 60; // 1 hour max
 const ALLOWED_MIME_TYPES = new Set([
@@ -29,7 +30,10 @@ function planTranscriptionLimit(plan: string): number {
 export class AudioService {
   private readonly logger = new Logger(AudioService.name);
 
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    @InjectQueue('audio-transcription') private readonly audioQueue: Queue,
+  ) {}
 
   async uploadAudio(userId: string, noteId: string, audioPath: string) {
     const note = await this.prisma.note.findFirst({ where: { id: noteId, userId } });
@@ -111,62 +115,31 @@ export class AudioService {
       );
     }
 
-    await this.prisma.note.update({
+    // Mark note as pending
+    const updatedNote = await this.prisma.note.update({
       where: { id: noteId },
       data: { transcriptionStatus: 'pending', version: { increment: 1 } },
     });
 
-    try {
-      const transcript = await this.callGroq(audioBase64, finalMimeType);
-
-      return this.prisma.note.update({
-        where: { id: noteId },
-        data: {
-          transcriptionText: transcript,
-          transcriptionStatus: 'completed',
-          content: transcript,
-          audioDurationSeconds: durationSeconds,
-          version: { increment: 1 },
+    // Add job to queue with retries
+    await this.audioQueue.add(
+      {
+        noteId,
+        audioBase64,
+        mimeType: finalMimeType,
+        durationSeconds,
+      },
+      {
+        attempts: 3,
+        backoff: {
+          type: 'exponential',
+          delay: 1000,
         },
-      });
-    } catch (err) {
-      this.logger.error('Groq transcription failed', err);
+      },
+    );
 
-      await this.prisma.note.update({
-        where: { id: noteId },
-        data: { transcriptionStatus: 'failed', version: { increment: 1 } },
-      });
+    this.logger.log(`Queued transcription job for noteId=${noteId}`);
 
-      throw err;
-    }
-  }
-
-  private async callGroq(audioBase64: string, mimeType: string): Promise<string> {
-    const apiKey = process.env.GROQ_API_KEY;
-    if (!apiKey) throw new Error('GROQ_API_KEY not configured');
-
-    const audioBuffer = Buffer.from(audioBase64, 'base64');
-    const ext = mimeType.split('/')[1]?.split(';')[0] ?? 'webm';
-
-    const formData = new FormData();
-    formData.append('file', new Blob([audioBuffer], { type: mimeType }), `audio.${ext}`);
-    formData.append('model', GROQ_MODEL);
-    formData.append('language', 'pt');
-
-    const response = await fetch('https://api.groq.com/openai/v1/audio/transcriptions', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${apiKey}` },
-      body: formData,
-    });
-
-    if (!response.ok) {
-      const err = await response.text();
-      throw new Error(`Groq API error ${response.status}: ${err}`);
-    }
-
-    const data = await response.json() as { text: string };
-    if (!data.text) throw new Error('Groq returned empty transcription');
-
-    return data.text.trim();
+    return updatedNote;
   }
 }

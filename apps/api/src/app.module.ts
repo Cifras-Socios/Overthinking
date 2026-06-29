@@ -3,6 +3,7 @@ import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
 import { CacheModule } from '@nestjs/cache-manager';
+import { BullModule } from '@nestjs/bull';
 import { redisStore } from 'cache-manager-redis-yet';
 import { TerminusModule } from '@nestjs/terminus';
 import { z } from 'zod';
@@ -47,6 +48,15 @@ const envSchema = z.object({
     ConfigModule.forRoot({ 
       isGlobal: true,
       validate: (config) => envSchema.parse(config),
+    }),
+    BullModule.forRootAsync({
+      useFactory: (configService: ConfigService) => ({
+        redis: {
+          host: new URL(configService.getOrThrow('REDIS_URL')).hostname,
+          port: parseInt(new URL(configService.getOrThrow('REDIS_URL')).port || '6379', 10),
+        },
+      }),
+      inject: [ConfigService],
     }),
     ThrottlerModule.forRoot([{
       ttl: 60,
