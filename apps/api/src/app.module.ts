@@ -5,6 +5,7 @@ import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
 import { CacheModule } from '@nestjs/cache-manager';
 import { redisStore } from 'cache-manager-redis-yet';
 import { TerminusModule } from '@nestjs/terminus';
+import { z } from 'zod';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { AuthModule } from './modules/auth/auth.module';
@@ -23,9 +24,30 @@ import { AllExceptionsFilter } from './common/all-exceptions.filter';
 import { LoggingInterceptor } from './common/logging.interceptor';
 import { HealthController } from './common/health.controller';
 
+const envSchema = z.object({
+  NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
+  DATABASE_URL: z.string().url(),
+  REDIS_URL: z.string().url().default('redis://localhost:6379'),
+  JWT_SECRET: z.string().min(32, 'JWT_SECRET must be at least 32 characters long'),
+  JWT_EXPIRES_IN: z.string().default('15m'),
+  JWT_REFRESH_SECRET: z.string().min(32, 'JWT_REFRESH_SECRET must be at least 32 characters long'),
+  JWT_REFRESH_EXPIRES_IN: z.string().default('7d'),
+  GROQ_API_KEY: z.string(),
+  MINIO_ENDPOINT: z.string().url().default('http://localhost:9000'),
+  MINIO_ROOT_USER: z.string(),
+  MINIO_ROOT_PASSWORD: z.string(),
+  MINIO_BUCKET_AUDIO: z.string().default('overthinking-audio'),
+  FRONTEND_URL: z.string().url().default('http://localhost:4200'),
+  ADMIN_URL: z.string().url().default('http://localhost:4201'),
+  ALLOWED_ORIGINS: z.string().optional(),
+});
+
 @Module({
   imports: [
-    ConfigModule.forRoot({ isGlobal: true }),
+    ConfigModule.forRoot({ 
+      isGlobal: true,
+      validate: (config) => envSchema.parse(config),
+    }),
     ThrottlerModule.forRoot([{
       ttl: 60,
       limit: 100,
@@ -34,7 +56,7 @@ import { HealthController } from './common/health.controller';
       isGlobal: true,
       useFactory: async (configService: ConfigService) => ({
         store: await redisStore({
-          url: configService.get('REDIS_URL', 'redis://localhost:6379'),
+          url: configService.getOrThrow('REDIS_URL'),
           ttl: 60 * 1000, // 1 minuto padrão
         }),
       }),
