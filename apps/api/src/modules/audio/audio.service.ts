@@ -1,7 +1,19 @@
 import { Injectable, Logger, NotFoundException, BadRequestException, ForbiddenException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
+import { fileTypeFromBuffer } from 'file-type';
 
 const GROQ_MODEL = 'whisper-large-v3-turbo';
+const MAX_AUDIO_SIZE_MB = 20; // 20MB max size
+const MAX_AUDIO_DURATION_SECONDS = 60 * 60; // 1 hour max
+const ALLOWED_MIME_TYPES = new Set([
+  'audio/mpeg',
+  'audio/wav',
+  'audio/webm',
+  'audio/ogg',
+  'audio/mp4',
+  'audio/x-m4a',
+  'audio/flac',
+]);
 
 function planTranscriptionLimit(plan: string): number {
   switch (plan) {
@@ -60,12 +72,42 @@ export class AudioService {
       throw new ForbiddenException({ code: 'PLAN_LIMIT', resource: 'audio' });
     }
 
+    // Validate audio data
+    const audioBuffer = Buffer.from(audioBase64, 'base64');
+    
+    // 1. Check file size
+    const sizeMB = audioBuffer.length / (1024 * 1024);
+    if (sizeMB > MAX_AUDIO_SIZE_MB) {
+      throw new BadRequestException(`Audio file too large: ${sizeMB.toFixed(2)}MB. Max size is ${MAX_AUDIO_SIZE_MB}MB.`);
+    }
+
+    // 2. Check duration
+    if (durationSeconds <= 0 || durationSeconds > MAX_AUDIO_DURATION_SECONDS) {
+      throw new BadRequestException(`Invalid audio duration: ${durationSeconds}s. Must be between 1s and ${MAX_AUDIO_DURATION_SECONDS / 60}min.`);
+    }
+
+    // 3. Check file type with file-type library
+    const fileType = await fileTypeFromBuffer(audioBuffer);
+    if (!fileType) {
+      throw new BadRequestException('Could not detect valid audio file type.');
+    }
+
+    // 4. Check if MIME type is allowed (merge header MIME and detected MIME)
+    const detectedMime = fileType.mime;
+    if (!ALLOWED_MIME_TYPES.has(detectedMime) && !ALLOWED_MIME_TYPES.has(mimeType)) {
+      throw new BadRequestException(`Invalid audio format: ${detectedMime || mimeType}. Allowed formats: ${Array.from(ALLOWED_MIME_TYPES).join(', ')}.`);
+    }
+
+    // Use detected MIME type if available for better accuracy
+    const finalMimeType = detectedMime || mimeType;
+
     // Check usage limit
     const usage = await this.getTranscriptionUsage(userId, userPlan);
     if (usage.usedSeconds + durationSeconds > limitSeconds) {
       const usedMin = Math.floor(usage.usedSeconds / 60);
+      const limitMin = limitSeconds / 60;
       throw new BadRequestException(
-        `Transcription limit reached: ${usedMin}/60 minutes used. Upgrade plan to transcribe more audio.`,
+        `Transcription limit reached: ${usedMin}/${limitMin} minutes used. Upgrade plan to transcribe more audio.`,
       );
     }
 
@@ -75,7 +117,7 @@ export class AudioService {
     });
 
     try {
-      const transcript = await this.callGroq(audioBase64, mimeType);
+      const transcript = await this.callGroq(audioBase64, finalMimeType);
 
       return this.prisma.note.update({
         where: { id: noteId },
