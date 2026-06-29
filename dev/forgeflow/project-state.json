@@ -1,7 +1,7 @@
 {
   "projectName": "Overthinking",
   "configuredAgents": ["codex", "claude"],
-  "activeAgent": null,
+  "activeAgent": "claude",
   "paths": {
     "docs": "./docs",
     "specs": "./docs/specs",
@@ -17,11 +17,15 @@
     "backend": "NestJS 11 + TypeScript",
     "orm": "Prisma 6 + PostgreSQL 16",
     "validation": "Zod",
-    "queue": "BullMQ + Redis 7 (stub para MVP)",
+    "queue": "BullMQ + Redis 7",
     "storage": "MinIO (dev) / S3 (prod)",
-    "auth": "JWT + Refresh Tokens"
+    "auth": "JWT + Refresh Tokens + Blacklist via Redis",
+    "healthChecks": "@nestjs/terminus",
+    "rateLimiting": "@nestjs/throttler",
+    "caching": "@nestjs/cache-manager + cache-manager-redis-yet",
+    "compression": "compression middleware"
   },
-  "apps": { "web": "apps/web", "api": "apps/api" },
+  "apps": { "web": "apps/web", "api": "apps/api", "admin": "apps/admin" },
   "packages": {
     "domain": "packages/domain",
     "schemas": "packages/schemas",
@@ -39,12 +43,13 @@
       "claude": { "cli": "claude", "commandTemplate": "claude" }
     }
   },
-  "currentPhase": "review",
+  "currentPhase": "hardening",
   "currentImplementationPhase": 12,
   "status": {
     "planning": "completed",
     "implementation": "completed",
-    "review": "in_progress",
+    "review": "completed",
+    "hardening": "in_progress",
     "testing": "pending",
     "handoff": "pending"
   },
@@ -61,9 +66,21 @@
     "sprint3": "completed",
     "sprint4": "completed"
   },
+  "hardeningProgress": {
+    "rateLimiting": "completed",
+    "jwtBlacklist": "completed",
+    "healthChecks": "completed",
+    "compression": "completed",
+    "audioValidation": "completed",
+    "planLimitFix": "completed",
+    "bullMQQueue": "pending",
+    "automatedTests": "pending",
+    "backupStrategy": "pending",
+    "secretsManagement": "pending"
+  },
   "openQuestions": 0,
   "lastRuntimeUsed": "claude",
-  "lastUpdatedBy": "forgeflow",
-  "version": 5,
-  "updatedAt": "2026-05-31T00:00:00.000Z"
+  "lastUpdatedBy": "claude",
+  "version": 6,
+  "updatedAt": "2026-06-29T00:00:00.000Z"
 }
