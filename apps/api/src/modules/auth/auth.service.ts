@@ -1,6 +1,8 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { Inject, Injectable, UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
+import { CACHE_MANAGER } from '@nestjs/cache-manager';
+import { Cache } from 'cache-manager';
 import { User } from '@prisma/client';
 import * as bcryptjs from 'bcryptjs';
 import { LoginDto, RegisterDto } from '@overthinking/schemas';
@@ -22,6 +24,7 @@ export class AuthService {
     private readonly usersService: UsersService,
     private readonly jwtService: JwtService,
     private readonly configService: ConfigService,
+    @Inject(CACHE_MANAGER) private readonly cacheManager: Cache,
   ) {}
 
   private sanitizeUser(user: User): Omit<User, 'passwordHash'> {
@@ -73,6 +76,12 @@ export class AuthService {
     _userId: string,
     refreshToken: string,
   ): Promise<AuthTokens> {
+    // Check if refresh token is blacklisted
+    const isRefreshBlacklisted = await this.cacheManager.get(`blacklist:${refreshToken}`);
+    if (isRefreshBlacklisted) {
+      throw new UnauthorizedException('Invalid or expired refresh token');
+    }
+
     let payload: JwtPayload;
     try {
       payload = await this.jwtService.verifyAsync<JwtPayload>(refreshToken, {
@@ -93,8 +102,31 @@ export class AuthService {
     return this.generateTokens(user);
   }
 
-  logout(_userId: string): void {
-    // For MVP: tokens are stateless; logout is handled client-side.
-    // In a future iteration, we could maintain a token blocklist.
+  async logout(userId: string, accessToken: string, refreshToken: string): Promise<void> {
+    // Calculate TTLs for both tokens
+    let accessTtl = 0;
+    let refreshTtl = 0;
+
+    try {
+      const accessPayload = this.jwtService.decode(accessToken) as { exp: number };
+      accessTtl = accessPayload.exp ? Math.max(0, accessPayload.exp * 1000 - Date.now()) : 0;
+    } catch {}
+
+    try {
+      const refreshPayload = this.jwtService.decode(refreshToken) as { exp: number };
+      refreshTtl = refreshPayload.exp ? Math.max(0, refreshPayload.exp * 1000 - Date.now()) : 0;
+    } catch {}
+
+    // Add both tokens to blacklist
+    if (accessTtl > 0) {
+      await this.cacheManager.set(`blacklist:${accessToken}`, true, accessTtl);
+    }
+    if (refreshTtl > 0) {
+      await this.cacheManager.set(`blacklist:${refreshToken}`, true, refreshTtl);
+    }
+  }
+
+  async isTokenBlacklisted(token: string): Promise<boolean> {
+    return !!(await this.cacheManager.get(`blacklist:${token}`));
   }
 }
