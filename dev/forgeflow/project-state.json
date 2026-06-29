@@ -74,14 +74,14 @@
     "audioValidation": "completed",
     "planLimitFix": "completed",
     "envValidation": "completed",
-    "bullMQQueue": "pending",
-    "automatedTests": "pending",
+    "bullMQQueue": "completed",
+    "automatedTests": "in_progress",
     "backupStrategy": "pending",
     "secretsManagement": "pending"
   },
   "openQuestions": 0,
   "lastRuntimeUsed": "claude",
   "lastUpdatedBy": "claude",
-  "version": 7,
+  "version": 8,
   "updatedAt": "2026-06-29T00:00:00.000Z"
 }
