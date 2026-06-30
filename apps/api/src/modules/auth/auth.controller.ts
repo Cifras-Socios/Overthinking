@@ -6,9 +6,11 @@ import {
   HttpCode,
   HttpStatus,
   Post,
+  Request,
   UseGuards,
 } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import type { Request as ExpressRequest } from 'express';
 import type { User } from '@prisma/client';
 import {
   LoginDto,
@@ -66,8 +68,18 @@ export class AuthController {
   @HttpCode(HttpStatus.NO_CONTENT)
   @UseGuards(JwtAuthGuard)
   @ApiOperation({ summary: 'Logout current user' })
-  logout(@CurrentUser() user: User): void {
-    this.authService.logout(user.id);
+  async logout(
+    @CurrentUser() user: User,
+    @Request() req: ExpressRequest,
+    @Body() body: { refreshToken?: string },
+  ): Promise<void> {
+    // Extract access token from header
+    const authHeader = req.headers.authorization;
+    const accessToken = authHeader?.startsWith('Bearer ')
+      ? authHeader.substring(7)
+      : '';
+
+    await this.authService.logout(user.id, accessToken, body.refreshToken || '');
   }
 
   @Get('me')
