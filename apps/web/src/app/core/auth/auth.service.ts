@@ -15,6 +15,21 @@ export interface AuthResponse {
   user: User;
 }
 
+export interface CheckoutPayload {
+  name: string;
+  email: string;
+  password: string;
+  cpf: string;
+  plan: 'premium';
+  card: {
+    holderName: string;
+    number: string;
+    expMonth: number;
+    expYear: number;
+    cvv: string;
+  };
+}
+
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly http = inject(HttpClient);
@@ -32,17 +47,24 @@ export class AuthService {
     }
   }
 
+  private persistSession(res: AuthResponse): void {
+    localStorage.setItem(ACCESS_TOKEN_KEY, res.accessToken);
+    localStorage.setItem(REFRESH_TOKEN_KEY, res.refreshToken);
+    localStorage.setItem(USER_KEY, JSON.stringify(res.user));
+    this.currentUser.set(res.user);
+  }
+
   login(email: string, password: string): Observable<AuthResponse> {
     return this.http
       .post<AuthResponse>(`${this.apiUrl}/api/auth/login`, { email, password })
-      .pipe(
-        tap((res) => {
-          localStorage.setItem(ACCESS_TOKEN_KEY, res.accessToken);
-          localStorage.setItem(REFRESH_TOKEN_KEY, res.refreshToken);
-          localStorage.setItem(USER_KEY, JSON.stringify(res.user));
-          this.currentUser.set(res.user);
-        }),
-      );
+      .pipe(tap((res) => this.persistSession(res)));
+  }
+
+  /** Contracts a paid plan (creates user + subscription) and logs in. */
+  checkout(payload: CheckoutPayload): Observable<AuthResponse> {
+    return this.http
+      .post<AuthResponse>(`${this.apiUrl}/api/billing/checkout`, payload)
+      .pipe(tap((res) => this.persistSession(res)));
   }
 
   register(
