@@ -34,8 +34,13 @@ export class NotesController {
     @CurrentUser() user: User,
     @Query('status') status?: string,
     @Query('projectId') projectId?: string,
+    @Query('page') page?: string,
+    @Query('limit') limit?: string,
   ) {
-    return this.notesService.findAll(user.id, { status, projectId });
+    return this.notesService.findAll(user.id, { status, projectId }, {
+      page: page ? parseInt(page, 10) : undefined,
+      limit: limit ? parseInt(limit, 10) : undefined,
+    });
   }
 
   @Get(':id')

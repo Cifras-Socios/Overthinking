@@ -10,7 +10,11 @@ export class NotesService {
     private readonly versioning: VersioningService,
   ) {}
 
-  async findAll(userId: string, filters?: { status?: string; projectId?: string }) {
+  async findAll(
+    userId: string, 
+    filters?: { status?: string; projectId?: string },
+    pagination?: { page?: number; limit?: number }
+  ) {
     const where: Record<string, unknown> = { userId };
 
     if (filters?.status) {
@@ -21,15 +25,32 @@ export class NotesService {
       where['noteProjects'] = { some: { projectId: filters.projectId } };
     }
 
-    return this.prisma.note.findMany({
-      where,
-      include: {
-        noteProjects: {
-          include: { project: true },
+    const page = pagination?.page || 1;
+    const limit = pagination?.limit || 20;
+    const skip = (page - 1) * limit;
+
+    const [items, total] = await Promise.all([
+      this.prisma.note.findMany({
+        where,
+        include: {
+          noteProjects: {
+            include: { project: true },
+          },
         },
-      },
-      orderBy: { updatedAt: 'desc' },
-    });
+        orderBy: { updatedAt: 'desc' },
+        take: limit,
+        skip,
+      }),
+      this.prisma.note.count({ where }),
+    ]);
+
+    return {
+      items,
+      total,
+      page,
+      limit,
+      totalPages: Math.ceil(total / limit),
+    };
   }
 
   async findById(userId: string, id: string) {

@@ -35,8 +35,13 @@ export class TasksController {
     @Query('status') status?: string,
     @Query('projectId') projectId?: string,
     @Query('priority') priority?: string,
+    @Query('page') page?: string,
+    @Query('limit') limit?: string,
   ) {
-    return this.tasksService.findAll(user.id, { status, projectId, priority });
+    return this.tasksService.findAll(user.id, { status, projectId, priority }, {
+      page: page ? parseInt(page, 10) : undefined,
+      limit: limit ? parseInt(limit, 10) : undefined,
+    });
   }
 
   @Get(':id')
